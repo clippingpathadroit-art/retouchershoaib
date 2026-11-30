@@ -511,10 +511,26 @@ nav a.cur{color:var(--accent);font-weight:600}
   background:var(--bg);
   overflow:hidden;
 }
-.upload-box:hover{
+.upload-box:hover,.upload-box.drag-over{
   border-color:var(--accent);
   background:var(--surface-2);
 }
+.img-dim-badge{
+  position:absolute;
+  bottom:7px;
+  left:7px;
+  z-index:2;
+  background:rgba(10,10,11,.85);
+  color:#e2e8f0;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:2px 7px;
+  font-size:11px;
+  font-weight:600;
+  display:none;
+  pointer-events:none;
+}
+.upload-box.has-img .img-dim-badge{display:inline-block}
 .upload-box input{display:none}
 .upload-box .title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:4px}
 .upload-box .sub{font-size:12px;color:var(--muted)}
@@ -1115,18 +1131,18 @@ footer a:hover{color:var(--accent)}
             <div class="control-group">
               <label for="mcFraming">Shot Type / Framing</label>
               <select id="mcFraming" class="select-full" onchange="updateModelCreatorPrompt()">
-                <option value="medium three-quarter body studio shot from head to mid-thigh">Three-Quarter Body (Tops / Hoodies / Bags)</option>
-                <option value="full-body head-to-toe studio shot">Full Body (Full Outfits / Footwear)</option>
-                <option value="close-up beauty portrait showing face, ears, neck and collarbone">Beauty Close-Up (Earrings / Necklace / Eyewear)</option>
-                <option value="close-up studio shot focusing on relaxed raised hand and wrist">Wrist &amp; Hand Focus (Watches / Rings / Bracelets)</option>
-                <option value="low-angle ankle-down studio shot showing legs and clean studio shoes">Lower-Body / Feet Focus (Shoes / Sneakers)</option>
+                <option value="three_quarter">Three-Quarter Body (Tops / Hoodies / Bags)</option>
+                <option value="full">Full Body (Full Outfits / Footwear)</option>
+                <option value="closeup_beauty">Beauty Close-Up (Earrings / Necklace / Eyewear)</option>
+                <option value="closeup_wrist">Wrist &amp; Hand Focus (Watches / Rings / Bracelets)</option>
+                <option value="low_feet">Lower-Body / Feet Focus (Shoes / Sneakers)</option>
               </select>
             </div>
           </div>
 
           <div class="control-group">
             <label for="mcDetails">Hair, Skin Tone &amp; Expression (Optional details)</label>
-            <input type="text" id="mcDetails" class="select-full" value="natural skin texture, soft neutral expression, clean minimalist hairstyle, wearing a simple plain fitted white tee" oninput="updateModelCreatorPrompt()">
+            <input type="text" id="mcDetails" class="select-full" value="natural skin texture, soft neutral expression, clean minimalist hairstyle" oninput="updateModelCreatorPrompt()">
           </div>
 
           <div class="control-group">
@@ -1180,38 +1196,53 @@ footer a:hover{color:var(--accent)}
       <div class="tool-grid">
         <div class="panel">
           <h2>2. Dress Model &amp; Style Reference</h2>
-          <div class="control-group">
-            <label for="categorySelect">Product Category</label>
-            <select id="categorySelect" class="select-full" onchange="onTryOnCategoryChange()">
-              <option value="tops">&#x1f455; Tops &amp; Outerwear (Hoodie, T-Shirt, Jacket, Coat, Blazer)</option>
-              <option value="outfit">&#x1f457; Full Outfit &amp; Tailoring (Dress, Suit, Denim, Activewear)</option>
-              <option value="footwear">&#x1f45f; Footwear (Sneakers, Shoes, Boots, Heels)</option>
-              <option value="watch">&#x231a; Watches (Wristwatch, Luxury Timepiece)</option>
-              <option value="jewelry">&#x1f48e; Jewelry (Earrings, Ring, Necklace, Bracelet)</option>
-              <option value="accessories">&#x1f45c; Bags &amp; Accessories (Handbag, Sunglasses, Cap)</option>
-            </select>
+          <div class="form-grid">
+            <div class="control-group">
+              <label for="categorySelect">Product Category</label>
+              <select id="categorySelect" class="select-full" onchange="onTryOnCategoryChange()">
+                <option value="tops">&#x1f455; Tops &amp; Outerwear (Hoodie, T-Shirt, Jacket, Coat, Blazer)</option>
+                <option value="outfit">&#x1f457; Full Outfit &amp; Tailoring (Dress, Suit, Denim, Activewear)</option>
+                <option value="footwear">&#x1f45f; Footwear (Sneakers, Shoes, Boots, Heels)</option>
+                <option value="watch">&#x231a; Watches (Wristwatch, Luxury Timepiece)</option>
+                <option value="jewelry">&#x1f48e; Jewelry (Earrings, Ring, Necklace, Bracelet)</option>
+                <option value="accessories">&#x1f45c; Bags &amp; Accessories (Handbag, Sunglasses, Cap)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="tryOnFraming">Shot Framing / Crop</label>
+              <select id="tryOnFraming" class="select-full" onchange="updateTryOnPromptPreview()">
+                <option value="auto">&#x1f504; Auto (Match Uploaded Model Photo)</option>
+                <option value="full">Full Body (Head-to-Toe)</option>
+                <option value="three_quarter">Three-Quarter Body (Knee-Up)</option>
+                <option value="half">Half Body (Waist-Up)</option>
+                <option value="closeup">Close-Up / Macro Detail</option>
+              </select>
+            </div>
           </div>
 
           <div class="uploads">
-            <div class="upload-box" id="box-model" onclick="document.getElementById('file-model').click()">
+            <div class="upload-box" id="box-model" data-slot="model" onclick="document.getElementById('file-model').click()">
               <button type="button" class="remove-btn" onclick="clearImg(event, 'model')">&#x2715;</button>
+              <span class="img-dim-badge" id="dim-model"></span>
               <input type="file" id="file-model" accept="image/*" onchange="loadImg(event, 'model')">
               <div class="title">Model Image *</div>
-              <div class="sub">Upload or from Step 1</div>
+              <div class="sub">Drop, upload, or from Step 1</div>
             </div>
 
-            <div class="upload-box" id="box-product" onclick="document.getElementById('file-product').click()">
+            <div class="upload-box" id="box-product" data-slot="product" onclick="document.getElementById('file-product').click()">
               <button type="button" class="remove-btn" onclick="clearImg(event, 'product')">&#x2715;</button>
+              <span class="img-dim-badge" id="dim-product"></span>
               <input type="file" id="file-product" accept="image/*" onchange="loadImg(event, 'product')">
               <div class="title">Product Image *</div>
-              <div class="sub">Clothing / Shoe / Watch / Jewelry</div>
+              <div class="sub">Drop or upload product</div>
             </div>
 
-            <div class="upload-box" id="box-style" onclick="document.getElementById('file-style').click()">
+            <div class="upload-box" id="box-style" data-slot="style" onclick="document.getElementById('file-style').click()">
               <button type="button" class="remove-btn" onclick="clearImg(event, 'style')">&#x2715;</button>
+              <span class="img-dim-badge" id="dim-style"></span>
               <input type="file" id="file-style" accept="image/*" onchange="loadImg(event, 'style')">
               <div class="title">Style / Pose Reference</div>
-              <div class="sub">Optional (exact match if added)</div>
+              <div class="sub">Optional (drop or upload)</div>
             </div>
           </div>
 
@@ -1224,6 +1255,7 @@ footer a:hover{color:var(--accent)}
               <button type="button" class="chip" data-bg="soft light grey studio background (#E5E7EB)"><span class="swatch" style="background:#e5e7eb"></span> Light Grey</button>
               <button type="button" class="chip" data-bg="warm minimalist beige studio background (#F5F0E6)"><span class="swatch" style="background:#f5f0e6"></span> Warm Beige</button>
               <button type="button" class="chip" data-bg="dark charcoal studio background (#1F2937)"><span class="swatch" style="background:#1f2937"></span> Dark Studio</button>
+              <button type="button" class="chip" data-bg="MATCH_STYLE">&#x1f3a8; Match Style Ref</button>
               <input type="color" id="customColor" value="#ffffff" title="Pick custom background color">
             </div>
           </div>
@@ -1302,11 +1334,12 @@ footer a:hover{color:var(--accent)}
           <div class="control-group">
             <label>Attach Reference Image (From Device / Media or Step 2)</label>
             <div style="display:flex; gap:12px; align-items:stretch; flex-wrap:wrap;">
-              <div class="upload-box" id="box-video" style="flex:1; min-width:200px; min-height:135px;" onclick="document.getElementById('file-video').click()">
+              <div class="upload-box" id="box-video" data-slot="video" style="flex:1; min-width:200px; min-height:135px;" onclick="document.getElementById('file-video').click()">
                 <button type="button" class="remove-btn" onclick="clearImg(event, 'video')">&#x2715;</button>
+                <span class="img-dim-badge" id="dim-video"></span>
                 <input type="file" id="file-video" accept="image/*" onchange="loadImg(event, 'video')">
                 <div class="title" id="vidUploadTitle">Attach Generated or Product Image *</div>
-                <div class="sub">Click to upload from your device / media</div>
+                <div class="sub">Drop or click to upload from your device / media</div>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
                 <button type="button" class="tool-btn-secondary" onclick="attachFromTryOn()">&#x21a9; Use Step 2 Output</button>
@@ -1320,14 +1353,24 @@ footer a:hover{color:var(--accent)}
             <div class="preset-grid" id="videoPresetGrid"></div>
           </div>
 
-          <div class="control-group">
-            <label for="vidBgSelect">Video Studio Backdrop</label>
-            <select id="vidBgSelect" class="select-full" onchange="updateVideoPromptPreview()">
-              <option value="pure clean white studio background (#FFFFFF)">Pure White Studio (#FFFFFF)</option>
-              <option value="soft light grey studio background (#E5E7EB)">Light Studio Grey (#E5E7EB)</option>
-              <option value="warm minimalist beige studio background (#F5F0E6)">Warm Minimalist Beige</option>
-              <option value="moody dark luxury studio background (#141619)">Moody Dark Luxury Studio</option>
-            </select>
+          <div class="form-grid">
+            <div class="control-group">
+              <label for="vidBgSelect">Video Studio Backdrop</label>
+              <select id="vidBgSelect" class="select-full" onchange="updateVideoPromptPreview()">
+                <option value="pure clean white studio background (#FFFFFF)">Pure White Studio (#FFFFFF)</option>
+                <option value="soft light grey studio background (#E5E7EB)">Light Studio Grey (#E5E7EB)</option>
+                <option value="warm minimalist beige studio background (#F5F0E6)">Warm Minimalist Beige</option>
+                <option value="moody dark luxury studio background (#141619)">Moody Dark Luxury Studio</option>
+                <option value="MATCH_IMAGE">Match Attached Image Background</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Video Audio (PDP Loop vs Ambience)</label>
+              <div class="chip-row" id="vidAudioChips">
+                <button type="button" class="chip active" data-vaudio="silent" onclick="setVideoAudio('silent', this)">&#x1f507; Silent Loop</button>
+                <button type="button" class="chip" data-vaudio="ambient" onclick="setVideoAudio('ambient', this)">&#x1f50a; Subtle Studio</button>
+              </div>
+            </div>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1567,7 +1610,43 @@ footer a:hover{color:var(--accent)}
 
     videoMode: "model",
     videoRatio: "9:16",
+    videoAudio: "silent",
     selectedVideoPreset: "catwalk"
+  };
+
+  const MODEL_FRAMING_CONFIG = {
+    three_quarter: {
+      shot: "medium three-quarter body studio shot from head to mid-thigh",
+      attire: "wearing a simple plain fitted white tee and neutral tailored trousers",
+      tryOnMap: "three_quarter"
+    },
+    full: {
+      shot: "full-body head-to-toe studio shot",
+      attire: "wearing a simple plain fitted white tee, neutral tailored trousers, and clean white studio sneakers",
+      tryOnMap: "full"
+    },
+    closeup_beauty: {
+      shot: "close-up beauty portrait showing face, ears, neck and collarbone",
+      attire: "with bare neck, visible ears, and a clean minimalist open neckline suitable for jewelry and eyewear",
+      tryOnMap: "closeup"
+    },
+    closeup_wrist: {
+      shot: "close-up studio shot focusing on a relaxed raised hand and bare wrist",
+      attire: "wearing a clean minimalist cuffed shirt sleeve leaving the wrist clearly visible",
+      tryOnMap: "closeup"
+    },
+    low_feet: {
+      shot: "low-angle ankle-down studio shot focusing on lower legs and feet",
+      attire: "wearing clean neutral tailored trousers and minimal plain studio shoes",
+      tryOnMap: "closeup"
+    }
+  };
+
+  const TRYON_FRAMING_PHRASES = {
+    full: "Generate a full-body head-to-toe studio shot",
+    three_quarter: "Generate a medium three-quarter body (knee-up) studio shot",
+    half: "Generate a half-body (waist-up) studio shot",
+    closeup: "Generate a clean close-up macro detail studio shot"
   };
 
   const CATEGORY_CONFIG = {
@@ -1778,7 +1857,8 @@ footer a:hover{color:var(--accent)}
   }
 
   function setImageSlot(key, mimeType, base64Data, dataUrl) {
-    state.images[key] = { mimeType, data: base64Data, dataUrl };
+    const entry = { mimeType, data: base64Data, dataUrl, width: 0, height: 0, orientation: "" };
+    state.images[key] = entry;
     const box = document.getElementById(`box-${key}`);
     box.classList.add("has-img");
     let img = box.querySelector("img.preview");
@@ -1787,6 +1867,13 @@ footer a:hover{color:var(--accent)}
       img.className = "preview";
       box.appendChild(img);
     }
+    img.onload = () => {
+      entry.width = img.naturalWidth;
+      entry.height = img.naturalHeight;
+      entry.orientation = img.naturalHeight > img.naturalWidth ? "Portrait" : img.naturalWidth > img.naturalHeight ? "Landscape" : "Square";
+      const dimBadge = document.getElementById(`dim-${key}`);
+      if (dimBadge) dimBadge.textContent = `${entry.width}\u00D7${entry.height} \u00B7 ${entry.orientation}`;
+    };
     img.src = dataUrl;
     if (key === "style") updateTryOnPromptPreview();
   }
@@ -1798,9 +1885,29 @@ footer a:hover{color:var(--accent)}
     box.classList.remove("has-img");
     const img = box.querySelector("img.preview");
     if (img) img.remove();
+    const dimBadge = document.getElementById(`dim-${key}`);
+    if (dimBadge) dimBadge.textContent = "";
     document.getElementById(`file-${key}`).value = "";
     if (key === "style") updateTryOnPromptPreview();
   }
+
+  document.querySelectorAll(".upload-box[data-slot]").forEach(box => {
+    box.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      box.classList.add("drag-over");
+    });
+    box.addEventListener("dragleave", () => box.classList.remove("drag-over"));
+    box.addEventListener("drop", (e) => {
+      e.preventDefault();
+      box.classList.remove("drag-over");
+      const file = e.dataTransfer?.files?.[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const slot = box.dataset.slot;
+      const reader = new FileReader();
+      reader.onload = () => setImageSlot(slot, file.type || "image/png", reader.result.split(",")[1], reader.result);
+      reader.readAsDataURL(file);
+    });
+  });
 
   function copyText(elementId, statusId, msg) {
     const val = document.getElementById(elementId).value.trim();
@@ -1894,9 +2001,10 @@ footer a:hover{color:var(--accent)}
     const region = document.getElementById("mcRegion").value;
     const gender = document.getElementById("mcGender").value;
     const age = document.getElementById("mcAge").value;
-    const framing = document.getElementById("mcFraming").value;
+    const framingKey = document.getElementById("mcFraming").value;
+    const fCfg = MODEL_FRAMING_CONFIG[framingKey] || MODEL_FRAMING_CONFIG.three_quarter;
     const details = document.getElementById("mcDetails").value.trim();
-    return `Create a photorealistic commercial fashion studio photograph of a ${region}, ${gender}, ${age}, ${framing}. ${details ? details + ". " : ""}Set against a ${state.mcBg}, soft diffused European editorial studio lighting, sharp focus, authentic skin pores and texture, ${state.mcRatio} aspect ratio.`;
+    return `Create a photorealistic commercial fashion studio photograph of a ${region}, ${gender}, ${age}, ${fCfg.shot}, ${fCfg.attire}. ${details ? details + ". " : ""}Set against a ${state.mcBg}, soft diffused European editorial studio lighting, sharp focus, authentic skin pores and texture, ${state.mcRatio} aspect ratio.`;
   }
 
   function updateModelCreatorPrompt() {
@@ -1931,6 +2039,12 @@ footer a:hover{color:var(--accent)}
     if (!state.generatedBaseModel) return;
     const m = state.generatedBaseModel;
     setImageSlot("model", m.mimeType, m.data, m.dataUrl);
+    const framingKey = document.getElementById("mcFraming").value;
+    const fCfg = MODEL_FRAMING_CONFIG[framingKey];
+    if (fCfg?.tryOnMap) {
+      document.getElementById("tryOnFraming").value = fCfg.tryOnMap;
+      updateTryOnPromptPreview();
+    }
     switchTab("tryon-studio");
   }
 
@@ -1944,18 +2058,41 @@ footer a:hover{color:var(--accent)}
 
   function buildTryOnPromptText() {
     const cfg = CATEGORY_CONFIG[state.category] || CATEGORY_CONFIG.tops;
+    const framingChoice = document.getElementById("tryOnFraming").value;
     const badge = document.getElementById("styleModeBadge");
-    let prompt = `Create a high-end US/European luxury & high-street e-commerce ${cfg.framing} (Zara / COS / Net-a-Porter editorial standard). `;
+
+    let prompt = `Create a high-end US/European luxury & high-street e-commerce fashion photograph (Zara / COS / Net-a-Porter editorial standard). `;
     prompt += `${cfg.placement} `;
     prompt += `Preserve the model's exact face, skin texture, and identity, and preserve the product's exact color, material texture, stitching, and any logos or branding 100% without distortion. `;
-    if (state.images.style) {
-      prompt += `STRICT STYLE MATCH: Replicate the exact pose, body angle, camera framing, and editorial lighting vibe shown in Image 3 (Style Reference). `;
-      badge.textContent = "Style Mode: Strictly Matching Uploaded Style Reference (Image 3)";
+
+    if (framingChoice === "auto") {
+      if (state.images.style) {
+        prompt += `Match the exact pose, body angle, and camera framing shown in Image 3 (Style Reference). `;
+      } else {
+        prompt += `Maintain the exact camera framing, crop, and body proportions of Image 1 (Model) \u2014 whether full-body, half-body, three-quarter, or close-up \u2014 without unexpectedly cropping or zooming out. `;
+      }
     } else {
-      prompt += `Use a clean, effortless European commercial editorial pose chosen naturally for this ${cfg.noun}. `;
+      prompt += `${TRYON_FRAMING_PHRASES[framingChoice] || ""}. `;
+      if (state.images.style) {
+        prompt += `Match the pose and styling energy from Image 3 (Style Reference) adapted to this framing. `;
+      }
+    }
+
+    if (state.images.style) {
+      badge.textContent = "Style Mode: Matching Uploaded Style Reference (Image 3)";
+    } else {
       badge.textContent = "Style Mode: Automatic US/EU Luxury Editorial (No Reference Uploaded)";
     }
-    prompt += `Place the subject in a ${state.bg} with crisp, soft-diffused studio lighting, natural contact shadows, and ${state.ratio} aspect ratio.`;
+
+    if (state.bg === "MATCH_STYLE") {
+      if (state.images.style) {
+        prompt += `Preserve the lighting, environment, and background aesthetic from Image 3 (Style Reference), with natural contact shadows and ${state.ratio} aspect ratio.`;
+      } else {
+        prompt += `Place the subject in a clean minimalist European studio background with soft-diffused lighting, natural contact shadows, and ${state.ratio} aspect ratio.`;
+      }
+    } else {
+      prompt += `Place the subject in a ${state.bg} with crisp, soft-diffused studio lighting, natural contact shadows, and ${state.ratio} aspect ratio.`;
+    }
     return prompt;
   }
 
@@ -2031,6 +2168,13 @@ footer a:hover{color:var(--accent)}
     updateVideoPromptPreview();
   }
 
+  function setVideoAudio(audioMode, btnEl) {
+    state.videoAudio = audioMode;
+    document.querySelectorAll("#vidAudioChips .chip").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    updateVideoPromptPreview();
+  }
+
   function attachFromTryOn() {
     const status = document.getElementById("vidStatus");
     if (!state.generatedTryOn) {
@@ -2040,6 +2184,8 @@ footer a:hover{color:var(--accent)}
     }
     const g = state.generatedTryOn;
     setImageSlot("video", g.mimeType, g.data, g.dataUrl);
+    document.getElementById("vidCategory").value = state.category;
+    setVideoMode("model", document.querySelector('#videoModeChips [data-vmode="model"]'));
     status.className = "status ok";
     status.textContent = "Attached Step 2 generated image!";
   }
@@ -2053,6 +2199,7 @@ footer a:hover{color:var(--accent)}
     }
     const p = state.images.product;
     setImageSlot("video", p.mimeType, p.data, p.dataUrl);
+    document.getElementById("vidCategory").value = state.category;
     setVideoMode("product", document.querySelector('#videoModeChips [data-vmode="product"]'));
     status.className = "status ok";
     status.textContent = "Attached Step 2 product photo for Product-Only Video!";
@@ -2087,11 +2234,17 @@ footer a:hover{color:var(--accent)}
     const list = (VIDEO_PRESETS[state.videoMode] && VIDEO_PRESETS[state.videoMode][cat]) || VIDEO_PRESETS.model.tops;
     const preset = list.find(p => p.id === state.selectedVideoPreset) || list[0];
     const bg = document.getElementById("vidBgSelect").value;
+    const bgPhrase = bg === "MATCH_IMAGE"
+      ? "preserving the exact lighting and background environment of the attached reference image"
+      : `soft diffused studio lighting against a ${bg}`;
     const orientation = state.videoRatio === "9:16"
       ? "Vertical 9:16 portrait framing (mobile-first e-commerce & Reels format)"
       : "Widescreen 16:9 landscape framing (website hero banner format)";
+    const audioPhrase = state.videoAudio === "silent"
+      ? "Silent commercial product loop with zero background music, zero speech, and zero distracting sound effects."
+      : "Subtle natural studio room tone and soft realistic movement foley only, zero music or speech.";
 
-    const prompt = `${preset.prompt} ${orientation}. High-end US/European commercial campaign quality, shot on ARRI Alexa with crisp macro detail on ${cfg.motionHint}, soft diffused studio lighting against a ${bg}. Keep the ${cfg.noun}'s exact design, color, shape, and logos 100% consistent without distortion.`;
+    const prompt = `${preset.prompt} ${orientation}. High-end US/European commercial campaign quality, shot on ARRI Alexa with crisp macro detail on ${cfg.motionHint}, ${bgPhrase}. Keep the ${cfg.noun}'s exact design, color, shape, and logos 100% consistent without distortion. ${audioPhrase}`;
     document.getElementById("vidPromptBox").value = prompt;
   }
 
