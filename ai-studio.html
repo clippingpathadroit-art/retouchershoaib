@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free BYOK AI Fashion Studio by Retoucher Shoaib. Generate studio-quality e-commerce fashion photos and Veo videos with your own Gemini API key — no $99/mo subscriptions.">
+<link rel="canonical" href="https://retouchershoaib.com/ai-studio">
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Retoucher Shoaib">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Fashion Studio (BYOK) — E-Commerce Photo &amp; Video Generator | Retoucher Shoaib">
+<meta property="og:description" content="Studio-quality e-commerce fashion photos &amp; videos without $99/mo subscriptions. Bring your own Gemini API key with 100% browser privacy.">
+<meta property="og:url" content="https://retouchershoaib.com/ai-studio">
+<meta property="og:image" content="https://retouchershoaib.com/assets/agency_showcase/fashion-tuxedo-vest-after.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Fashion Studio (BYOK) | Retoucher Shoaib">
+<meta name="twitter:description" content="Generate commercial fashion try-on photos and Veo/Google Flow videos using your own Gemini API key.">
+<meta name="twitter:image" content="https://retouchershoaib.com/assets/agency_showcase/fashion-tuxedo-vest-after.webp">
+<title>AI Fashion Studio (BYOK) | Retoucher Shoaib</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"></noscript>
+<style>
+:root{
+  --bg:#0a0a0b;
+  --surface:#141416;
+  --surface-2:#1b1b1f;
+  --text:#f1f1ec;
+  --muted:#8b8b86;
+  --line:rgba(255,255,255,.12);
+  --accent:#c8f135;
+  --accent-hover:#d9fa5c;
+  --on-accent:#0a0a0b;
+  --success:#10b981;
+  --danger:#ef4444;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px);
+  background:var(--bg);
+  scroll-behavior:smooth;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 16px/1.6 var(--body);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 clamp(20px,4vw,48px);
+}
+
+/* UNIFIED HEADER & NAVIGATION */
+header{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:100;
+  padding-top:env(safe-area-inset-top,0px);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+header .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  height:68px;
+}
+.logo{
+  font:800 19px var(--display);
+  letter-spacing:-.01em;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.logo sup{font-size:10px;color:var(--accent)}
+nav{
+  display:flex;
+  align-items:center;
+  gap:clamp(18px,2.2vw,28px);
+  color:var(--muted);
+  font-size:15px;
+  white-space:nowrap;
+}
+nav a{transition:color .2s}
+nav a:hover{color:var(--text)}
+nav a.cur{color:var(--accent);font-weight:600}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+
+/* SITE BUTTONS */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 26px;
+  border-radius:99px;
+  font:600 15px var(--body);
+  border:1px solid var(--line);
+  background:none;
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .25s ease,background .25s,color .25s,border-color .25s;
+}
+.btn.p{
+  background:var(--accent);
+  color:var(--on-accent);
+  border-color:var(--accent);
+}
+.btn:hover{
+  background:var(--text);
+  color:var(--bg);
+  border-color:var(--text);
+}
+.btn.p:hover{
+  background:#ffffff;
+  color:#000000;
+  border-color:#ffffff;
+  transform:scale(1.02);
+}
+
+/* HERO */
+.studio-hero{
+  padding:126px 0 36px;
+  position:relative;
+  overflow:hidden;
+}
+.studio-hero::before{
+  content:"";
+  position:absolute;
+  width:52vmax;
+  height:52vmax;
+  right:-18vmax;
+  top:-18vmax;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:700 12px/1 var(--body);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:rgba(200,241,53,.09);
+  border:1px solid rgba(200,241,53,.28);
+  padding:8px 14px;
+  border-radius:99px;
+  margin-bottom:20px;
+}
+.studio-hero h1{
+  font:800 clamp(32px,4.8vw,60px)/1.05 var(--display);
+  letter-spacing:-.035em;
+  margin:0 0 18px;
+  max-width:960px;
+}
+.studio-hero h1 em{
+  font-style:normal;
+  color:var(--accent);
+}
+.studio-hero .sub{
+  font-size:clamp(16px,1.5vw,19px);
+  color:var(--muted);
+  max-width:700px;
+  margin:0 0 32px;
+}
+
+/* 3 BYOK BENEFITS */
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+.benefit-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px 22px;
+  transition:border-color .2s ease;
+}
+.benefit-card:hover{border-color:rgba(200,241,53,.45)}
+.benefit-tag{
+  font:800 11px/1 var(--display);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+.benefit-card h2{
+  font:700 17px/1.25 var(--display);
+  margin:0 0 6px;
+  color:var(--text);
+}
+.benefit-card p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+/* 3-STEP QUICK GUIDE */
+.steps-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:36px;
+}
+.step-pill{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:rgba(20,20,22,.65);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+}
+.step-num{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:rgba(200,241,53,.12);
+  border:1px solid rgba(200,241,53,.32);
+  color:var(--accent);
+  font:800 13px/28px var(--display);
+  text-align:center;
+  flex-shrink:0;
+}
+.step-pill strong{
+  display:block;
+  font:700 14px/1.3 var(--display);
+  color:var(--text);
+  margin-bottom:2px;
+}
+.step-pill span{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* AI FASHION STUDIO TOOL WORKSPACE */
+.tool-section{
+  padding-bottom:56px;
+}
+.api-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  background:var(--surface);
+  padding:14px 18px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  margin-bottom:24px;
+}
+.api-bar label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.api-bar input,.api-bar select{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 13px;
+  font:500 14px var(--body);
+  outline:none;
+}
+.api-bar input:focus,.api-bar select:focus,.panel select:focus,textarea:focus{
+  border-color:var(--accent);
+}
+.api-bar input[type="password"]{
+  flex:1;
+  min-width:220px;
+}
+
+.tool-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:24px;
+  align-items:start;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+}
+.panel h2{
+  font:700 18px/1.25 var(--display);
+  margin:0 0 16px;
+  color:var(--text);
+  letter-spacing:-.01em;
+}
+.uploads{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+.upload-box{
+  position:relative;
+  border:1.5px dashed rgba(255,255,255,.22);
+  border-radius:14px;
+  padding:14px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  overflow:hidden;
+}
+.upload-box:hover{
+  border-color:var(--accent);
+  background:var(--surface-2);
+}
+.upload-box input{display:none}
+.upload-box .title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:4px}
+.upload-box .sub{font-size:12px;color:var(--muted)}
+.upload-box img.preview{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:12px;
+}
+.remove-btn{
+  position:absolute;
+  top:7px;
+  right:7px;
+  z-index:2;
+  background:rgba(10,10,11,.88);
+  color:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  width:26px;
+  height:26px;
+  font-size:12px;
+  cursor:pointer;
+  display:none;
+}
+.upload-box.has-img .remove-btn{display:block}
+
+.control-group{margin-bottom:18px}
+.control-group label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.cat-select{
+  width:100%;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 13px;
+  font:500 14px var(--body);
+  outline:none;
+}
+.bg-options,.ratio-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.bg-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--text);
+  font:500 13px var(--body);
+  cursor:pointer;
+  transition:.18s ease;
+}
+.bg-chip:hover{border-color:rgba(255,255,255,.32)}
+.bg-chip.active{
+  border-color:var(--accent);
+  background:rgba(200,241,53,.14);
+  color:var(--accent);
+  font-weight:600;
+}
+.swatch{
+  width:14px;
+  height:14px;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,.28);
+  flex-shrink:0;
+}
+#customColor{
+  width:38px;
+  height:34px;
+  padding:2px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--bg);
+  cursor:pointer;
+}
+
+.tool-btn-primary{
+  width:100%;
+  padding:13px 18px;
+  border:none;
+  border-radius:99px;
+  background:var(--accent);
+  color:var(--on-accent);
+  font:700 15px var(--body);
+  cursor:pointer;
+  transition:.2s ease;
+}
+.tool-btn-primary:hover:not(:disabled){
+  background:var(--accent-hover);
+  transform:translateY(-1px);
+}
+.tool-btn-primary:disabled{opacity:.55;cursor:not-allowed}
+
+.tool-btn-secondary{
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  font:600 13px var(--body);
+  cursor:pointer;
+  transition:.18s ease;
+  text-align:center;
+}
+.tool-btn-secondary:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.result-box{
+  min-height:360px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  text-align:center;
+  color:var(--muted);
+  overflow:hidden;
+}
+.result-box img{
+  max-width:100%;
+  max-height:480px;
+  border-radius:10px;
+}
+.result-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+.status{
+  margin-top:12px;
+  font-size:13.5px;
+  min-height:20px;
+}
+.status.error{color:var(--danger)}
+.status.ok{color:var(--accent)}
+
+details{
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted);
+}
+details summary{
+  cursor:pointer;
+  font-weight:600;
+  color:var(--text);
+}
+textarea{
+  width:100%;
+  margin-top:10px;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  font:400 13px/1.55 var(--body);
+  resize:vertical;
+  min-height:84px;
+  outline:none;
+}
+.flow-box{
+  display:block;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.flow-box h3{
+  font:700 15px/1.3 var(--display);
+  margin:0 0 6px;
+  color:var(--text);
+}
+.flow-sub{
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 12px;
+}
+.preset-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+/* DONE-FOR-YOU AGENCY CTA BANNER */
+.agency-cta-wrap{
+  padding:16px 0 84px;
+}
+.agency-cta-banner{
+  background:linear-gradient(135deg,#141416 0%,#1a1d14 100%);
+  border:1px solid rgba(200,241,53,.32);
+  border-radius:24px;
+  padding:clamp(28px,4vw,48px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.agency-cta-copy{max-width:660px}
+.agency-cta-kicker{
+  display:inline-block;
+  font:700 12px/1 var(--body);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+.agency-cta-banner h2{
+  font:800 clamp(26px,3.4vw,40px)/1.1 var(--display);
+  letter-spacing:-.025em;
+  margin:0 0 10px;
+}
+.agency-cta-banner p{
+  margin:0;
+  color:var(--muted);
+  font-size:15.5px;
+  line-height:1.6;
+}
+.agency-cta-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:64px 0 32px;
+  color:var(--muted);
+  font-size:15px;
+}
+footer .g{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:36px;
+  margin-bottom:48px;
+}
+footer h4{
+  margin:0 0 14px;
+  color:var(--text);
+  font:800 17px var(--display);
+}
+footer a{
+  display:block;
+  padding:4px 0;
+  transition:color .2s;
+}
+footer a:hover{color:var(--accent)}
+
+@media(max-width:960px){
+  .benefits-grid,.steps-strip{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:1fr}
+  footer .g{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav{display:none}
+  .uploads{grid-template-columns:1fr}
+  .preset-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  footer .g{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="/assets/site-nav.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">Retoucher Shoaib<sup>&reg;</sup></a>
+    <nav>
+      <div class="nav-drop" data-nav-drop>
+        <a href="/services" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Services <span class="nav-chev" aria-hidden="true">&#9662;</span></a>
+        <div class="nav-dd-menu" role="menu">
+          <a href="/services" role="menuitem"><strong>All Services Overview</strong><span>Compare all 6 commercial departments</span></a>
+          <div class="nav-dd-sep" role="separator"></div>
+          <a href="/ecommerce-product-retouching" role="menuitem"><strong>E-Commerce Product Retouching <em class="nav-new">Live</em></strong><span>Eyewear, bags, shoes &amp; packshots &middot; Volume Batch Rates</span></a>
+          <a href="/ghost-mannequin-fashion-photo-retouching" role="menuitem"><strong>Fashion &amp; Ghost Mannequin <em class="nav-new">Live</em></strong><span>3D neck joins, labels &amp; on-model lookbooks</span></a>
+          <a href="/jewelry-watch-photo-retouching" role="menuitem"><strong>Jewelry &amp; Watch Retouching <em class="nav-new">Live</em></strong><span>Diamond prongs, gold color &amp; watch dials</span></a>
+          <a href="/model-portrait-photo-retouching" role="menuitem"><strong>Model &amp; Beauty Portraits <em class="nav-new">Live</em></strong><span>Natural skin texture, hair &amp; headshots</span></a>
+          <a href="/services#still" role="menuitem"><strong>Still Life &amp; Cosmetics</strong><span>Glassware &amp; commercial bottles</span></a>
+          <a href="/automotive-photo-retouching" role="menuitem"><strong>Automotive Photo Retouching <em class="nav-new">Live</em></strong><span>Paintwork gloss &amp; studio background swap</span></a>
+        </div>
+      </div>
+      <a href="/studio">Studio</a>
+      <a href="/work">Work</a>
+      <a href="/contact">Contact</a>
+      <a href="/feed">Feed</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn p" id="navAuthBtn" href="/portal" rel="nofollow">Log In</a>
+      <button class="nav-mob-btn" id="navMobBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="studio-hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">BYOK Studio Tool &middot; Gemini &amp; Veo Ready</div>
+    <h1>Studio-Quality E-Commerce Fashion Photos &amp; Videos &mdash; <em>Without $99/mo Subscriptions</em></h1>
+    <p class="sub">Combine your model, product, and editorial style reference into commercial lookbook images and motion clips directly in your browser using your own Gemini API key or free Gemini Pro / Google Flow prompts.</p>
+
+    <!-- 3 KEY BYOK BENEFITS -->
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <div class="benefit-tag">01 &middot; BYOK Cost Control</div>
+        <h2>No Subscription / Markup</h2>
+        <p>Pay Google&rsquo;s direct API pricing (pennies per shot) or copy the calibrated prompt straight into Gemini Pro &mdash; zero $99/mo SaaS markups.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-tag">02 &middot; Precision Prompting</div>
+        <h2>Zero Wasted Tokens</h2>
+        <p>Live category-tuned auto-prompting lets you inspect, customize, and copy exact e-commerce instructions before spending a single token.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-tag">03 &middot; Private &amp; Client-Side</div>
+        <h2>100% Browser Privacy</h2>
+        <p>Your API key stays in your own browser storage and images travel directly between your browser and Google &mdash; never stored on our servers.</p>
+      </article>
+    </div>
+
+    <!-- 3-STEP QUICK GUIDE -->
+    <div class="steps-strip">
+      <div class="step-pill">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Select Category &amp; Upload</strong>
+          <span>Pick 1 of 6 US/EU product categories and upload Model, Product, and optional Style images.</span>
+        </div>
+      </div>
+      <div class="step-pill">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Set Backdrop &amp; Generate</strong>
+          <span>Choose studio backdrop color &amp; aspect ratio, then generate via API or copy prompt for Gemini Pro.</span>
+        </div>
+      </div>
+      <div class="step-pill">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Animate &amp; Export</strong>
+          <span>Download your studio photo or turn it into motion using 8 Veo / Google Flow movement presets.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="tool-section">
+  <div class="wrap">
+    <div class="api-bar">
+      <label for="modelSelect">Provider / Model:</label>
+      <select id="modelSelect" onchange="onProviderChange()">
+        <optgroup label="Google Gemini (Top)">
+          <option value="gemini:gemini-2.5-flash-image">Gemini 2.5 Flash Image (Fast)</option>
+          <option value="gemini:gemini-3-pro-image-preview">Gemini 3 Pro Image (High Quality)</option>
+        </optgroup>
+        <optgroup label="Other Top AI Models (API)">
+          <option value="fashn:fashn-v1.5">Fashn.ai (Virtual Try-On API)</option>
+          <option value="kling:kling-v1-6">Kling AI (Virtual Try-On / Image API)</option>
+          <option value="ideogram:ideogram-v2">Ideogram API (v2)</option>
+          <option value="midjourney:mj-v6">Midjourney (Third-Party Proxy API)</option>
+        </optgroup>
+      </select>
+      <label for="apiKey" id="apiKeyLabel">Gemini API Key:</label>
+      <input type="password" id="apiKey" placeholder="Paste API Key (saved locally in browser)">
+    </div>
+
+    <div class="tool-grid">
+      <div class="panel">
+        <h2>1. Category &amp; Images</h2>
+        <div class="control-group">
+          <label for="categorySelect">Product Category</label>
+          <select id="categorySelect" class="cat-select" onchange="onCategoryChange()">
+            <option value="tops">&#x1f455; Tops &amp; Outerwear (Hoodie, T-Shirt, Jacket, Coat, Blazer)</option>
+            <option value="outfit">&#x1f457; Full Outfit &amp; Tailoring (Dress, Suit, Denim, Activewear)</option>
+            <option value="footwear">&#x1f45f; Footwear (Sneakers, Shoes, Heels)</option>
+            <option value="watch">&#x231a; Watches (Wristwatch, Luxury Watch)</option>
+            <option value="jewelry">&#x1f48e; Jewelry (Earrings, Ring, Necklace, Bracelet)</option>
+            <option value="accessories">&#x1f45c; Bags &amp; Accessories (Handbag, Sunglasses, Cap)</option>
+          </select>
+        </div>
+
+        <div class="uploads">
+          <div class="upload-box" id="box-model" onclick="document.getElementById('file-model').click()">
+            <button type="button" class="remove-btn" onclick="clearImg(event, 'model')">&#x2715;</button>
+            <input type="file" id="file-model" accept="image/*" onchange="loadImg(event, 'model')">
+            <div class="title">Model Image *</div>
+            <div class="sub">Required</div>
+          </div>
+
+          <div class="upload-box" id="box-product" onclick="document.getElementById('file-product').click()">
+            <button type="button" class="remove-btn" onclick="clearImg(event, 'product')">&#x2715;</button>
+            <input type="file" id="file-product" accept="image/*" onchange="loadImg(event, 'product')">
+            <div class="title">Product / Garment *</div>
+            <div class="sub">Required</div>
+          </div>
+
+          <div class="upload-box" id="box-style" onclick="document.getElementById('file-style').click()">
+            <button type="button" class="remove-btn" onclick="clearImg(event, 'style')">&#x2715;</button>
+            <input type="file" id="file-style" accept="image/*" onchange="loadImg(event, 'style')">
+            <div class="title">Fashion Style / Pose</div>
+            <div class="sub">Optional</div>
+          </div>
+        </div>
+
+        <h2>2. Studio Settings</h2>
+        <div class="control-group">
+          <label>Background Color</label>
+          <div class="bg-options" id="bgOptions">
+            <button type="button" class="bg-chip active" data-bg="pure clean white studio background (#FFFFFF)">
+              <span class="swatch" style="background:#ffffff"></span> Pure White
+            </button>
+            <button type="button" class="bg-chip" data-bg="soft light grey studio background (#E5E7EB)">
+              <span class="swatch" style="background:#e5e7eb"></span> Light Grey
+            </button>
+            <button type="button" class="bg-chip" data-bg="warm minimalist beige studio background (#F5F0E6)">
+              <span class="swatch" style="background:#f5f0e6"></span> Warm Beige
+            </button>
+            <button type="button" class="bg-chip" data-bg="dark charcoal studio background (#1F2937)">
+              <span class="swatch" style="background:#1f2937"></span> Dark Studio
+            </button>
+            <input type="color" id="customColor" value="#ffffff" title="Pick custom background color">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Aspect Ratio</label>
+          <div class="ratio-options" id="ratioOptions">
+            <button type="button" class="bg-chip active" data-ratio="9:16">9:16 (Reels/Shorts)</button>
+            <button type="button" class="bg-chip" data-ratio="4:5">4:5 (Instagram)</button>
+            <button type="button" class="bg-chip" data-ratio="1:1">1:1 (Square)</button>
+            <button type="button" class="bg-chip" data-ratio="16:9">16:9 (Landscape)</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="tool-btn-primary" id="generateBtn" onclick="generateImage()" style="flex:1; min-width:210px;">Generate Fashion Image (API)</button>
+          <button type="button" class="tool-btn-secondary" onclick="copyImagePrompt()" style="border-color:rgba(200,241,53,.45);">&#x1f4cb; Copy Image Prompt (Gemini Pro)</button>
+        </div>
+        <div class="status" id="status"></div>
+
+        <details open>
+          <summary>Auto-Generated Image Prompt (Live Preview / Editable)</summary>
+          <textarea id="customPrompt" placeholder="Auto-prompt will appear here..."></textarea>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h2>3. Generated Result</h2>
+        <div class="result-box" id="resultBox">
+          <span>Your generated fashion photo will appear here.</span>
+        </div>
+        <div class="result-actions" id="resultActions" style="display:none;">
+          <a id="downloadBtn" class="tool-btn-secondary" download="fashion-studio-output.png">&#x2b07; Download Image</a>
+          <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener" class="tool-btn-secondary" style="border-color:rgba(200,241,53,.45);">&#x1f3ac; Open Google Flow</a>
+        </div>
+
+        <div id="flowPresets" class="flow-box">
+          <h3>Google Flow &mdash; E-Commerce Video Prompts (Click to Copy)</h3>
+          <p class="flow-sub">1. Download the image above &rarr; 2. Copy a video style below &rarr; 3. Paste in Google Flow (Frames to Video)</p>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="tool-btn-secondary" data-preset="turn" onclick="selectPreset('turn', this)" style="border-color:var(--accent);">&#x1f504; 45&deg; Studio Turn</button>
+            <button type="button" class="tool-btn-secondary" data-preset="spin360" onclick="selectPreset('spin360', this)">&#x1f501; 360&deg; Full Spin</button>
+            <button type="button" class="tool-btn-secondary" data-preset="editorial" onclick="selectPreset('editorial', this)">&#x2728; Editorial Pose</button>
+            <button type="button" class="tool-btn-secondary" data-preset="zoom" onclick="selectPreset('zoom', this)">&#x1f50d; Fabric &amp; Logo Zoom</button>
+            <button type="button" class="tool-btn-secondary" data-preset="walk" onclick="selectPreset('walk', this)">&#x1f6b6; Slow-Mo Walk</button>
+            <button type="button" class="tool-btn-secondary" data-preset="hood" onclick="selectPreset('hood', this)">&#x1f9e5; Hood / Collar Adjust</button>
+            <button type="button" class="tool-btn-secondary" data-preset="reveal" onclick="selectPreset('reveal', this)">&#x1f464; Side-to-Front Reveal</button>
+            <button type="button" class="tool-btn-secondary" data-preset="drape" onclick="selectPreset('drape', this)">&#x1f32c;&#xfe0f; Subtle Wind Drape</button>
+          </div>
+          <button type="button" class="tool-btn-primary" id="genVideoBtn" onclick="generateVideo()" style="margin-top:14px;">&#x1f3ac; Generate Video in Tool (Veo API)</button>
+          <div id="videoBox" style="margin-top:14px; display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- DONE-FOR-YOU AGENCY CTA BANNER -->
+<section class="agency-cta-wrap">
+  <div class="wrap">
+    <div class="agency-cta-banner">
+      <div class="agency-cta-copy">
+        <span class="agency-cta-kicker">Done-For-You Commercial Post-Production</span>
+        <h2>Need Pixel-Perfect Full-Catalog Retouching Done For You?</h2>
+        <p>AI previews are great for rapid lookbook concepts &mdash; but when your US or European brand needs 100% color-accurate 16-bit dodge &amp; burn, invisible ghost mannequin joins, jewelry facet cleanup, or 500+ SKU e-commerce packshots, let our dedicated studio team handle every pixel manually.</p>
+      </div>
+      <div class="agency-cta-actions">
+        <a class="btn p" href="/#contact">Request a Test Retouch &rarr;</a>
+        <a class="btn" href="https://wa.me/8801710763251" target="_blank" rel="noopener">Chat on WhatsApp &#x2197;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <h4>Retoucher Shoaib</h4>
+        <p style="margin:0;max-width:300px;line-height:1.6">High-end commercial post-production studio founded by Shoaib Siddique, powered by a dedicated team of specialist retouchers for jewelry, fashion and beauty brands.</p>
+      </div>
+      <div>
+        <h4>Disciplines</h4>
+        <a href="/jewelry-watch-photo-retouching">Jewelry &amp; Watches</a>
+        <a href="/ghost-mannequin-fashion-photo-retouching">Ghost Mannequin &amp; Fashion</a>
+        <a href="/model-portrait-photo-retouching">Model &amp; Beauty Portraits</a>
+        <a href="/ecommerce-product-retouching">E-commerce &amp; Packshots</a>
+        <a href="/services#still">Still life</a>
+        <a href="/automotive-photo-retouching">Automotive Retouching</a>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <a href="/">Home</a>
+        <a href="/studio">Studio</a>
+        <a href="/work">Work</a>
+        <a href="/ai-studio">AI Fashion Studio</a>
+        <a href="/contact">Contact</a>
+        <a href="/feed">Feed</a>
+        <a href="/portal" rel="nofollow">Client Portal &#x1f512;</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="mailto:contact@retouchershoaib.com">Email Us</a>
+        <a href="https://wa.me/8801710763251" target="_blank" rel="noopener">WhatsApp Direct</a>
+        <a href="https://instagram.com/retouchershoaib" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://linkedin.com/in/retouchershoaib" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;">
+      <div>&copy; 2016&ndash;2026 Retoucher Shoaib&reg;. All Rights Reserved.</div>
+      <div><a href="/privacy" style="display:inline;padding:0">Privacy Policy</a> &middot; <a href="/terms" style="display:inline;padding:0">Terms &amp; NDA</a></div>
+      <div>Handcrafted with pure pixel precision.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const state = {
+    category: "tops",
+    images: { model: null, product: null, style: null },
+    bg: "pure clean white studio background (#FFFFFF)",
+    ratio: "9:16",
+    generatedImage: null,
+    selectedPreset: "turn"
+  };
+
+  const CATEGORY_CONFIG = {
+    tops: {
+      noun: "garment",
+      framing: "medium to three-quarter body studio fashion shot",
+      placement: "Dress the exact person from Image 1 (Model) in the exact top/outerwear from Image 2 (Product), ensuring natural shoulder fit, sleeve length, and fabric drape.",
+      motionHint: "fabric texture, stitching, and chest/front logo"
+    },
+    outfit: {
+      noun: "outfit",
+      framing: "full-body studio fashion shot",
+      placement: "Dress the exact person from Image 1 (Model) in the exact full outfit from Image 2 (Product), ensuring natural full-length drape and proportions.",
+      motionHint: "full-length silhouette, fabric flow, and tailoring"
+    },
+    footwear: {
+      noun: "footwear",
+      framing: "low-angle three-quarter or ankle-down studio fashion shot highlighting the shoes",
+      placement: "Put the exact shoes/footwear from Image 2 (Product) onto the feet of the model from Image 1 (Model), keeping the sole, lacing, and silhouette 100% accurate.",
+      motionHint: "shoe profile, sole details, and material finish"
+    },
+    watch: {
+      noun: "watch",
+      framing: "close-up wrist and upper-body luxury studio shot",
+      placement: "Place the exact wristwatch from Image 2 (Product) naturally onto the wrist of the model from Image 1 (Model), with realistic strap fit and metallic/glass reflections.",
+      motionHint: "watch dial, bezel, strap, and metallic reflections"
+    },
+    jewelry: {
+      noun: "jewelry piece",
+      framing: "beauty close-up studio shot focusing on the face, neck, or hand where the jewelry is worn",
+      placement: "Adorn the exact person from Image 1 (Model) with the exact jewelry piece (earrings, ring, necklace, or bracelet) from Image 2 (Product) in its natural wearing position, with realistic skin contact and specular highlights.",
+      motionHint: "gemstone sparkle, metal luster, and fine craftsmanship"
+    },
+    accessories: {
+      noun: "accessory",
+      framing: "editorial studio fashion shot",
+      placement: "Style the exact person from Image 1 (Model) holding or wearing the exact accessory (bag, sunglasses, or cap) from Image 2 (Product) naturally.",
+      motionHint: "hardware, material texture, and overall styling"
+    }
+  };
+
+  function onCategoryChange() {
+    state.category = document.getElementById("categorySelect").value;
+    updatePromptPreview();
+  }
+
+  const apiKeyInput = document.getElementById("apiKey");
+  const modelSelect = document.getElementById("modelSelect");
+
+  function getProvider() {
+    const [provider, model] = modelSelect.value.split(":");
+    return { provider, model };
+  }
+
+  function onProviderChange() {
+    const { provider } = getProvider();
+    const labels = {
+      gemini: "Gemini API Key:",
+      fashn: "Fashn.ai API Key:",
+      kling: "Kling AI API Key:",
+      ideogram: "Ideogram API Key:",
+      midjourney: "Midjourney Proxy Key:"
+    };
+    document.getElementById("apiKeyLabel").textContent = labels[provider] || "API Key:";
+    apiKeyInput.value = localStorage.getItem(`api_key_${provider}`) || "";
+  }
+
+  apiKeyInput.addEventListener("input", () => {
+    const { provider } = getProvider();
+    localStorage.setItem(`api_key_${provider}`, apiKeyInput.value.trim());
+  });
+  onProviderChange();
+
+  document.querySelectorAll("#bgOptions .bg-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#bgOptions .bg-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.bg = btn.dataset.bg;
+      updatePromptPreview();
+    });
+  });
+
+  document.getElementById("customColor").addEventListener("input", (e) => {
+    document.querySelectorAll("#bgOptions .bg-chip").forEach(b => b.classList.remove("active"));
+    state.bg = `solid studio background with hex color ${e.target.value}`;
+    updatePromptPreview();
+  });
+
+  document.querySelectorAll("#ratioOptions .bg-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#ratioOptions .bg-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.ratio = btn.dataset.ratio;
+      updatePromptPreview();
+    });
+  });
+  updatePromptPreview();
+
+  function loadImg(event, key) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result.split(",")[1];
+      state.images[key] = { mimeType: file.type || "image/png", data: base64, dataUrl: reader.result };
+      const box = document.getElementById(`box-${key}`);
+      box.classList.add("has-img");
+      let img = box.querySelector("img.preview");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "preview";
+        box.appendChild(img);
+      }
+      img.src = reader.result;
+      updatePromptPreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearImg(event, key) {
+    event.stopPropagation();
+    state.images[key] = null;
+    const box = document.getElementById(`box-${key}`);
+    box.classList.remove("has-img");
+    const img = box.querySelector("img.preview");
+    if (img) img.remove();
+    document.getElementById(`file-${key}`).value = "";
+    updatePromptPreview();
+  }
+
+  function buildAutoPromptText() {
+    const cfg = CATEGORY_CONFIG[state.category] || CATEGORY_CONFIG.tops;
+    let prompt = `Create a high-end US/European luxury & high-street e-commerce ${cfg.framing} (Zara / COS / Net-a-Porter editorial standard). `;
+    prompt += `${cfg.placement} `;
+    prompt += `Preserve the model's exact face, skin texture, and identity, and preserve the product's exact color, material texture, stitching, and any logos or branding without distortion. `;
+    if (state.images.style) {
+      prompt += `Match the effortless editorial pose, camera framing, and styling from Image 3 (Style Reference). `;
+    }
+    prompt += `Place the subject in a ${state.bg} with crisp, soft-diffused European studio lighting, natural shadows, and ${state.ratio} aspect ratio.`;
+    return prompt;
+  }
+
+  function updatePromptPreview() {
+    const box = document.getElementById("customPrompt");
+    if (box) box.value = buildAutoPromptText();
+  }
+
+  function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => {});
+    }
+    return Promise.resolve();
+  }
+
+  function copyImagePrompt() {
+    const text = document.getElementById("customPrompt").value.trim() || buildAutoPromptText();
+    copyTextSafe(text);
+    const status = document.getElementById("status");
+    status.className = "status ok";
+    status.textContent = "Image prompt copied! Paste it in Gemini Pro (gemini.google.com) with your images.";
+  }
+
+  function buildPrompt() {
+    const custom = document.getElementById("customPrompt").value.trim();
+    return custom || buildAutoPromptText();
+  }
+
+  async function generateImage() {
+    const apiKey = apiKeyInput.value.trim();
+    const status = document.getElementById("status");
+    const btn = document.getElementById("generateBtn");
+
+    if (!apiKey) {
+      status.className = "status error";
+      status.textContent = "Please enter your Gemini API Key first.";
+      return;
+    }
+    if (!state.images.model || !state.images.product) {
+      status.className = "status error";
+      status.textContent = "Please upload both a Model Image and a Product Image.";
+      return;
+    }
+
+    btn.disabled = true;
+    status.className = "status";
+    status.textContent = "Generating fashion image with Gemini...";
+
+    const parts = [
+      { text: buildPrompt() },
+      { inlineData: { mimeType: state.images.model.mimeType, data: state.images.model.data } },
+      { inlineData: { mimeType: state.images.product.mimeType, data: state.images.product.data } }
+    ];
+    if (state.images.style) {
+      parts.push({ inlineData: { mimeType: state.images.style.mimeType, data: state.images.style.data } });
+    }
+
+    const { provider, model } = getProvider();
+
+    if (provider !== "gemini") {
+      btn.disabled = false;
+      status.className = "status error";
+      status.textContent = `${provider.toUpperCase()} API requires a backend/CORS proxy for browser calls (and Midjourney has no official public API). Use Google Gemini above for direct browser generation.`;
+      return;
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || "API request failed");
+      }
+
+      const candidateParts = data.candidates?.[0]?.content?.parts || [];
+      const imgPart = candidateParts.find(p => p.inlineData);
+      if (!imgPart) {
+        throw new Error("No image returned by the model. Try adjusting your images or model.");
+      }
+
+      state.generatedImage = {
+        mimeType: imgPart.inlineData.mimeType,
+        data: imgPart.inlineData.data
+      };
+      const outUrl = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
+      document.getElementById("resultBox").innerHTML = `<img src="${outUrl}" alt="Generated Fashion Result">`;
+      document.getElementById("downloadBtn").href = outUrl;
+      document.getElementById("resultActions").style.display = "flex";
+      document.getElementById("flowPresets").style.display = "block";
+      status.className = "status ok";
+      status.textContent = "Done! You can download the image or animate it in Google Flow.";
+    } catch (err) {
+      status.className = "status error";
+      status.textContent = `Error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function getVideoPrompt(type) {
+    const cfg = CATEGORY_CONFIG[state.category] || CATEGORY_CONFIG.tops;
+    const base = `High-end US/European luxury e-commerce campaign video (Zara / COS / Farfetch standard), shot on ARRI Alexa, crisp soft-diffused studio lighting, ${state.bg}, natural skin and fabric detail, keep the ${cfg.noun} design, color, and branding 100% consistent without distortion.`;
+    const presets = {
+      turn: `The model stands poised and slowly turns 45 degrees to the side and back toward the camera with smooth, natural posture, showcasing the ${cfg.noun}. ${base}`,
+      spin360: `Smooth 360-degree studio turntable rotation: the model slowly turns in a full circle at a steady pace so customers can inspect every angle of the ${cfg.noun}. ${base}`,
+      editorial: `Subtle luxury editorial movement: the model shifts posture slightly with natural breathing motion, highlighting the ${cfg.noun} in a confident commercial pose. ${base}`,
+      zoom: `Smooth, steady cinematic camera push-in toward the ${cfg.noun} to highlight the ${cfg.motionHint} while the model holds a natural, poised stance. ${base}`,
+      walk: `Smooth 60fps slow-motion shot as the model takes two confident steps forward toward the camera and pauses in a clean studio pose, showcasing the ${cfg.noun}. ${base}`,
+      hood: `The model makes a subtle, natural hand or wrist adjustment near the ${cfg.noun} (such as adjusting a collar, tilting the wrist, or touching hair near an earring) while looking at the camera. ${base}`,
+      reveal: `The model starts in a clean side profile pose and smoothly turns toward the camera to reveal the ${cfg.noun} and its ${cfg.motionHint}. ${base}`,
+      drape: `The model holds a relaxed studio pose while soft studio lighting and subtle natural micro-movement highlight the ${cfg.motionHint} of the ${cfg.noun}. ${base}`
+    };
+    return presets[type] || presets.turn;
+  }
+
+  function selectPreset(type, btnEl) {
+    state.selectedPreset = type;
+    document.querySelectorAll("#presetGrid button").forEach(b => b.style.borderColor = "var(--line)");
+    btnEl.style.borderColor = "var(--accent)";
+    copyTextSafe(getVideoPrompt(type));
+    const status = document.getElementById("status");
+    status.className = "status ok";
+    status.textContent = "Video preset selected & prompt copied for Google Flow!";
+  }
+
+  async function generateVideo() {
+    const apiKey = localStorage.getItem("api_key_gemini") || apiKeyInput.value.trim();
+    const status = document.getElementById("status");
+    const btn = document.getElementById("genVideoBtn");
+
+    if (!apiKey) {
+      status.className = "status error";
+      status.textContent = "Please enter your Gemini API Key (with Billing enabled) to generate video.";
+      return;
+    }
+    if (!state.generatedImage) {
+      status.className = "status error";
+      status.textContent = "Please generate a fashion image first.";
+      return;
+    }
+
+    btn.disabled = true;
+    status.className = "status";
+    status.textContent = "Starting Veo video generation (this may take 1-2 minutes)...";
+
+    try {
+      const startUrl = `https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning?key=${encodeURIComponent(apiKey)}`;
+      const startRes = await fetch(startUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          instances: [{
+            prompt: getVideoPrompt(state.selectedPreset),
+            image: {
+              bytesBase64Encoded: state.generatedImage.data,
+              mimeType: state.generatedImage.mimeType
+            }
+          }],
+          parameters: { aspectRatio: state.ratio }
+        })
+      });
+      const startData = await startRes.json();
+      if (!startRes.ok) throw new Error(startData.error?.message || "Failed to start video generation");
+
+      const opName = startData.name;
+      let opData = null;
+      for (let i = 0; i < 40; i++) {
+        await new Promise(r => setTimeout(r, 5000));
+        status.textContent = `Rendering video with Veo... (${(i + 1) * 5}s)`;
+        const pollRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${opName}?key=${encodeURIComponent(apiKey)}`);
+        opData = await pollRes.json();
+        if (opData.done) break;
+      }
+
+      if (!opData?.done) throw new Error("Video generation timed out. Please try again.");
+      if (opData.error) throw new Error(opData.error.message || "Video generation failed");
+
+      const videoUri = opData.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri;
+      if (!videoUri) throw new Error("No video URI returned by Veo.");
+
+      const downloadUrl = `${videoUri}&key=${encodeURIComponent(apiKey)}`;
+      const videoBox = document.getElementById("videoBox");
+      videoBox.style.display = "block";
+      videoBox.innerHTML = `
+        <video controls autoplay loop style="width:100%; border-radius:10px; border:1px solid var(--line);" src="${downloadUrl}"></video>
+        <a href="${downloadUrl}" download="fashion-studio-video.mp4" class="tool-btn-secondary" style="display:inline-block; margin-top:8px;">&#x2b07; Download Video (MP4)</a>
+      `;
+      status.className = "status ok";
+      status.textContent = "Video generated successfully!";
+    } catch (err) {
+      status.className = "status error";
+      status.textContent = `Video Error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // UNIFIED HEADER CLIENT AUTH STATE & MULTI-TAB SYNC
+  (function(){
+    function syncHeaderClientState() {
+      var sessionRaw = sessionStorage.getItem('shoaib_client_session') || localStorage.getItem('shoaib_client_session') || localStorage.getItem('shoaib_client_profile');
+      var authBtn = document.getElementById('navAuthBtn');
+      if (!authBtn) return;
+
+      var session = null;
+      if (sessionRaw) {
+        try { session = JSON.parse(sessionRaw); } catch(e) {}
+      }
+
+      if (session && (session.email || session.name)) {
+        var isDirector = (session.email || '').toLowerCase().trim() === 'retouchershoaib@gmail.com';
+        if (isDirector) {
+          authBtn.href = '/admin';
+          authBtn.innerHTML = '&#x1f6e1;&#xfe0f; Director Console';
+          authBtn.setAttribute('title', 'Studio Director Console');
+        } else {
+          authBtn.href = '/portal';
+          authBtn.innerHTML = 'Client Portal';
+          authBtn.setAttribute('title', 'Open your client workspace');
+        }
+      } else {
+        authBtn.href = '/portal';
+        authBtn.innerHTML = 'Log In';
+        authBtn.setAttribute('title', 'Log In or Sign Up to Client Portal');
+      }
+    }
+
+    window.syncHeaderClientState = syncHeaderClientState;
+    syncHeaderClientState();
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'shoaib_client_session' || e.key === 'shoaib_client_profile' || e.key === 'shoaib_sync_ping') {
+        syncHeaderClientState();
+      }
+    });
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') syncHeaderClientState();
+    });
+    window.addEventListener('focus', syncHeaderClientState);
+  })();
+</script>
+<script src="/assets/site-nav.js" defer></script>
+</body>
+</html>
