@@ -36,8 +36,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/assets/site-nav.css">
-<link rel="stylesheet" href="/assets/editorial-light.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
+<link rel="stylesheet" href="/assets/site-nav.css?v=2">
 <style>
 :root{
   --bg:#f4f6ee;
@@ -50,6 +50,15 @@
   --accent:#c6f432;
   --accent-deep:#6b8f00;
   --on-accent:#0b1f33;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --fs-body:16.5px;
+  --lh-body:1.65;
+  --fs-hero:clamp(38px,6vw,76px);
+  --lh-hero:.99;
+  --fs-lead:clamp(17px,1.5vw,19.5px);
+  --fs-h2:clamp(28px,3.5vw,44px);
+  --lh-h2:1.1;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -1325,6 +1334,7 @@ dialog::backdrop{
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="/assets/editorial-light.css?v=2">
 </head>
 <body>
 <header>
