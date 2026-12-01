@@ -347,4 +347,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://retouchershoaib.com/how-to-edit-jewelry-photos-in-photoshop</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://retouchershoaib.com/assets/agency_showcase/jewelry-emerald-diamond-ring-after.webp</image:loc>
+      <image:title>How to Edit Jewelry Photos in Photoshop: Focus Stacking &amp; Glare Removal</image:title>
+    </image:image>
+  </url>
 </urlset>
