@@ -117,6 +117,8 @@
                 '<a href="/model-portrait-photo-retouching"><span>Model &amp; Beauty Portraits</span><em class="nav-new">Live</em></a>' +
                 '<a href="/services#still"><span>Still Life &amp; Cosmetics</span></a>' +
                 '<a href="/automotive-photo-retouching"><span>Automotive Photo Retouching</span><em class="nav-new">Live</em></a>' +
+                '<a href="/ai-fashion-photography"><span>AI Fashion &amp; Product Video</span><em class="nav-new">New</em></a>' +
+                '<a href="/ai-product-photography"><span>AI Product Photography &amp; Video</span><em class="nav-new">Free</em></a>' +
               '</div>' +
             '</details>' +
             '<a class="mob-link" href="/studio">Studio</a>' +
