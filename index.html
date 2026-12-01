@@ -187,16 +187,18 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"></noscript>
 <style>
 :root{
-  --bg:#0a0a0b;
-  --surface:#141416;
-  --text:#f1f1ec;
-  --muted:#8b8b86;
-  --line:rgba(255,255,255,.12);
-  --accent:#c8f135;
-  --on-accent:#0a0a0b;
+  --bg:#f4f6ee;
+  --surface:#ffffff;
+  --surface-2:#ecefe4;
+  --text:#0b1f33;
+  --muted:#4c5e70;
+  --line:rgba(11,31,51,.11);
+  --accent:#c6f432;
+  --accent-deep:#6b8f00;
+  --on-accent:#0b1f33;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -239,8 +241,8 @@ header{
   padding-top:env(safe-area-inset-top,0px);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 75%,transparent);
-  border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(244,246,238,.88);
+  border-bottom:1px solid var(--line);
 }
 header .wrap{
   display:flex;
@@ -251,16 +253,17 @@ header .wrap{
 }
 .logo{
   font:800 19px var(--display);
-  letter-spacing:-.01em;
+  letter-spacing:-.02em;
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:4px;
   white-space:nowrap;
   flex-shrink:0;
+  color:var(--text);
 }
 .logo sup{
   font-size:10px;
-  color:var(--accent);
+  color:var(--accent-deep);
 }
 nav{
   display:flex;
@@ -277,8 +280,8 @@ nav a:hover{
   color:var(--text);
 }
 nav a.cur{
-  color:var(--accent);
-  font-weight:600;
+  color:var(--text);
+  font-weight:700;
 }
 .nav-actions{
   display:flex;
@@ -294,29 +297,29 @@ nav a.cur{
   justify-content:center;
   padding:13px 26px;
   border-radius:99px;
-  font:500 15px var(--body);
-  border:1px solid var(--line);
-  background:none;
+  font:600 15px var(--body);
+  border:1px solid rgba(11,31,51,.18);
+  background:var(--surface);
   color:var(--text);
   cursor:pointer;
   transition:transform .25s ease,background .25s,color .25s,border-color .25s;
   will-change:transform;
 }
 .btn.p{
-  background:var(--accent);
-  color:var(--on-accent);
-  border-color:var(--accent);
+  background:var(--text);
+  color:#ffffff;
+  border-color:var(--text);
   font-weight:600;
 }
 .btn:hover{
-  background:var(--text);
-  color:var(--bg);
+  background:var(--surface-2);
+  color:var(--text);
   border-color:var(--text);
 }
 .btn.p:hover{
-  background:#ffffff;
-  color:#000000;
-  border-color:#ffffff;
+  background:#163352;
+  color:#ffffff;
+  border-color:#163352;
   transform:scale(1.02);
 }
 
@@ -326,33 +329,38 @@ nav a.cur{
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:140px 0 70px;
+  padding:128px 0 70px;
   position:relative;
   overflow:hidden;
   background:
-    radial-gradient(ellipse 75% 88% at 75% 50%, #000000 0%, #000000 55%, rgba(10,10,11,0.5) 80%, transparent 100%),
-    linear-gradient(to bottom, transparent 70%, var(--bg) 100%),
+    radial-gradient(closest-side at 86% 18%, rgba(198,244,50,.22), transparent 68%),
     var(--bg);
 }
 .hero .wrap{
   display:grid;
   grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   align-items:center;
-  gap:clamp(8px,3vw,40px);
+  gap:clamp(16px,3.2vw,44px);
   position:relative;
   z-index:2;
 }
 .hero h1{
-  font-size:clamp(36px,4.5vw,78px);
+  font-size:clamp(36px,4.5vw,76px);
   line-height:1.02;
-  letter-spacing:-.03em;
+  letter-spacing:-.035em;
+  color:var(--text);
 }
 .ring{
   position:relative;
   aspect-ratio:1;
   width:100%;
-  max-width:680px;
+  max-width:620px;
   justify-self:end;
+  border-radius:32px;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 50%, #050507 0%, #0b1929 100%);
+  border:1px solid rgba(11,31,51,.12);
+  box-shadow:0 28px 70px rgba(11,31,51,.16);
 }
 .ring video{
   position:relative;
@@ -382,22 +390,16 @@ nav a.cur{
   opacity:0;
 }
 @media(max-width:860px){
-  .hero{
-    background:
-      radial-gradient(ellipse 95% 65% at 50% 75%, #000000 0%, #000000 55%, rgba(10,10,11,0.65) 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 70%, var(--bg) 100%),
-      var(--bg);
-  }
   .hero .wrap{
     grid-template-columns:1fr;
   }
   .ring{
     max-width:92vw;
     justify-self:center;
-    margin-top:8px;
+    margin-top:16px;
   }
   .hero h1{
-    font-size:clamp(36px,10vw,84px);
+    font-size:clamp(36px,9.5vw,72px);
   }
   .hero-eyebrow{
     font-size:11px;
@@ -414,7 +416,7 @@ nav a.cur{
   left:clamp(-320px, -18vw, -100px);
   top:clamp(40px, 14vh, 180px);
   border-radius:50%;
-  background:radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 68%);
+  background:radial-gradient(circle, rgba(198,244,50,.22), transparent 68%);
   animation:driftLeft 13s ease-in-out infinite alternate;
   pointer-events:none;
   z-index:1;
@@ -428,13 +430,13 @@ nav a.cur{
   align-items:center;
   gap:8px;
   padding:7px 16px;
-  background:rgba(212,255,0,.08);
-  border:1px solid rgba(212,255,0,.32);
+  background:var(--surface);
+  border:1px solid var(--line);
   border-radius:99px;
   font:600 12.5px/1.35 var(--display);
   letter-spacing:.05em;
   text-transform:uppercase;
-  color:var(--accent);
+  color:var(--text);
   margin-bottom:22px;
   max-width:100%;
   box-sizing:border-box;
@@ -442,11 +444,11 @@ nav a.cur{
   animation:fade .9s .1s forwards;
 }
 .hero-eyebrow .dot{
-  width:6px;
-  height:6px;
+  width:8px;
+  height:8px;
   border-radius:50%;
   background:var(--accent);
-  box-shadow:0 0 8px var(--accent);
+  border:1px solid rgba(11,31,51,.3);
   display:inline-block;
   flex-shrink:0;
 }
@@ -475,7 +477,7 @@ h1 .l span{
   color:var(--muted);
   margin:0 0 36px;
   font-size:clamp(16px,1.5vw,19px);
-  line-height:1.6;
+  line-height:1.65;
   opacity:0;
   animation:fade .9s .9s forwards;
 }
@@ -495,7 +497,7 @@ h1 .l span{
   border-block:1px solid var(--line);
   overflow:hidden;
   padding:20px 0;
-  background:rgba(255,255,255,.015);
+  background:var(--surface);
 }
 .marq div{
   display:flex;
@@ -503,7 +505,7 @@ h1 .l span{
   animation:m 28s linear infinite;
 }
 .marq span{
-  font:500 22px var(--display);
+  font:600 20px var(--display);
   padding-right:56px;
   color:var(--muted);
   white-space:nowrap;
@@ -511,9 +513,9 @@ h1 .l span{
   align-items:center;
 }
 .marq span b{
-  color:var(--accent);
-  font-weight:500;
-  margin-right:20px;
+  color:var(--accent-deep);
+  font-weight:700;
+  margin-right:18px;
 }
 @keyframes m{
   to{transform:translateX(-50%)}
@@ -521,19 +523,19 @@ h1 .l span{
 
 /* SECTIONS */
 section{
-  padding:clamp(72px,11vw,140px) 0;
+  padding:clamp(72px,10vw,124px) 0;
   position:relative;
 }
 
 /* STATEMENT SECTION */
 .stmt{
-  font:800 clamp(30px,5vw,68px)/1.08 var(--display);
+  font:800 clamp(30px,5vw,66px)/1.08 var(--display);
   letter-spacing:-.025em;
   max-width:1000px;
   margin:0;
 }
 .stmt span{
-  color:#2c2c2e;
+  color:#c0c6b5;
   transition:color .35s;
 }
 .stmt span.on{
@@ -542,15 +544,17 @@ section{
 
 /* HEADINGS */
 h2{
-  font:800 clamp(32px,5vw,64px)/1 var(--display);
-  letter-spacing:-.03em;
+  font:800 clamp(32px,5vw,60px)/1.02 var(--display);
+  letter-spacing:-.035em;
   margin:0 0 20px;
+  color:var(--text);
 }
 .lead{
   color:var(--muted);
   max-width:600px;
   margin:0 0 48px;
   font-size:clamp(16px,1.3vw,18px);
+  line-height:1.65;
 }
 
 /* ROWS (WHAT WE RETOUCH) */
@@ -564,28 +568,34 @@ h2{
   gap:20px;
   padding:34px 0;
   border-bottom:1px solid var(--line);
-  transition:padding .4s cubic-bezier(.2,.8,.2,1);
+  transition:padding .4s cubic-bezier(.2,.8,.2,1), background .3s;
   cursor:pointer;
 }
 .row h3{
-  font:800 clamp(28px,4.4vw,60px)/1 var(--display);
-  letter-spacing:-.025em;
+  font:800 clamp(28px,4.4vw,56px)/1.02 var(--display);
+  letter-spacing:-.03em;
   margin:0;
+  color:var(--text);
   transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s;
 }
 .row p{
   margin:0;
   color:var(--muted);
-  max-width:320px;
+  max-width:340px;
   transition:color .3s;
   font-size:16px;
 }
 .row:hover{
   padding-inline:20px;
+  background:var(--surface);
 }
 .row:hover h3{
   transform:translateX(12px);
-  color:var(--accent);
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:5px;
+  text-underline-offset:6px;
 }
 .row:hover p{
   color:var(--text);
@@ -603,29 +613,37 @@ h2{
   z-index:90;
   opacity:0;
   scale:.7;
-  transition:opacity .3s,scale .45s cubic-bezier(.2,.8,.2,1);
+  transition:opacity .3s,scale .45s cubic-bezier(.2,.8,.2,1),width .25s ease,height .25s ease;
   display:grid;
   place-items:end start;
   padding:24px;
   font:800 22px var(--display);
   color:#ffffff;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:0 24px 60px rgba(0,0,0,.7);
+  border:1px solid rgba(11,31,51,.18);
+  box-shadow:0 24px 60px rgba(11,31,51,.25);
   background-size:cover;
   background-position:center;
+}
+.peek.land54{
+  width:410px;
+  height:328px;
+}
+.peek.land169{
+  width:460px;
+  height:260px;
 }
 .peek::before{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.15) 55%, transparent 100%);
+  background:linear-gradient(to top, rgba(11,31,51,.85) 0%, rgba(11,31,51,.15) 55%, transparent 100%);
   z-index:1;
 }
 .peek span{
   position:relative;
   z-index:2;
-  text-shadow:0 2px 8px rgba(0,0,0,.8);
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
 }
 .peek.on{
   opacity:1;
@@ -644,13 +662,15 @@ h2{
 .card{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:22px;
+  border-radius:24px;
   padding:34px;
-  transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 10px 30px rgba(11,31,51,.04);
+  transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
 }
 .card:hover{
-  border-color:var(--accent);
-  transform:translateY(-6px);
+  border-color:var(--text);
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(11,31,51,.08);
 }
 .card h3{
   font:800 26px/1.1 var(--display);
@@ -677,9 +697,9 @@ h2{
 }
 .card li::before{
   content:"+";
-  color:var(--accent);
+  color:var(--accent-deep);
   margin-right:12px;
-  font-weight:700;
+  font-weight:800;
   font-size:18px;
 }
 
@@ -690,12 +710,12 @@ h2{
   gap:40px;
 }
 .steps div{
-  border-top:2px solid var(--accent);
+  border-top:3px solid var(--accent);
   padding-top:24px;
 }
 .steps b{
   font:800 56px/1 var(--display);
-  color:var(--accent);
+  color:var(--text);
 }
 .steps h3{
   font:800 24px var(--display);
@@ -708,9 +728,9 @@ h2{
   font-size:16px;
 }
 .steps small{
-  color:var(--text);
+  color:var(--accent-deep);
   font-size:14px;
-  font-weight:500;
+  font-weight:700;
 }
 
 /* SPECS (FILES AND DELIVERY) */
@@ -769,8 +789,6 @@ h2{
   overflow: hidden;
   width: 100%;
   margin-top: 24px;
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   padding: 10px 0;
 }
 
@@ -779,10 +797,6 @@ h2{
   width: max-content;
   animation: brandsScrollLeft 28s linear infinite;
   will-change: transform;
-}
-
-.brands-marquee-wrap:hover .brands-marquee-track {
-  animation-play-state: paused;
 }
 
 @keyframes brandsScrollLeft {
@@ -804,8 +818,8 @@ h2{
   }
 }
 .logo-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: #0b1f33;
+  border: 1px solid rgba(11,31,51,.15);
   border-radius: 18px;
   height: 104px;
   display: flex;
@@ -817,9 +831,9 @@ h2{
   flex-shrink: 0;
 }
 .logo-card:hover {
-  border-color: rgba(200, 241, 53, 0.45);
+  border-color: var(--accent);
   transform: translateY(-2px);
-  background: #18181b;
+  background: #132d48;
 }
 .logo-card img {
   max-height: 48px;
@@ -901,18 +915,18 @@ h2{
 }
 .rev-btn:hover {
   background: var(--text);
-  color: var(--bg);
+  color: #ffffff;
   border-color: var(--text);
   transform: scale(1.06);
 }
 .rev-card-wrapper {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 26px;
   padding: clamp(32px, 5vw, 60px);
   position: relative;
   min-height: 290px;
-  box-shadow: 0 16px 40px rgba(0,0,0,.3);
+  box-shadow: 0 16px 40px rgba(11,31,51,.05);
   overflow: hidden;
   user-select: text;
 }
@@ -922,12 +936,12 @@ h2{
   left: 0;
   right: 0;
   height: 3px;
-  background: rgba(255, 255, 255, .06);
+  background: var(--surface-2);
 }
 .rev-progress-fill {
   height: 100%;
   width: 0%;
-  background: var(--accent);
+  background: var(--accent-deep);
   transition: width 0.08s linear;
 }
 .rev-slide {
@@ -942,13 +956,13 @@ h2{
   transform: translateY(0);
 }
 .rev-stars {
-  color: var(--accent);
+  color: var(--accent-deep);
   font-size: 18px;
   letter-spacing: 3px;
   margin-bottom: 20px;
 }
 .rev-slide .quote {
-  font: 500 clamp(20px, 2.4vw, 30px)/1.42 var(--display);
+  font: 500 clamp(20px, 2.4vw, 29px)/1.45 var(--display);
   letter-spacing: -.015em;
   color: var(--text);
   margin: 0 0 28px;
@@ -965,10 +979,10 @@ h2{
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(255,255,255,.08);
-  border: 1px solid var(--line);
-  color: var(--accent);
-  font: 800 16px/50px var(--display);
+  background: var(--accent);
+  border: 1px solid rgba(11,31,51,.15);
+  color: var(--text);
+  font: 800 16px/48px var(--display);
   text-align: center;
   letter-spacing: -0.02em;
   flex-shrink: 0;
@@ -988,11 +1002,11 @@ h2{
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: var(--accent);
+  color: var(--accent-deep);
   text-transform: uppercase;
   letter-spacing: .08em;
   margin-top: 4px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .leave-review-bar {
   margin-top: 24px;
@@ -1001,16 +1015,16 @@ h2{
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  padding: 18px 24px;
+  padding: 20px 26px;
   border: 1px dashed var(--line);
-  border-radius: 16px;
-  background: rgba(255,255,255,.015);
+  border-radius: 18px;
+  background: var(--surface);
 }
 .leave-review-bar b {
   color: var(--text);
-  font-weight: 500;
+  font-weight: 700;
   display: block;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 .leave-review-bar span {
   color: var(--muted);
@@ -1030,19 +1044,29 @@ summary{
   padding:26px 0;
   font:800 clamp(20px,2.4vw,28px)/1.2 var(--display);
   letter-spacing:-.015em;
+  color:var(--text);
 }
 summary::-webkit-details-marker{
   display:none;
 }
 summary::after{
   content:"+";
-  color:var(--accent);
-  font-size:32px;
+  color:var(--text);
+  font-size:28px;
   line-height:1;
-  transition:rotate .35s cubic-bezier(.2,.8,.2,1);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--surface);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  transition:rotate .35s cubic-bezier(.2,.8,.2,1), background .2s;
 }
 details[open] summary::after{
-  rotate:135deg;
+  rotate:45deg;
+  background:var(--accent);
 }
 details p{
   margin:0 0 26px;
@@ -1055,8 +1079,8 @@ details p{
 
 /* CONTACT FORM */
 .end h2{
-  font-size:clamp(40px,8vw,120px);
-  line-height:.96;
+  font-size:clamp(40px,7vw,96px);
+  line-height:.98;
 }
 form{
   display:grid;
@@ -1072,6 +1096,7 @@ label{
   display:block;
   color:var(--muted);
   font-size:14px;
+  font-weight:600;
   margin-bottom:8px;
 }
 input[type=text],input[type=email],select,textarea{
@@ -1085,24 +1110,24 @@ input[type=text],input[type=email],select,textarea{
   transition:border-color .2s;
 }
 input:focus,select:focus,textarea:focus{
-  outline:2px solid var(--accent);
+  outline:2px solid var(--text);
   outline-offset:1px;
-  border-color:var(--accent);
+  border-color:var(--text);
 }
 input::placeholder,textarea::placeholder{
   color:var(--muted);
-  opacity:.42;
+  opacity:.55;
 }
 textarea{
   min-height:120px;
   resize:vertical;
 }
 #ok{
-  color:var(--accent);
+  color:var(--accent-deep);
   margin:0;
   min-height:1.6em;
   align-self:center;
-  font-weight:500;
+  font-weight:600;
   font-size:15px;
 }
 
@@ -1130,7 +1155,9 @@ footer a{
   transition:color .2s;
 }
 footer a:hover{
-  color:var(--accent);
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:var(--accent-deep);
 }
 
 /* ACCESSIBILITY & FOCUS */
@@ -1364,6 +1391,7 @@ footer a:hover{
 
 </style>
 <link rel="stylesheet" href="/assets/site-nav.css">
+<link rel="stylesheet" href="/assets/editorial-light.css">
 </head>
 <body>
 <header>
@@ -1621,11 +1649,11 @@ footer a:hover{
         <h3>Editorial beauty</h3>
         <p>Real skin texture, never plastic.</p>
       </a>
-      <a class="row" href="/ecommerce-product-retouching" data-h="190" data-t="E-Commerce &amp; Product Packshots" data-img="/assets/agency_showcase/ecommerce-eyewear-glare-removal-after.webp">
+      <a class="row" href="/ecommerce-product-retouching" data-h="190" data-shape="land54" data-t="E-Commerce &amp; Product Packshots" data-img="/assets/agency_showcase/ecommerce-eyewear-glare-removal-after.webp">
         <h3>E-commerce &amp; packshots</h3>
         <p>Eyewear, bags, shoes, paths &amp; shadows &middot; Volume batch rates.</p>
       </a>
-      <a class="row" href="/automotive-photo-retouching" data-h="210" data-t="Automotive and vehicles" data-img="/assets/agency_showcase/porsche-935-trackside-retouching-after.webp">
+      <a class="row" href="/automotive-photo-retouching" data-h="210" data-shape="land169" data-t="Automotive and vehicles" data-img="/assets/agency_showcase/porsche-935-trackside-retouching-after.webp">
         <h3>Automotive and vehicles</h3>
         <p>Clean paintwork, glare removal, true reflections.</p>
       </a>
@@ -1652,7 +1680,7 @@ footer a:hover{
           <li>Focus stacking and reflection cleanup</li>
           <li>Metal color matched to the real piece</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/jewelry-watch-photo-retouching" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore Jewelry &amp; Watch Retouching &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/jewelry-watch-photo-retouching" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore Jewelry &amp; Watch Retouching &rarr;</a></p>
       </article>
 
       <article class="card">
@@ -1664,7 +1692,7 @@ footer a:hover{
           <li>Color matching to swatches</li>
           <li>3D ghost mannequin and neck joins</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/ghost-mannequin-fashion-photo-retouching" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore Ghost Mannequin &amp; Fashion &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/ghost-mannequin-fashion-photo-retouching" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore Ghost Mannequin &amp; Fashion &rarr;</a></p>
       </article>
 
       <article class="card">
@@ -1676,7 +1704,7 @@ footer a:hover{
           <li>Eye, lip and teeth refinement</li>
           <li>Color grading to your reference</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/model-portrait-photo-retouching" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore Model &amp; Beauty Portraits &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/model-portrait-photo-retouching" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore Model &amp; Beauty Portraits &rarr;</a></p>
       </article>
 
       <article class="card">
@@ -1688,7 +1716,7 @@ footer a:hover{
           <li>Strap composites &amp; contact shadows</li>
           <li>Pure white #FFFFFF marketplace exports</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/ecommerce-product-retouching" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore E-Commerce Retouching &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/ecommerce-product-retouching" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore E-Commerce Retouching &rarr;</a></p>
       </article>
 
       <article class="card">
@@ -1700,7 +1728,7 @@ footer a:hover{
           <li>Window glare and crowd removal</li>
           <li>Natural tire and ground shadows</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/automotive-photo-retouching" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore Automotive Retouching &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/automotive-photo-retouching" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore Automotive Retouching &rarr;</a></p>
       </article>
 
       <article class="card">
@@ -1712,7 +1740,7 @@ footer a:hover{
           <li>Dedicated brand style guides</li>
           <li>Priority turnaround on request</li>
         </ul>
-        <p style="margin:16px 0 0"><a href="/model-portrait-photo-retouching#headshots" style="color:var(--accent);font-weight:600;font-size:14.5px">Explore Headshots &amp; Portraits &rarr;</a></p>
+        <p style="margin:16px 0 0"><a href="/model-portrait-photo-retouching#headshots" style="color:var(--text);font-weight:700;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--accent-deep);text-underline-offset:3px">Explore Headshots &amp; Portraits &rarr;</a></p>
       </article>
     </div>
     <div style="margin-top:36px">
@@ -1722,20 +1750,20 @@ footer a:hover{
 </section>
 
 <!-- INTERACTIVE BEFORE/AFTER QUALITY PROOF -->
-<section class="home-ba-section" id="proof" style="padding: clamp(60px, 8vw, 90px) 0; background: #08080a; border-top: 1px solid var(--line);">
+<section class="home-ba-section" id="proof" style="padding: clamp(60px, 8vw, 96px) 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
   <div class="wrap">
     <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
       <div class="hero-eyebrow" style="margin-bottom: 12px;"><span class="dot" aria-hidden="true"></span><span>Studio Benchmark Proof</span></div>
       <h2 style="font: 800 clamp(28px, 4vw, 44px)/1.15 var(--display); letter-spacing: -0.02em; margin-bottom: 14px;">16-Bit Hand Retouching vs. Raw Capture</h2>
       <p style="color: var(--muted); font-size: clamp(15px, 1.8vw, 17px); line-height: 1.6;">Slide to inspect hand-polished diamond facets, prong cleaning, and authentic metal luster without artificial CGI blur.</p>
     </div>
-    <div class="ba home-ba" id="homeBa" style="position:relative;aspect-ratio:16/10;max-width:1040px;margin:0 auto;border-radius:20px;overflow:hidden;background:#101012;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6);touch-action:pan-y;">
+    <div class="ba home-ba" id="homeBa" style="position:relative;aspect-ratio:16/10;max-width:1040px;margin:0 auto;border-radius:24px;overflow:hidden;background:#0b1929;border:1px solid var(--line);box-shadow:0 24px 60px rgba(11,31,51,.14);touch-action:pan-y;">
       <img src="/assets/luxury-jewelry-retouching-before.webp" alt="Raw fine jewelry ring before retouching with metal imperfections and dust" width="1400" height="1050" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
       <img class="af" src="/assets/luxury-jewelry-retouching-after.webp" alt="Finished fine jewelry ring after retouching with pristine diamond fire and metal polish" width="1400" height="1050" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(50% 0, 100% 0, 100% 100%, 50% 100%);">
-      <span class="tag b" style="position:absolute;left:20px;top:20px;background:rgba(10,10,12,.8);border:1px solid rgba(255,255,255,.14);padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff;backdrop-filter:blur(8px);pointer-events:none;z-index:2;">Before: Raw Capture</span>
-      <span class="tag a" style="position:absolute;right:20px;top:20px;background:rgba(10,10,12,.8);border:1px solid rgba(200, 241, 53, .35);padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);backdrop-filter:blur(8px);pointer-events:none;z-index:2;">After: Studio Finished</span>
-      <div class="hd" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);box-shadow:0 0 16px rgba(200, 241, 53, .6);pointer-events:none;z-index:3;transform:translateX(-50%);">
-        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#0a0a0b;border:2px solid var(--accent);box-shadow:0 4px 20px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;">&#x2194;</div>
+      <span class="tag b" style="position:absolute;left:20px;top:20px;background:rgba(11,31,51,.84);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff;backdrop-filter:blur(8px);pointer-events:none;z-index:2;">Before: Raw Capture</span>
+      <span class="tag a" style="position:absolute;right:20px;top:20px;background:var(--accent);border:1px solid rgba(11,31,51,.2);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text);pointer-events:none;z-index:2;">After: Studio Finished</span>
+      <div class="hd" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);box-shadow:0 0 16px rgba(198,244,50,.8);pointer-events:none;z-index:3;transform:translateX(-50%);">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--text);border:2px solid var(--accent);box-shadow:0 4px 20px rgba(11,31,51,.4);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;">&#x2194;</div>
       </div>
       <input type="range" min="0" max="100" value="50" aria-label="Slide to compare raw image and finished studio retouching" aria-valuenow="50" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4;">
     </div>
@@ -1837,14 +1865,17 @@ footer a:hover{
 <!-- BRANDS WE WORK WITH & CLIENT TESTIMONIALS -->
 <section id="reviews" class="brands-reviews-section">
   <div class="wrap">
-    
-    <!-- 1. BRANDS WE WORK WITH -->
+    <!-- 1. BRANDS WE WORK WITH HEADER -->
     <div class="brands-block">
       <div class="brands-header">
         <h2>Brands we work with</h2>
         <p class="lead" style="margin:0 0 28px">Trusted by bespoke tailors, jewelry studios, and international fashion brands across the US, UK and Europe.</p>
       </div>
-      <div class="brands-marquee-wrap" aria-label="Partner Brand Logos Marquee">
+    </div>
+  </div>
+
+  <!-- FULL-BLEED EDGE-TO-EDGE BRANDS MARQUEE (ALWAYS RUNNING, ZERO BLUR) -->
+  <div class="brands-marquee-wrap" aria-label="Partner Brand Logos Marquee">
         <div class="brands-marquee-track">
           <!-- GROUP 1 -->
           <div class="brands-logo-group">
@@ -1926,8 +1957,8 @@ footer a:hover{
           </div>
         </div>
       </div>
-    </div>
 
+  <div class="wrap">
     <!-- 2. CLIENT TESTIMONIALS SLIDER -->
     <div class="reviews-block">
       <div class="reviews-header">
@@ -2203,20 +2234,24 @@ footer a:hover{
 
   // 2. INTERACTIVE CURSOR-FOLLOWING PEEK PREVIEW CARD
   var pk = document.getElementById('peek');
-  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  var tx = 0, ty = 0, cx = 0, cy = 0, halfH = 200, raf = null;
   function loop(){
     cx += (tx - cx) * 0.14;
     cy += (ty - cy) * 0.14;
-    pk.style.transform = 'translate(' + (cx + 28) + 'px,' + (cy - 200) + 'px) rotate(' + ((tx - cx) * 0.05) + 'deg)';
+    pk.style.transform = 'translate(' + (cx + 28) + 'px,' + (cy - halfH) + 'px) rotate(' + ((tx - cx) * 0.05) + 'deg)';
     raf = requestAnimationFrame(loop);
   }
   document.querySelectorAll('.row').forEach(function(r){
     r.addEventListener('mouseenter', function(e){
       var title = r.dataset.t || '';
       var img = r.dataset.img || '';
+      var shape = r.dataset.shape || '';
       var span = pk.querySelector('span');
       if (span) span.textContent = title;
       if (img) pk.style.backgroundImage = 'url("' + img + '")';
+      pk.classList.remove('land54', 'land169');
+      if (shape) pk.classList.add(shape);
+      halfH = shape === 'land169' ? 130 : (shape === 'land54' ? 164 : 200);
       tx = cx = e.clientX;
       ty = cy = e.clientY;
       pk.classList.add('on');
@@ -2225,7 +2260,7 @@ footer a:hover{
     r.addEventListener('mousemove', function(e){
       tx = e.clientX;
       ty = e.clientY;
-      if (rm) pk.style.transform = 'translate(' + (tx + 28) + 'px,' + (ty - 200) + 'px)';
+      if (rm) pk.style.transform = 'translate(' + (tx + 28) + 'px,' + (ty - halfH) + 'px)';
     });
     r.addEventListener('mouseleave', function(){
       pk.classList.remove('on');
