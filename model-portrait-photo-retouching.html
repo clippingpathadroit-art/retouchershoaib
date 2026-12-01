@@ -195,7 +195,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
 <link rel="stylesheet" href="/assets/site-nav.css">
 <link rel="stylesheet" href="/assets/editorial-light.css">
 <style>
@@ -209,8 +209,6 @@
   --accent:#c6f432;
   --accent-deep:#5b7a00;
   --on-accent:#0b1f33;
-  --display:"Outfit","Helvetica Neue",Arial,sans-serif;
-  --body:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -228,7 +226,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:400 16.5px/1.65 var(--body);
+  font:400 var(--fs-body)/var(--lh-body) var(--body);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
@@ -374,7 +372,7 @@ nav a.cur,.nav-drop-btn.cur{
   margin-bottom:20px;
 }
 .hero h1{
-  font:800 clamp(38px,6vw,76px)/.99 var(--display);
+  font:800 var(--fs-hero)/var(--lh-hero) var(--display);
   letter-spacing:-.035em;
   margin:0 0 22px;
   color:var(--text);
@@ -388,7 +386,7 @@ nav a.cur,.nav-drop-btn.cur{
 }
 .hero .lead{
   color:var(--muted);
-  font-size:clamp(17px,1.5vw,19.5px);
+  font-size:var(--fs-lead);
   line-height:1.62;
   margin:0 0 28px;
   max-width:65ch;
@@ -515,7 +513,7 @@ nav a.cur,.nav-drop-btn.cur{
   margin-bottom:12px;
 }
 .sec-head h2, .dep h2{
-  font:800 clamp(28px,3.5vw,44px)/1.12 var(--display);
+  font:800 var(--fs-h2)/var(--lh-h2) var(--display);
   letter-spacing:-.02em;
   margin:0 0 16px;
   color:var(--text);

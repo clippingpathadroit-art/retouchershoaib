@@ -222,8 +222,6 @@
   --accent:#c6f432;
   --accent-deep:#6b8f00;
   --on-accent:#0b1f33;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -241,7 +239,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:400 17px/1.62 var(--body);
+  font:400 var(--fs-body)/var(--lh-body) var(--body);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
@@ -379,7 +377,7 @@ nav a.cur,.nav-drop-btn.cur{color:var(--text);font-weight:700}
   margin-bottom:22px;
 }
 .hero h1{
-  font:800 clamp(40px,6.4vw,82px)/.98 var(--display);
+  font:800 var(--fs-hero)/var(--lh-hero) var(--display);
   letter-spacing:-.035em;
   margin:0 0 22px;
   color:var(--text);
@@ -393,7 +391,7 @@ nav a.cur,.nav-drop-btn.cur{color:var(--text);font-weight:700}
   text-underline-offset:6px;
 }
 .hero .lead{
-  font-size:clamp(17px,1.55vw,20px);
+  font-size:var(--fs-lead);
   color:var(--muted);
   max-width:64ch;
   margin:0 0 28px;
@@ -597,7 +595,7 @@ nav a.cur,.nav-drop-btn.cur{color:var(--text);font-weight:700}
   margin-bottom:clamp(28px,4vw,44px);
 }
 .sec-head h2,.dep h2{
-  font:800 clamp(28px,3.6vw,46px)/1.08 var(--display);
+  font:800 var(--fs-h2)/var(--lh-h2) var(--display);
   letter-spacing:-.025em;
   margin:0 0 14px;
   color:var(--text);
