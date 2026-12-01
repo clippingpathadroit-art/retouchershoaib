@@ -117,44 +117,56 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"></noscript>
 <style>
 :root{
-  --bg:#0a0a0b;
-  --surface:#141416;
-  --surface-2:#1b1b1f;
-  --text:#f1f1ec;
-  --muted:#8b8b86;
-  --line:rgba(255,255,255,.12);
-  --accent:#c8f135;
-  --accent-hover:#d9fa5c;
-  --on-accent:#0a0a0b;
+  --bg:#f4f6ee;
+  --surface:#ffffff;
+  --surface-2:#ecefe4;
+  --studio-stage:#f7f8f4;
+  --text:#0b1f33;
+  --muted:#4c5e70;
+  --line:rgba(11,31,51,.11);
+  --accent:#c6f432;
+  --accent-deep:#8db80c;
+  --accent-dim:rgba(198,244,50,.22);
+  --on-accent:#0b1f33;
   --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
   --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 html{
-  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px);
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px);
   background:var(--bg);
   scroll-behavior:smooth;
+  overflow-x:clip;
 }
-*,*::before,*::after{box-sizing:inherit}
+*,*::before,*::after{box-sizing:border-box}
 body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:400 16px/1.6 var(--body);
+  font:400 16.5px/1.65 var(--body);
   overflow-x:clip;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
+p{margin:0}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .wrap{
-  max-width:1240px;
+  max-width:1200px;
   margin:0 auto;
-  padding:0 clamp(20px,4vw,48px);
+  padding:0 clamp(20px,4vw,40px);
+}
+h1,h2,h3,h4{
+  font-family:var(--display);
+  margin:0;
+  letter-spacing:-.035em;
+  line-height:1.05;
+  color:var(--text);
 }
 
-/* UNIFIED HEADER & NAVIGATION */
+/* UNIFIED HEADER ADAPTED TO WARM STONE-CREAM PALETTE */
 header{
   position:fixed;
   inset:0 0 auto;
@@ -162,8 +174,8 @@ header{
   padding-top:env(safe-area-inset-top,0px);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(244,246,238,.88);
+  border-bottom:1px solid var(--line);
 }
 header .wrap{
   display:flex;
@@ -174,14 +186,15 @@ header .wrap{
 }
 .logo{
   font:800 19px var(--display);
-  letter-spacing:-.01em;
+  letter-spacing:-.02em;
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:4px;
   white-space:nowrap;
   flex-shrink:0;
+  color:var(--text);
 }
-.logo sup{font-size:10px;color:var(--accent)}
+.logo sup{font-size:10px;color:var(--accent-deep)}
 nav{
   display:flex;
   align-items:center;
@@ -192,354 +205,184 @@ nav{
 }
 nav a{transition:color .2s}
 nav a:hover{color:var(--text)}
-nav a.cur{color:var(--accent);font-weight:600}
+nav a.cur{color:var(--text);font-weight:700}
 .nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
 
+/* Shared Dropdown & Mobile Drawer overrides for light-cream harmony */
+.nav-dd-menu{
+  background:rgba(255,255,255,.98) !important;
+  border-color:rgba(11,31,51,.12) !important;
+  box-shadow:0 24px 60px rgba(11,31,51,.14) !important;
+}
+.nav-dd-menu a{color:var(--text) !important}
+.nav-dd-menu a strong{color:var(--text) !important}
+.nav-dd-menu a span{color:var(--muted) !important}
+.nav-dd-menu a:hover,.nav-dd-menu a:focus-visible{
+  background:#eef3dc !important;
+  border-color:rgba(141,184,12,.4) !important;
+}
+.nav-dd-menu a:hover strong{color:var(--text) !important}
+.nav-new{background:var(--accent) !important;color:var(--text) !important}
+.nav-mob-btn,.mob-close{
+  border-color:rgba(11,31,51,.16) !important;
+  background:rgba(255,255,255,.75) !important;
+  color:var(--text) !important;
+}
+.mob-panel{
+  background:var(--bg) !important;
+  border-left-color:var(--line) !important;
+}
+.mob-top{border-bottom-color:var(--line) !important}
+.mob-title,.mob-link,.mob-sub a{color:var(--text) !important}
+
+/* BUTTONS */
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
-  padding:13px 26px;
+  padding:14px 26px;
   border-radius:99px;
-  font:600 15px var(--body);
-  border:1px solid var(--line);
-  background:none;
+  font:600 15px/1 var(--body);
+  border:1px solid rgba(11,31,51,.18);
+  background:var(--surface);
   color:var(--text);
   cursor:pointer;
-  transition:transform .25s ease,background .25s,color .25s,border-color .25s;
-}
-.btn.p{
-  background:var(--accent);
-  color:var(--on-accent);
-  border-color:var(--accent);
+  transition:transform .2s ease,background .2s,color .2s,border-color .2s,box-shadow .2s;
 }
 .btn:hover{
+  border-color:var(--text);
+  background:var(--surface-2);
+}
+.btn.p{
   background:var(--text);
-  color:var(--bg);
+  color:#ffffff;
   border-color:var(--text);
 }
 .btn.p:hover{
-  background:#ffffff;
-  color:#000000;
-  border-color:#ffffff;
-  transform:scale(1.02);
+  background:#163352;
+  border-color:#163352;
+  transform:translateY(-1px);
+}
+header .btn.p{
+  padding:11px 20px;
+  background:var(--accent);
+  color:var(--text);
+  border-color:var(--accent);
+  font-weight:700;
+}
+header .btn.p:hover{
+  background:#b9e619;
+  border-color:#b9e619;
 }
 
-/* HERO */
-.svc-hero{
-  padding:132px 0 48px;
-  position:relative;
-  overflow:hidden;
-}
-.svc-hero::before{
-  content:"";
-  position:absolute;
-  width:52vmax;
-  height:52vmax;
-  right:-18vmax;
-  top:-18vmax;
-  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%);
-  pointer-events:none;
-}
-.hero-eyebrow{
+/* EDITORIAL PILL */
+.pill{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  font:700 12px/1 var(--body);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--accent);
-  background:rgba(200,241,53,.09);
-  border:1px solid rgba(200,241,53,.28);
-  padding:8px 14px;
+  padding:7px 14px;
+  border:1px solid var(--line);
   border-radius:99px;
-  margin-bottom:20px;
-}
-.svc-hero h1{
-  font:800 clamp(34px,5vw,64px)/1.04 var(--display);
-  letter-spacing:-.035em;
-  margin:0 0 18px;
-  max-width:980px;
-}
-.svc-hero h1 em{
-  font-style:normal;
-  color:var(--accent);
-}
-.svc-hero .sub{
-  font-size:clamp(16px,1.5vw,19px);
+  font-size:.86rem;
+  font-weight:500;
   color:var(--muted);
-  max-width:760px;
-  margin:0 0 28px;
-}
-.hero-ctas{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:40px;
-}
-
-/* 3-STEP HYBRID PIPELINE */
-.pipeline-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-.pipe-card{
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:22px 24px;
 }
-.pipe-num{
-  font:800 12px/1 var(--display);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--accent);
-  margin-bottom:8px;
-}
-.pipe-card h2{
-  font:700 18px/1.25 var(--display);
-  margin:0 0 8px;
-}
-.pipe-card p{
-  margin:0;
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.6;
-}
-
-/* SECTIONS */
-.sec{
-  padding:56px 0;
-  border-top:1px solid var(--line);
-}
-.sec-head{
-  max-width:780px;
-  margin-bottom:32px;
-}
-.sec-kicker{
+.pill i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  border:1px solid rgba(11,31,51,.25);
   display:inline-block;
-  font:700 12px/1 var(--body);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--accent);
-  margin-bottom:10px;
-}
-.sec-head h2{
-  font:800 clamp(26px,3.4vw,42px)/1.1 var(--display);
-  letter-spacing:-.025em;
-  margin:0 0 10px;
-}
-.sec-head p{
-  margin:0;
-  color:var(--muted);
-  font-size:15.5px;
 }
 
-/* 17 PRESETS GRIDS */
-.preset-cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.p-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px 20px;
-  transition:border-color .2s ease,transform .2s ease;
-}
-.p-card:hover{
-  border-color:rgba(200,241,53,.45);
-  transform:translateY(-2px);
-}
-.p-tag{
-  display:inline-block;
-  font:700 11px/1 var(--display);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--accent);
-  background:rgba(200,241,53,.1);
-  border:1px solid rgba(200,241,53,.25);
-  padding:5px 9px;
-  border-radius:6px;
-  margin-bottom:10px;
-}
-.p-card h3{
-  font:700 16.5px/1.25 var(--display);
-  margin:0 0 6px;
-}
-.p-card p{
-  margin:0;
-  font-size:13.5px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-/* MANUAL QA ADVANTAGE */
-.qa-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-.qa-box{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:24px;
-}
-.qa-box.win{border-color:rgba(200,241,53,.35)}
-.qa-box h3{
-  font:700 19px/1.25 var(--display);
-  margin:0 0 12px;
-}
-.qa-list{
-  list-style:none;
-  margin:0;
-  padding:0;
-  display:grid;
-  gap:10px;
-}
-.qa-list li{
-  font-size:14.5px;
-  color:var(--muted);
-  padding-left:20px;
+/* HERO */
+.hero{
+  padding:116px 0 48px;
   position:relative;
 }
-.qa-box.win .qa-list li::before{
-  content:"✓";
-  color:var(--accent);
-  font-weight:800;
+.hero::after{
+  content:"";
   position:absolute;
-  left:0;
+  right:-10%;
+  top:-14%;
+  width:560px;
+  height:560px;
+  background:radial-gradient(closest-side,rgba(198,244,50,.28),transparent);
+  pointer-events:none;
 }
-.qa-box.risk .qa-list li::before{
-  content:"×";
-  color:#ef4444;
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:44px;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+.hero h1{
+  font-size:clamp(2.7rem,5.2vw,4.5rem);
   font-weight:800;
+  margin:22px 0 20px;
+  line-height:1.02;
+}
+.hero h1 .hl{
+  display:inline-block;
+  position:relative;
+  color:var(--text);
+}
+.hero h1 .hl::after{
+  content:"";
   position:absolute;
   left:0;
+  right:0;
+  bottom:-6px;
+  height:6px;
+  border-radius:99px;
+  background:var(--accent);
+}
+.lede{
+  color:var(--muted);
+  font-size:1.08rem;
+  line-height:1.65;
+  max-width:52ch;
+}
+.hero .lede{margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-tool-link{
+  display:inline-block;
+  margin-top:16px;
+  font-size:.92rem;
+  color:var(--muted);
+}
+.hero-tool-link a{
+  color:var(--text);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:var(--accent-deep);
+  text-underline-offset:3px;
 }
 
-/* FAQ */
-.faq-list{
-  display:grid;
-  gap:12px;
-  max-width:920px;
-}
-.faq-item{
+/* HERO LIVE STUDIO CARD */
+.hero-reel{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px 20px;
-}
-.faq-item summary{
-  font:700 15.5px/1.35 var(--display);
-  color:var(--text);
-  cursor:pointer;
-  list-style:none;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-.faq-item summary::after{
-  content:"+";
-  color:var(--accent);
-  font-size:19px;
-  font-weight:700;
-  flex-shrink:0;
-}
-.faq-item[open] summary::after{content:"\2212"}
-.faq-item p{
-  margin:10px 0 0;
-  font-size:14.5px;
-  color:var(--muted);
-  line-height:1.6;
-}
-.faq-item a{color:var(--accent);text-decoration:underline}
-
-/* CTA BANNER */
-.agency-cta-wrap{padding:24px 0 84px}
-.agency-cta-banner{
-  background:linear-gradient(135deg,#141416 0%,#1a1d14 100%);
-  border:1px solid rgba(200,241,53,.32);
-  border-radius:24px;
-  padding:clamp(28px,4vw,48px);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:28px;
-  flex-wrap:wrap;
-}
-.agency-cta-copy{max-width:660px}
-.agency-cta-banner h2{
-  font:800 clamp(26px,3.4vw,40px)/1.1 var(--display);
-  letter-spacing:-.025em;
-  margin:0 0 10px;
-}
-.agency-cta-banner p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
-.agency-cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-
-/* FOOTER */
-footer{
-  border-top:1px solid var(--line);
-  padding:64px 0 32px;
-  color:var(--muted);
-  font-size:15px;
-}
-footer .g{
+  border-radius:26px;
+  padding:16px;
+  box-shadow:0 24px 60px rgba(11,31,51,.07);
   display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:36px;
-  margin-bottom:48px;
-}
-footer h4{margin:0 0 14px;color:var(--text);font:800 17px var(--display)}
-footer a{display:block;padding:4px 0;transition:color .2s}
-footer a:hover{color:var(--accent)}
-
-/* HERO SPLIT & LIVE REEL */
-html,body{overflow-x:hidden}
-.sec{padding:80px 0}
-.hero-split{
-  display:grid;
-  grid-template-columns:1fr 1.05fr;
-  gap:40px;
-  align-items:center;
-}
-.hero-stats{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px 24px;
-  margin-top:24px;
-  padding-top:20px;
-  border-top:1px solid rgba(255,255,255,.08);
-  font-size:14.5px;
-  color:var(--muted);
-}
-.hero-stats span{display:inline-flex;align-items:center;gap:6px}
-.hero-stats strong{color:var(--text);font-weight:700}
-
-.hero-reel{
-  background:linear-gradient(160deg,#141418 0%,#0e0e11 100%);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:22px;
-  padding:18px;
-  box-shadow:0 28px 70px rgba(0,0,0,.55);
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) 235px;
+  grid-template-columns:minmax(0,1.1fr) 232px;
   gap:16px;
   align-items:center;
   min-width:0;
 }
 .reel-stage{
-  position:relative;
-  border-radius:14px;
+  border-radius:18px;
   overflow:hidden;
-  background:#09090b;
+  background:var(--studio-stage);
   aspect-ratio:9/16;
-  max-height:580px;
+  max-height:540px;
   width:100%;
   margin:0 auto;
   display:flex;
@@ -555,46 +398,44 @@ html,body{overflow-x:hidden}
 .reel-rail{
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:10px;
 }
 .reel-rail-label{
   font:700 12px/1.2 var(--display);
-  letter-spacing:.09em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--muted);
   padding-left:2px;
 }
 .reel-option{
   display:grid;
-  grid-template-columns:64px 1fr;
+  grid-template-columns:62px 1fr;
   gap:12px;
   align-items:center;
-  background:rgba(255,255,255,.03);
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:14px;
-  padding:10px;
+  background:var(--bg);
+  border:1px solid transparent;
+  border-radius:16px;
+  padding:9px;
   cursor:pointer;
   text-align:left;
   color:var(--muted);
   transition:all .2s ease;
 }
 .reel-option:hover{
-  border-color:rgba(200,241,53,.4);
-  background:rgba(255,255,255,.055);
-  color:var(--text);
+  background:var(--surface-2);
+  border-color:var(--line);
 }
 .reel-option.active{
-  background:rgba(200,241,53,.11);
-  border-color:var(--accent);
-  color:var(--text);
-  box-shadow:0 0 0 1px rgba(200,241,53,.22);
+  background:var(--surface);
+  border-color:var(--text);
+  box-shadow:0 6px 20px rgba(11,31,51,.08);
 }
 .reel-thumb{
-  width:64px;
-  height:82px;
-  border-radius:9px;
+  width:62px;
+  height:78px;
+  border-radius:10px;
   overflow:hidden;
-  background:#09090b;
+  background:var(--studio-stage);
   flex-shrink:0;
 }
 .reel-thumb img{
@@ -605,116 +446,190 @@ html,body{overflow-x:hidden}
   display:block;
 }
 .reel-opt-num{
-  display:block;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
   font:700 11.5px/1 var(--display);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--accent);
+  letter-spacing:.04em;
+  color:var(--text);
   margin-bottom:4px;
+}
+.reel-option.active .reel-opt-num::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  border:1px solid rgba(11,31,51,.3);
 }
 .reel-opt-title{
   display:block;
-  font:700 14.5px/1.25 var(--sans);
+  font:700 14.5px/1.25 var(--body);
   color:var(--text);
 }
 .reel-opt-sub{
   display:block;
   font-size:12.5px;
   color:var(--muted);
-  margin-top:3px;
+  margin-top:2px;
 }
 
-/* REAL STUDIO WORKFLOWS - LUXURY ARROW FLOW */
-.case-stack{display:grid;gap:42px}
-.case-card{
-  background:linear-gradient(180deg,rgba(255,255,255,.025) 0%,rgba(255,255,255,.01) 100%);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:24px;
-  padding:clamp(24px,3.2vw,38px);
-  min-width:0;
+/* STATS STRIP */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:44px;
+  position:relative;
+  z-index:1;
 }
-.case-head{
+.stats div{
+  padding:22px 24px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--surface);
+}
+.stats b{
+  display:block;
+  font:800 2.15rem/1 var(--display);
+  letter-spacing:-.04em;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.stats span{font-size:.92rem;color:var(--muted)}
+
+/* SECTIONS */
+section.band{padding:88px 0}
+.head{
   display:flex;
-  flex-wrap:wrap;
   justify-content:space-between;
   align-items:flex-end;
-  gap:14px;
-  margin-bottom:26px;
-  padding-bottom:18px;
-  border-bottom:1px solid rgba(255,255,255,.08);
+  gap:36px;
+  margin-bottom:44px;
+  flex-wrap:wrap;
 }
-.case-head h3{
-  font:800 clamp(21px,2.4vw,28px)/1.2 var(--display);
-  margin:8px 0 8px;
-  letter-spacing:-.02em;
-}
-.case-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65;max-width:74ch}
-.case-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:6px 13px;
-  border-radius:999px;
-  background:rgba(200,241,53,.1);
-  border:1px solid rgba(200,241,53,.28);
-  color:var(--accent);
-  font:700 12px/1 var(--display);
-  letter-spacing:.07em;
-  text-transform:uppercase;
+.head .pill{margin-bottom:16px}
+.head h2{
+  font-size:clamp(2rem,4.2vw,3.3rem);
+  font-weight:800;
+  max-width:18ch;
 }
 
-.wf-flow{
+/* 3-STEP BENTO */
+.bento{
   display:grid;
-  grid-template-columns:minmax(0,.78fr) 26px minmax(0,.78fr) 26px minmax(0,.78fr) 26px minmax(0,1.45fr);
-  gap:10px;
+  grid-template-columns:1.25fr 1fr 1fr;
+  gap:16px;
+}
+.card{
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:var(--surface);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:250px;
+}
+.card:first-child{
+  background:linear-gradient(160deg,#eef5d9 0%,#ffffff 72%);
+  border-color:rgba(141,184,12,.32);
+}
+.card h3{font-size:1.35rem;font-weight:700}
+.card p{color:var(--muted);font-size:.98rem;line-height:1.6}
+.card .n{
+  margin-top:auto;
+  font:800 3rem/1 var(--display);
+  letter-spacing:-.05em;
+  color:var(--text);
+  opacity:.85;
+}
+.card:first-child .n{color:var(--accent-deep);opacity:1}
+
+/* CASE STUDIES (CLEAN WHITE CARDS ON CREAM CANVAS) */
+.case{
+  padding:clamp(24px,3.2vw,38px);
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:var(--surface);
+  margin-bottom:26px;
+  box-shadow:0 12px 36px rgba(11,31,51,.04);
+}
+.case-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:28px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.case-kicker{
+  display:inline-flex;
   align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+  font:700 12px/1 var(--display);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.case-kicker i{
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:99px;
+  background:var(--accent);
+  color:var(--text);
+  font-style:normal;
+}
+.case-top h3{
+  font-size:clamp(1.45rem,2.6vw,2.05rem);
+  max-width:26ch;
+  letter-spacing:-.03em;
+}
+.case-top p{
+  color:var(--muted);
+  max-width:48ch;
+  font-size:.98rem;
+  line-height:1.6;
+}
+
+.flow{
+  display:grid;
+  gap:12px;
+  align-items:center;
+}
+.f4{
+  grid-template-columns:minmax(0,.78fr) 26px minmax(0,.78fr) 26px minmax(0,.78fr) 26px minmax(0,1.45fr);
+}
+.f3{
+  grid-template-columns:minmax(0,1fr) 26px minmax(0,1.15fr);
+  gap:18px;
 }
 .wf-arrow{
   width:26px;
   height:26px;
   border-radius:50%;
-  background:rgba(200,241,53,.1);
-  border:1px solid rgba(200,241,53,.35);
-  color:var(--accent);
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--text);
   display:flex;
   align-items:center;
   justify-content:center;
-  font:800 13px/1 var(--display);
+  font:700 13px/1 var(--display);
   margin:0 auto;
-  flex-shrink:0;
 }
-.wf-step{
-  background:#111114;
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:16px;
-  padding:12px;
+.step{
   display:flex;
   flex-direction:column;
-  gap:10px;
-  height:100%;
   min-width:0;
 }
-.wf-step.highlight{
-  border-color:rgba(200,241,53,.38);
-  background:linear-gradient(180deg,rgba(200,241,53,.05),#111114);
-}
-.wf-label{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:6px;
-  min-height:26px;
-  font:700 12px/1.2 var(--display);
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-.wf-label span:first-child{white-space:nowrap}
-.wf-step.highlight .wf-label{color:var(--accent)}
-.wf-media{
-  border-radius:10px;
+.step-frame{
+  border-radius:18px;
   overflow:hidden;
-  background:#09090b;
+  background:var(--studio-stage);
+  border:1px solid rgba(11,31,51,.08);
   aspect-ratio:9/16;
   max-height:330px;
   width:100%;
@@ -722,124 +637,395 @@ html,body{overflow-x:hidden}
   align-items:center;
   justify-content:center;
 }
-.wf-step.video-hero .wf-media{
+.step.final .step-frame{
   max-height:540px;
+  border:2px solid var(--text);
+  box-shadow:0 16px 40px rgba(11,31,51,.08);
 }
-.wf-media.light{background:#f7f7f9}
-.wf-media.dual{
+.step-frame.light-box{background:#ffffff}
+.step-frame.bg-soft{background:#f6f6f6}
+.step-frame.bg-vid-45{background:linear-gradient(90deg,#e4e4e4 0%,#dcdcd9 100%)}
+.step-frame.bg-vid-outfit{background:linear-gradient(90deg,#e3dfd7 0%,#efefea 100%)}
+.step-frame.bg-vid-lookbook{background:linear-gradient(90deg,#dfdfda 0%,#d5d5d0 100%)}
+.step-frame.bg-vid-runway{background:linear-gradient(90deg,#dddfda 0%,#d3d6ce 100%)}
+.step-frame.bg-vid-shoe{background:#ebebeb}
+.step-frame.dual{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:6px;
-  padding:8px;
+  gap:2px;
+  padding:2px;
   background:#ffffff;
 }
-.wf-media img,.wf-media video{
+.step-frame img,.step-frame video{
   width:100%;
   height:100%;
   object-fit:contain;
   display:block;
 }
-.wf-media.dual img{object-fit:contain;background:#fff;border-radius:6px}
-.wf-cap{font-size:14.5px;color:var(--muted);line-height:1.55}
-.wf-cap strong{color:var(--text)}
+.step-frame.dual img{
+  object-fit:contain;
+  background:#ffffff;
+  border-radius:6px;
+  transform:scale(1.24);
+  transform-origin:50% 50%;
+}
+.step p{
+  margin-top:12px;
+  font-size:.92rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+.step p b{
+  display:block;
+  color:var(--text);
+  font-weight:700;
+  font-size:.98rem;
+  margin-bottom:3px;
+}
+.step.final p b{
+  color:var(--text);
+}
+.step.final p b::before{
+  content:"Final Video · ";
+  color:var(--accent-deep);
+}
 
-.motion-duo{
+.shoe-angles{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.shoe-angles .step-frame{
+  aspect-ratio:1/1;
+  max-height:210px;
+  background:#ffffff;
+}
+.shoe-angles .step-frame.bg-soft{background:#f6f6f6}
+.shoe-angles .step-frame img{
+  transform:scale(1.48);
+  transform-origin:50% 50%;
+}
+.step.final.shoe-final .step-frame{
+  aspect-ratio:4/5;
+  max-height:480px;
+  background:#ebebeb;
+  border:2px solid var(--text);
+}
+.step.final.shoe-final .step-frame video{
+  object-fit:cover;
+  object-position:50% 51%;
+}
+
+.reels{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:28px;
 }
-.vid-card{
-  background:#111114;
-  border:1px solid rgba(255,255,255,.08);
+.reels .step-frame{
+  max-height:560px;
+}
+
+/* TABBED MOTION PRESETS */
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+.tab{
+  font:600 .95rem var(--body);
+  padding:12px 22px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.tab:hover{border-color:var(--text);color:var(--text)}
+.tab[aria-selected="true"]{
+  background:var(--text);
+  color:#ffffff;
+  border-color:var(--text);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.grid[hidden]{display:none}
+.pre{
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--surface);
+  transition:border-color .2s,transform .2s;
+}
+.pre:hover{
+  border-color:var(--text);
+  transform:translateY(-2px);
+}
+.pre span{
+  display:inline-block;
+  font:700 .82rem/1 var(--display);
+  padding:4px 9px;
+  border-radius:99px;
+  background:var(--bg);
+  color:var(--text);
+}
+.pre h3{font-size:1.12rem;margin:12px 0 8px}
+.pre p{font-size:.94rem;color:var(--muted);line-height:1.55}
+.pre a{
+  display:inline-block;
+  margin-top:10px;
+  font:700 .86rem var(--display);
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:var(--accent-deep);
+  text-underline-offset:3px;
+}
+
+/* QUALITY CONTROL SPLIT */
+.qc{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:18px;
+}
+.qc>div{
+  padding:clamp(26px,3.5vw,40px);
+  border-radius:28px;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+.qc .ours{
+  background:linear-gradient(165deg,#eef5d9 0%,#ffffff 65%);
+  border-color:rgba(141,184,12,.38);
+}
+.qc h3{font-size:1.45rem}
+.qc ul{
+  list-style:none;
+  margin:24px 0 0;
+  padding:0;
+  display:grid;
+  gap:16px;
+  font-size:.98rem;
+}
+.qc li{
+  padding-left:30px;
+  position:relative;
+  color:var(--muted);
+  line-height:1.6;
+}
+.qc li b{color:var(--text);font-weight:700}
+.qc .ours li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:4px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--accent);
+  border:1px solid rgba(11,31,51,.2);
+}
+.qc .ours li::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  top:8px;
+  width:8px;
+  height:4px;
+  border-left:2px solid var(--text);
+  border-bottom:2px solid var(--text);
+  transform:rotate(-45deg);
+}
+.qc .raw li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:4px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#fceaea;
+  border:1px solid #e5b7b7;
+}
+.qc .raw li::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  top:12px;
+  width:8px;
+  height:2px;
+  background:#b83d3d;
+}
+.qc a{
+  color:var(--text);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:var(--accent-deep);
+}
+
+/* FAQ 2-COL */
+.faq-split{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:start;
+}
+.faq details{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--surface);
+  margin-bottom:12px;
+  padding:0 24px;
+}
+.faq summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  padding:20px 0;
+  font:700 1.08rem/1.35 var(--display);
+  letter-spacing:-.02em;
+  color:var(--text);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";
+  flex:none;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--bg);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  font:600 1.15rem/1 var(--body);
+}
+.faq details[open] summary::after{
+  content:"\2212";
+  background:var(--accent);
+}
+.faq details[open]{border-color:var(--text)}
+.faq details p{
+  padding:0 0 22px;
+  color:var(--muted);
+  font-size:.98rem;
+  line-height:1.65;
+  max-width:60ch;
+}
+.faq details a{
+  color:var(--text);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:var(--accent-deep);
+}
+.faq-video-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:14px;
+  box-shadow:0 16px 40px rgba(11,31,51,.05);
+}
+.faq-video-inner{
+  background:linear-gradient(90deg,#e3dfd7 0%,#efefea 100%);
   border-radius:18px;
   overflow:hidden;
-  display:flex;
-  flex-direction:column;
-}
-.vid-frame{
-  background:#09090b;
   aspect-ratio:9/16;
   max-height:520px;
   width:100%;
-  overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
 }
-.vid-frame video{
+.faq-video-inner video{
   width:100%;
   height:100%;
   object-fit:contain;
   display:block;
 }
-.vid-meta{padding:20px 22px}
-.vid-meta .p-tag{
-  display:inline-block;
-  font:700 12px/1 var(--display);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--accent);
-  margin-bottom:8px;
-}
-.vid-meta h4{margin:0 0 8px;font:800 20px/1.25 var(--display)}
-.vid-meta p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
 
-.shoe-flow{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 26px minmax(0,1.15fr);
-  gap:16px;
-  align-items:center;
-}
-.shoe-angles{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-}
-.shoe-angles .wf-media{aspect-ratio:1/1;max-height:200px;background:#fff}
-.shoe-vid-box{
-  background:#111114;
-  border:1px solid rgba(200,241,53,.35);
-  border-radius:18px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-}
-.shoe-vid-frame{
-  background:#09090b;
-  aspect-ratio:9/16;
-  max-height:480px;
-  width:100%;
+/* DEEP NAVY CTA BOX (CALM CONTRAST) */
+.cta-box{
+  padding:clamp(36px,5vw,64px) clamp(26px,4.5vw,52px);
+  border-radius:32px;
+  background:var(--text);
+  color:#ffffff;
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:space-between;
+  gap:32px;
+  flex-wrap:wrap;
 }
-.shoe-vid-frame video{width:100%;height:100%;object-fit:contain;display:block}
-.p-live-link{
-  display:inline-block;
-  margin-top:8px;
-  font:700 13px/1 var(--display);
-  color:var(--accent);
-  text-decoration:none;
+.cta-box h2{
+  color:#ffffff;
+  font-size:clamp(1.9rem,3.6vw,3rem);
+  max-width:19ch;
 }
-.p-live-link:hover{text-decoration:underline}
+.cta-box p{
+  margin:14px 0 0;
+  max-width:54ch;
+  font-size:1.05rem;
+  color:rgba(255,255,255,.78);
+  line-height:1.65;
+}
+.cta-box .btn.lime{
+  background:var(--accent);
+  color:var(--text);
+  border-color:var(--accent);
+  font-weight:700;
+}
+.cta-box .btn.lime:hover{background:#d4fb50;border-color:#d4fb50}
+.cta-box .btn.alt{
+  background:transparent;
+  color:#ffffff;
+  border-color:rgba(255,255,255,.32);
+}
+.cta-box .btn.alt:hover{background:rgba(255,255,255,.1);border-color:#ffffff}
 
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:64px 0 36px;
+  color:var(--muted);
+  font-size:15px;
+  margin-top:84px;
+}
+footer .g{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:36px;
+  margin-bottom:44px;
+}
+footer h4{margin:0 0 14px;color:var(--text);font:800 17px var(--display)}
+footer a{display:block;padding:4px 0;transition:color .2s}
+footer a:hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent-deep)}
+
+/* RESPONSIVE */
 @media(max-width:1040px){
-  .wf-flow{grid-template-columns:1fr;gap:12px}
+  .f4{grid-template-columns:1fr;gap:14px}
+  .f3{grid-template-columns:1fr;gap:14px}
   .wf-arrow{transform:rotate(90deg)}
-  .shoe-flow{grid-template-columns:1fr}
-  .motion-duo{grid-template-columns:1fr}
+  .reels,.faq-split,.qc{grid-template-columns:1fr}
 }
 @media(max-width:960px){
-  .hero-split,.pipeline-grid,.preset-cards,.qa-grid{grid-template-columns:1fr}
-  .hero-reel{grid-template-columns:1fr 225px}
+  .hero-grid,.bento,.grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-reel{grid-template-columns:1fr 220px}
   footer .g{grid-template-columns:1fr 1fr}
 }
-@media(max-width:760px){nav{display:none}}
+@media(max-width:760px){
+  nav{display:none}
+  section.band{padding:64px 0}
+}
 @media(max-width:640px){
-  .hero-reel{grid-template-columns:1fr}
-  .shoe-angles{grid-template-columns:1fr}
+  .hero-reel,.shoe-angles,.stats{grid-template-columns:1fr}
   footer .g{grid-template-columns:1fr}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="/assets/site-nav.css">
 </head>
@@ -879,53 +1065,48 @@ html,body{overflow-x:hidden}
   </div>
 </header>
 
-<section class="svc-hero">
+<main>
+<section class="hero">
   <div class="wrap">
-    <div class="hero-split">
+    <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow">Product-On-Model Photography &amp; 5&ndash;10s Commercial Video</div>
-        <h1><em>AI Fashion Photography</em> &amp; E-Commerce Product Video &mdash; Product-on-Model &amp; Motion</h1>
-        <p class="sub">Manual 16-bit retouching is our core craft. Alongside pure studio retouching, we place your flat-lay, ghost mannequin, or multi-angle products onto custom editorial models for <strong>product-on-model photography</strong>, <strong>5&ndash;10s e-commerce product videos</strong>, and <strong>360 product videos</strong>&mdash;with senior Photoshop QA on every still image.</p>
-        <div class="hero-ctas">
-          <a class="btn p" href="/contact?service=ai-fashion">Request a Test Sample &rarr;</a>
-          <a class="btn" href="#studio-workflows">Watch Real Studio Samples &#x2193;</a>
-          <a class="btn" href="/ai-product-photography">Try Free BYOK Tool</a>
+        <span class="pill"><i></i>Product-on-model photos and 5&ndash;10s commercial video</span>
+        <h1>AI fashion photography, <span class="hl">finished by hand.</span></h1>
+        <p class="lede">Send a flat-lay, ghost mannequin, jewelry or shoe photo. We put it on a custom editorial model, inspect and retouch every pixel in Photoshop, and turn it into a 5&ndash;10 second e-commerce or 360&deg; product video.</p>
+        <div class="cta">
+          <a class="btn p" href="/contact?service=ai-fashion">Request a test sample &rarr;</a>
+          <a class="btn" href="#studio-workflows">See studio samples &#x2193;</a>
         </div>
-        <div class="hero-stats">
-          <span><strong>17</strong> Studio Motion Presets</span>
-          <span><strong>5&ndash;10s</strong> Reels &amp; PDP Loops</span>
-          <span><strong>16-Bit</strong> Manual Photoshop QA</span>
-          <span><strong>24&ndash;48h</strong> Turnaround</span>
-        </div>
+        <div class="hero-tool-link">Want to test prompts yourself? <a href="/ai-product-photography">Try our free BYOK tool</a></div>
       </div>
 
       <aside class="hero-reel" aria-label="Live Studio Video Preview">
-        <div class="reel-stage">
+        <div class="reel-stage" id="reelStage" style="background:linear-gradient(90deg,#dfdfda 0%,#d5d5d0 100%)">
           <video id="heroReelVideo" src="/assets/ai_showcase/video-lookbook-turn-glance.mp4" autoplay loop muted playsinline preload="metadata"></video>
         </div>
         <div class="reel-rail" role="tablist" aria-label="Select studio video sample">
-          <div class="reel-rail-label">Select Sample (3)</div>
-          <button class="reel-option active" type="button" data-src="/assets/ai_showcase/video-lookbook-turn-glance.mp4">
+          <div class="reel-rail-label">Select sample (3)</div>
+          <button class="reel-option active" type="button" data-src="/assets/ai_showcase/video-lookbook-turn-glance.mp4" data-bg="linear-gradient(90deg,#dfdfda 0%,#d5d5d0 100%)">
             <span class="reel-thumb"><img src="/assets/ai_showcase/gown-on-model.jpg" alt="Lookbook preview"></span>
             <span>
               <span class="reel-opt-num">01 &middot; Apparel</span>
-              <span class="reel-opt-title">Lookbook Turn</span>
-              <span class="reel-opt-sub">Editorial glance</span>
+              <span class="reel-opt-title">Lookbook turn</span>
+              <span class="reel-opt-sub">Natural glance</span>
             </span>
           </button>
-          <button class="reel-option" type="button" data-src="/assets/ai_showcase/video-outfit-turn.mp4">
+          <button class="reel-option" type="button" data-src="/assets/ai_showcase/video-outfit-turn.mp4" data-bg="linear-gradient(90deg,#e3dfd7 0%,#efefea 100%)">
             <span class="reel-thumb"><img src="/assets/ai_showcase/outfit-on-model.webp" alt="4-piece outfit preview"></span>
             <span>
               <span class="reel-opt-num">02 &middot; Outfit</span>
-              <span class="reel-opt-title">4-Piece Turn</span>
-              <span class="reel-opt-sub">Full styled look</span>
+              <span class="reel-opt-title">Four-piece turn</span>
+              <span class="reel-opt-sub">Styled full look</span>
             </span>
           </button>
-          <button class="reel-option" type="button" data-src="/assets/ai_showcase/video-shoe-360.mp4">
+          <button class="reel-option" type="button" data-src="/assets/ai_showcase/video-shoe-360.mp4" data-bg="#ebebeb">
             <span class="reel-thumb"><img src="/assets/ai_showcase/shoe-side.jpg" alt="360 sneaker preview" style="object-fit:contain;background:#fff"></span>
             <span>
               <span class="reel-opt-num">03 &middot; Footwear</span>
-              <span class="reel-opt-title">360&deg; Sneaker Spin</span>
+              <span class="reel-opt-title">360&deg; sneaker spin</span>
               <span class="reel-opt-sub">3-angle rotation</span>
             </span>
           </button>
@@ -933,268 +1114,236 @@ html,body{overflow-x:hidden}
       </aside>
     </div>
 
-    <div class="pipeline-grid">
-      <article class="pipe-card">
-        <div class="pipe-num">Step 01 &middot; Product-On-Model</div>
-        <h2>Place Product on Model</h2>
-        <p>Send us your flat-lay, ghost mannequin, jewelry, watch, or shoe photos. We create custom US/EU editorial models and dress or style your exact SKUs without booking a physical shoot.</p>
-      </article>
-      <article class="pipe-card">
-        <div class="pipe-num">Step 02 &middot; E-Commerce Videography</div>
-        <h2>5&ndash;10s Commercial &amp; 360&deg; Videos</h2>
-        <p>Turn your on-model stills or 3-angle product shots into conversion-ready <strong>ecommerce product videos</strong> (9:16 Reels, 4:5 Feeds, or 360&deg; PDP loops) across 17 studio motion presets.</p>
-      </article>
-      <article class="pipe-card">
-        <div class="pipe-num">Step 03 &middot; Manual Photo QA</div>
-        <h2>Photoshop Mistake Cleanup</h2>
-        <p>Manual retouching is always our priority. For still photos, our senior retouchers inspect every pixel in Photoshop and manually fix logos, stitching, hands, and Pantone colors.</p>
-      </article>
+    <div class="stats">
+      <div><b>17</b><span>studio motion presets</span></div>
+      <div><b>5&ndash;10s</b><span>Reels &amp; product page loops</span></div>
+      <div><b>16-bit</b><span>manual Photoshop QA</span></div>
+      <div><b>24&ndash;48h</b><span>catalog turnaround</span></div>
     </div>
   </div>
 </section>
 
-<!-- REAL STUDIO WORKFLOWS: MODEL -> PRODUCT -> ON-MODEL -> VIDEO -->
-<section class="sec" id="studio-workflows">
+<section class="band" id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Real Studio Proof &middot; End-to-End Deliverables</span>
-      <h2>From Raw Product Angles to On-Model Stills &amp; Commercial Video</h2>
-      <p>Inspect real production sets from our studio: custom model creation, exact front/back garment &amp; multi-piece outfit fitting, and 3-angle <strong>360 product video</strong> generation.</p>
+    <div class="head">
+      <div>
+        <span class="pill"><i></i>How it works</span>
+        <h2>Three steps from product photo to campaign</h2>
+      </div>
+      <p class="lede">Every still photo is checked manually in Photoshop by a senior retoucher before delivery.</p>
     </div>
-
-    <div class="case-stack">
-      <!-- CASE 1: EVENING GOWN FRONT/BACK -> 45° STUDIO TURN -->
-      <article class="case-card">
-        <div class="case-head">
-          <div>
-            <span class="case-badge">Case Study 01 &middot; Apparel Front &amp; Back Pipeline</span>
-            <h3>Evening Gown: Custom Model + Front &amp; Back Inputs &rarr; 45&deg; Studio Turn</h3>
-            <p>Step-by-step workflow: (1) we create a custom editorial model sheet, (2) fit your front &amp; back garment photos onto that model, (3) verify the still image in Photoshop, and (4) generate a 45&deg; studio turn video.</p>
-          </div>
-        </div>
-
-        <div class="wf-flow">
-          <div class="wf-step">
-            <div class="wf-label"><span>01 &middot; Base Model</span><span>Created</span></div>
-            <div class="wf-media"><img src="/assets/ai_showcase/gown-model-sheet.jpg" alt="Custom editorial model sheet created for evening gown shoot" loading="lazy"></div>
-            <div class="wf-cap"><strong>Model Sheet:</strong> Consistent editorial model generated to match brand look.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step">
-            <div class="wf-label"><span>02 &middot; Garment</span><span>Front &amp; Back</span></div>
-            <div class="wf-media dual">
-              <img src="/assets/ai_showcase/gown-front.png" alt="Black evening gown front product photo" loading="lazy">
-              <img src="/assets/ai_showcase/gown-back.png" alt="Black evening gown back cutout product photo" loading="lazy">
-            </div>
-            <div class="wf-cap"><strong>Product Inputs:</strong> Exact front crystal trim and back cutout supplied.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step highlight">
-            <div class="wf-label"><span>03 &middot; On-Model</span><span>Photoshop QA</span></div>
-            <div class="wf-media"><img src="/assets/ai_showcase/gown-on-model.jpg" alt="Evening gown fitted onto editorial model with natural drape" loading="lazy"></div>
-            <div class="wf-cap"><strong>Fitted Still:</strong> Dressed on-model with accurate slit, drape &amp; manual QA.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step highlight video-hero" id="sample-45turn">
-            <div class="wf-label"><span>04 &middot; Motion</span><span>45&deg; Turn</span></div>
-            <div class="wf-media"><video src="/assets/ai_showcase/video-45-turn.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-            <div class="wf-cap"><strong>Preset 02 Video:</strong> 45&deg; studio turn revealing side cutout &amp; back fit.</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 2: 4-PIECE OUTFIT FLAT-LAY + MODEL + TURNING VIDEO -->
-      <article class="case-card">
-        <div class="case-head">
-          <div>
-            <span class="case-badge">Case Study 02 &middot; Multi-Piece Outfit Pipeline</span>
-            <h3>4-Piece Lookbook: Base Model + Flat-Lay Styling &rarr; On-Model + Turning Video</h3>
-            <p>Step-by-step workflow: (1) base model generated, (2) four separate product items (jacket, jeans, bag, sneakers) supplied, (3) styled together on-model, and (4) rendered into a commercial turn video.</p>
-          </div>
-        </div>
-
-        <div class="wf-flow">
-          <div class="wf-step">
-            <div class="wf-label"><span>01 &middot; Base Model</span><span>Studio</span></div>
-            <div class="wf-media"><img src="/assets/ai_showcase/outfit-model.webp" alt="Base editorial model in tank top and jeans" loading="lazy"></div>
-            <div class="wf-cap"><strong>Neutral Model:</strong> Clean full-body model generated for lookbook consistency.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step">
-            <div class="wf-label"><span>02 &middot; 4 Products</span><span>Flat-Lay</span></div>
-            <div class="wf-media light"><img src="/assets/ai_showcase/outfit-flatlay.webp" alt="4-piece flat-lay outfit with plaid jacket, jeans, suede bag, and sneakers" loading="lazy"></div>
-            <div class="wf-cap"><strong>Multi-SKU Input:</strong> Plaid trench, denim, suede bag &amp; sneakers combined.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step highlight">
-            <div class="wf-label"><span>03 &middot; On-Model</span><span>Photoshop QA</span></div>
-            <div class="wf-media"><img src="/assets/ai_showcase/outfit-on-model.webp" alt="Model wearing all 4 styled product items" loading="lazy"></div>
-            <div class="wf-cap"><strong>Styled Result:</strong> All 4 SKUs fitted with true plaid, suede &amp; stripe details.</div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="wf-step highlight video-hero">
-            <div class="wf-label"><span>04 &middot; Motion</span><span>Turn Loop</span></div>
-            <div class="wf-media"><video src="/assets/ai_showcase/video-outfit-turn.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-            <div class="wf-cap"><strong>Commercial Video:</strong> Smooth studio turn showing fit, bag &amp; footwear.</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE 3: 3-ANGLE SNEAKER -> 360 ROTATION VIDEO -->
-      <article class="case-card" id="sample-360">
-        <div class="case-head">
-          <div>
-            <span class="case-badge">Case Study 03 &middot; Footwear 360&deg; Video Pipeline</span>
-            <h3>3-Angle Sneaker Shots &rarr; Seamless 360&deg; E-Commerce Product Video</h3>
-            <p>Send us three standard product angles (side profile, outsole, and top-down view) and we generate a smooth <strong>360 product video</strong> with consistent lighting, stitching, and brand typography.</p>
-          </div>
-        </div>
-
-        <div class="shoe-flow">
-          <div class="shoe-angles">
-            <div class="wf-step">
-              <div class="wf-label"><span>Angle 01</span><span>Side</span></div>
-              <div class="wf-media light"><img src="/assets/ai_showcase/shoe-side.jpg" alt="Sneaker side profile product photo" loading="lazy"></div>
-              <div class="wf-cap">Side stitching &amp; motif</div>
-            </div>
-            <div class="wf-step">
-              <div class="wf-label"><span>Angle 02</span><span>Sole</span></div>
-              <div class="wf-media light"><img src="/assets/ai_showcase/shoe-sole.jpg" alt="Sneaker outsole tread product photo" loading="lazy"></div>
-              <div class="wf-cap">Outsole tread &amp; logo</div>
-            </div>
-            <div class="wf-step">
-              <div class="wf-label"><span>Angle 03</span><span>Top</span></div>
-              <div class="wf-media light"><img src="/assets/ai_showcase/shoe-top.jpg" alt="Sneaker top tongue and lace product photo" loading="lazy"></div>
-              <div class="wf-cap">Tongue label &amp; laces</div>
-            </div>
-          </div>
-
-          <div class="wf-arrow" aria-hidden="true">&rarr;</div>
-
-          <div class="shoe-vid-box">
-            <div class="shoe-vid-frame">
-              <video src="/assets/ai_showcase/video-shoe-360.mp4" autoplay loop muted playsinline preload="metadata"></video>
-            </div>
-            <div class="vid-meta">
-              <span class="p-tag">Preset 01 &middot; 360&deg; Full Spin</span>
-              <h4>360&deg; Footwear Rotation Video</h4>
-              <p>Built directly from the 3 static product angles on the left&mdash;ready for Shopify 360&deg; viewers, Amazon A+ video, and paid social ads.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ADDITIONAL COMMERCIAL VIDEO PRESET SAMPLES -->
-      <article class="case-card">
-        <div class="case-head">
-          <div>
-            <span class="case-badge">Commercial Motion Reels &middot; Apparel &amp; Editorial</span>
-            <h3>Lookbook Turn &amp; Slow-Mo Runway Motion Samples</h3>
-            <p>Additional 5&ndash;10s commercial video presets engineered for Shopify PDPs, TikTok, and Instagram Reels to highlight fabric drape and movement.</p>
-          </div>
-        </div>
-
-        <div class="motion-duo">
-          <div class="vid-card" id="sample-lookbook">
-            <div class="vid-frame"><video src="/assets/ai_showcase/video-lookbook-turn-glance.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-            <div class="vid-meta">
-              <span class="p-tag">Preset 05 &middot; Lookbook</span>
-              <h4>Natural Lookbook Turn &amp; Glance</h4>
-              <p>Relaxed studio turn with natural eye-contact glance&mdash;ideal for Shopify PDPs and Instagram Reels.</p>
-            </div>
-          </div>
-          <div class="vid-card" id="sample-runway">
-            <div class="vid-frame"><video src="/assets/ai_showcase/video-slowmo-runway.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
-            <div class="vid-meta">
-              <span class="p-tag">Preset 06 &middot; Runway</span>
-              <h4>Slow-Mo Runway Walk</h4>
-              <p>Cinematic catwalk stride showing true garment weight, silhouette, and hem movement.</p>
-            </div>
-          </div>
-        </div>
-      </article>
+    <div class="bento">
+      <div class="card">
+        <h3>Place the product on a model</h3>
+        <p>We create a US or EU editorial model and dress or style your exact SKUs&mdash;no physical shoot to book or reschedule.</p>
+        <div class="n">01</div>
+      </div>
+      <div class="card">
+        <h3>Turn stills into video</h3>
+        <p>Clean silent clips for 9:16 Reels, 4:5 feeds, and 360&deg; product page loops across 17 motion styles.</p>
+        <div class="n">02</div>
+      </div>
+      <div class="card">
+        <h3>Clean up in Photoshop</h3>
+        <p>Our core craft: we inspect every still image and restore logos, stitching, hands, and Pantone colors by hand.</p>
+        <div class="n">03</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 11 GARMENT & OUTFIT SHOWCASE STYLES -->
-<section class="sec">
+<section class="band" id="studio-workflows" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Part 01 &middot; Apparel &amp; Lookbook Motion</span>
-      <h2>11 Garment &amp; Outfit Showcase Video Styles (5&ndash;10s)</h2>
-      <p>Engineered for Shopify product detail pages, <strong>360 product video</strong> viewers, TikTok, and Instagram Reels to highlight silhouette, tailoring, and fabric drape.</p>
+    <div class="head">
+      <div>
+        <span class="pill"><i></i>Real studio proof</span>
+        <h2>From raw angles to on-model video</h2>
+      </div>
+      <p class="lede">Each case shows the exact inputs we received, the fitted still, and the final silent commercial video.</p>
     </div>
-    <div class="preset-cards">
-      <article class="p-card"><span class="p-tag">01 &middot; 8s Rotation</span><h3>360&deg; Full Spin</h3><p>Smooth 8-second full 360-degree studio rotation so shoppers can inspect front, side, and back tailoring.</p><a class="p-live-link" href="#sample-360">Watch 360&deg; Sample &uarr;</a></article>
-      <article class="p-card"><span class="p-tag">02 &middot; PDP Angle</span><h3>45&deg; Studio Turn</h3><p>Clean 45-degree three-quarter studio turn highlighting shoulder structure, seams, and fit.</p><a class="p-live-link" href="#sample-45turn">Watch 45&deg; Turn Sample &uarr;</a></article>
-      <article class="p-card"><span class="p-tag">03 &middot; Dynamic</span><h3>Walk-In &amp; Stop Pose</h3><p>The model walks naturally into frame and pauses in a confident, polished commercial pose.</p></article>
-      <article class="p-card"><span class="p-tag">04 &middot; Editorial</span><h3>Seated Luxury Pose</h3><p>Relaxed pose transitions seated on a minimalist luxury chair or studio architectural block.</p></article>
-      <article class="p-card"><span class="p-tag">05 &middot; Lookbook</span><h3>Natural Lookbook Turn &amp; Glance</h3><p>Effortless studio turn paired with a natural eye-contact glance for modern D2C campaigns.</p><a class="p-live-link" href="#sample-lookbook">Watch Lookbook Sample &uarr;</a></article>
-      <article class="p-card"><span class="p-tag">06 &middot; Runway</span><h3>Slow-Mo Runway Walk</h3><p>Cinematic slow-motion catwalk stride demonstrating garment weight, flow, and hem movement.</p><a class="p-live-link" href="#sample-runway">Watch Runway Sample &uarr;</a></article>
-      <article class="p-card"><span class="p-tag">07 &middot; Magazine</span><h3>Editorial Pose</h3><p>High-fashion magazine posture shifts tailored for hero banners and seasonal drop teasers.</p></article>
-      <article class="p-card"><span class="p-tag">08 &middot; Reveal</span><h3>Side-to-Front Reveal</h3><p>Smooth transition from a crisp side profile into a front-facing view of the full garment.</p></article>
-      <article class="p-card"><span class="p-tag">09 &middot; Lifestyle</span><h3>Collar / Wrist Adjust</h3><p>Natural hand motion adjusting a shirt collar, blazer lapel, or sleeve cuff on camera.</p></article>
-      <article class="p-card"><span class="p-tag">10 &middot; Macro</span><h3>Fabric &amp; Detail Macro Zoom</h3><p>Steady close-up push-in revealing authentic fabric weave, embroidery, stitching, and fiber detail.</p></article>
-      <article class="p-card"><span class="p-tag">11 &middot; Airflow</span><h3>Subtle Wind Drape</h3><p>Controlled soft studio breeze creating gentle, realistic fabric flutter and natural drape.</p></article>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-kicker"><i>01</i> Apparel front &amp; back</span>
+          <h3>Evening gown: custom model, front and back inputs, 45&deg; turn</h3>
+        </div>
+        <p>We build a consistent model sheet, fit both front and back garment photos onto her, verify the still in Photoshop, then generate a smooth 45&deg; turn video.</p>
+      </div>
+      <div class="flow f4">
+        <div class="step">
+          <div class="step-frame"><img src="/assets/ai_showcase/gown-model-sheet.jpg" alt="Custom editorial model sheet created for evening gown shoot" loading="lazy"></div>
+          <p><b>Base model</b>Consistent editorial model matched to the brand look.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step">
+          <div class="step-frame dual">
+            <img src="/assets/ai_showcase/gown-front.png" alt="Black evening gown front product photo" loading="lazy">
+            <img src="/assets/ai_showcase/gown-back.png" alt="Black evening gown back cutout product photo" loading="lazy">
+          </div>
+          <p><b>Product inputs</b>Front crystal trim and back waist cutout provided.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step">
+          <div class="step-frame"><img src="/assets/ai_showcase/gown-on-model.jpg" alt="Evening gown fitted onto editorial model with natural drape" loading="lazy"></div>
+          <p><b>On model, after QA</b>Accurate slit, fabric drape, and manual retouching.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step final" id="sample-45turn">
+          <div class="step-frame bg-vid-45"><video src="/assets/ai_showcase/video-45-turn.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <p><b>45&deg; studio turn</b>Reveals the side cutout construction and back fit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-kicker"><i>02</i> Multi-piece outfit</span>
+          <h3>Four-piece lookbook from flat-lay styling</h3>
+        </div>
+        <p>Plaid trench, wide-leg denim, suede bag, and sneakers are styled onto one base model and rendered into a smooth studio turning video.</p>
+      </div>
+      <div class="flow f4">
+        <div class="step">
+          <div class="step-frame"><img src="/assets/ai_showcase/outfit-model.webp" alt="Base editorial model in tank top and jeans" loading="lazy"></div>
+          <p><b>Base model</b>Clean full-body model generated for consistency.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step">
+          <div class="step-frame light-box"><img src="/assets/ai_showcase/outfit-flatlay.webp" alt="4-piece flat-lay outfit with plaid jacket, jeans, suede bag, and sneakers" loading="lazy"></div>
+          <p><b>Multi-SKU input</b>Jacket, denim, suede shoulder bag, and sneakers.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step">
+          <div class="step-frame"><img src="/assets/ai_showcase/outfit-on-model.webp" alt="Model wearing all 4 styled product items" loading="lazy"></div>
+          <p><b>On model, after QA</b>Preserved plaid pattern, suede texture, and stripes.</p>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step final">
+          <div class="step-frame bg-vid-outfit"><video src="/assets/ai_showcase/video-outfit-turn.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <p><b>Outfit turn loop</b>Shows outerwear drape, bag carry, and footwear.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case" id="sample-360">
+      <div class="case-top">
+        <div>
+          <span class="case-kicker"><i>03</i> Footwear 360&deg; spin</span>
+          <h3>Three sneaker angles, one 360&deg; product video</h3>
+        </div>
+        <p>Side profile, outsole, and top-down photos become a seamless rotation&mdash;ready for Shopify 360&deg; viewers, Amazon A+, and paid social.</p>
+      </div>
+      <div class="flow f3">
+        <div class="shoe-angles">
+          <div class="step">
+            <div class="step-frame light-box"><img src="/assets/ai_showcase/shoe-side.jpg" alt="Sneaker side profile product photo" loading="lazy"></div>
+            <p><b>Angle 1</b>Side stitching &amp; motif.</p>
+          </div>
+          <div class="step">
+            <div class="step-frame bg-soft"><img src="/assets/ai_showcase/shoe-sole.jpg" alt="Sneaker outsole tread product photo" loading="lazy"></div>
+            <p><b>Angle 2</b>Outsole tread &amp; logo.</p>
+          </div>
+          <div class="step">
+            <div class="step-frame bg-soft"><img src="/assets/ai_showcase/shoe-top.jpg" alt="Sneaker top tongue and lace product photo" loading="lazy"></div>
+            <p><b>Angle 3</b>Tongue label &amp; laces.</p>
+          </div>
+        </div>
+        <div class="wf-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step final shoe-final">
+          <div class="step-frame bg-vid-shoe"><video src="/assets/ai_showcase/video-shoe-360.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <p><b>360&deg; footwear spin</b>Built directly from the three static angles on the left.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-kicker"><i>04</i> Motion styles</span>
+          <h3>Lookbook turn and slow-mo runway walk</h3>
+        </div>
+        <p>Editorial presets tailored for Shopify product detail pages, TikTok, and Reels to highlight fabric drape and silhouette in motion.</p>
+      </div>
+      <div class="reels">
+        <div class="step" id="sample-lookbook">
+          <div class="step-frame bg-vid-lookbook"><video src="/assets/ai_showcase/video-lookbook-turn-glance.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <p><b>Preset 05 &middot; Natural lookbook turn &amp; glance</b>Relaxed turn with natural eye contact&mdash;ideal for product pages.</p>
+        </div>
+        <div class="step" id="sample-runway">
+          <div class="step-frame bg-vid-runway"><video src="/assets/ai_showcase/video-slowmo-runway.mp4" autoplay loop muted playsinline preload="metadata"></video></div>
+          <p><b>Preset 06 &middot; Slow-mo runway walk</b>Cinematic stride demonstrating garment weight, flow, and hem movement.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 6 JEWELRY, WATCH, HANDBAG & FOOTWEAR CLOSE-UPS -->
-<section class="sec">
+<section class="band" id="presets" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Part 02 &middot; Luxury Accessories &amp; Footwear</span>
-      <h2>6 Jewelry, Watch, Handbag &amp; Footwear Close-Up Styles</h2>
-      <p>Specialized macro camera sweeps and controlled reflections for fine jewelry, luxury timepieces, leather bags, and footwear <strong>ecommerce videography</strong>.</p>
+    <div class="head">
+      <div>
+        <span class="pill"><i></i>Motion presets</span>
+        <h2>17 ways to show a product move</h2>
+      </div>
+      <p class="lede">Eleven curated styles for garments and outfits, plus six macro presets for jewelry, watches, bags, and footwear.</p>
     </div>
-    <div class="preset-cards">
-      <article class="p-card"><span class="p-tag">12 &middot; Earrings</span><h3>Earring &amp; Hair Sweep Close-Up</h3><p>Graceful close-up zoom as hair sweeps back to reveal earring drop, setting, and gemstone sparkle.</p></article>
-      <article class="p-card"><span class="p-tag">13 &middot; Rings</span><h3>Ring &amp; Hand Gesture Macro</h3><p>Refined hand and manicure micro-pan catching diamond facets and polished metal highlights.</p></article>
-      <article class="p-card"><span class="p-tag">14 &middot; Necklaces</span><h3>Necklace &amp; Collarbone Zoom</h3><p>Focused beauty framing highlighting pendant scale, chain drape, and collarbone fit.</p></article>
-      <article class="p-card"><span class="p-tag">15 &middot; Bracelets &amp; Watches</span><h3>Bracelet Glint &amp; Wrist Turn</h3><p>Controlled wrist turn with crisp metallic and sapphire crystal reflections across dials and links.</p></article>
-      <article class="p-card"><span class="p-tag">16 &middot; Bags</span><h3>Handbag Carry &amp; Leather Sway</h3><p>Natural carry motion showcasing strap drop, leather grain, metallic hardware, and logo clasp.</p></article>
-      <article class="p-card"><span class="p-tag">17 &middot; Footwear</span><h3>Footwear Stride &amp; Heel Step</h3><p>Low-angle ankle-line stride demonstrating heel structure, upper flex, and outsole profile.</p></article>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" type="button" role="tab" id="t1" aria-selected="true" aria-controls="g1">Apparel and lookbook (11)</button>
+      <button class="tab" type="button" role="tab" id="t2" aria-selected="false" aria-controls="g2">Jewelry, bags and footwear (6)</button>
+    </div>
+
+    <div class="grid" id="g1" role="tabpanel" aria-labelledby="t1">
+      <div class="pre"><span>01</span><h3>360&deg; full spin</h3><p>Smooth 8-second rotation so shoppers inspect front, side, and back tailoring.</p><a href="#sample-360">See 360&deg; sample &uarr;</a></div>
+      <div class="pre"><span>02</span><h3>45&deg; studio turn</h3><p>Clean three-quarter turn highlighting shoulder structure, seams, and fit.</p><a href="#sample-45turn">See 45&deg; turn sample &uarr;</a></div>
+      <div class="pre"><span>03</span><h3>Walk-in and stop pose</h3><p>The model walks naturally into frame and holds a polished commercial pose.</p></div>
+      <div class="pre"><span>04</span><h3>Seated luxury pose</h3><p>Relaxed transition seated on a minimalist chair or studio block.</p></div>
+      <div class="pre"><span>05</span><h3>Lookbook turn and glance</h3><p>Effortless studio turn paired with eye contact for D2C campaigns.</p><a href="#sample-lookbook">See lookbook sample &uarr;</a></div>
+      <div class="pre"><span>06</span><h3>Slow-mo runway walk</h3><p>Cinematic stride showing garment weight, flow, and hem movement.</p><a href="#sample-runway">See runway sample &uarr;</a></div>
+      <div class="pre"><span>07</span><h3>Editorial pose</h3><p>Magazine-style posture shifts for hero banners and seasonal drop teasers.</p></div>
+      <div class="pre"><span>08</span><h3>Side-to-front reveal</h3><p>Smooth transition from a crisp side profile into the full front view.</p></div>
+      <div class="pre"><span>09</span><h3>Collar or wrist adjust</h3><p>Natural hand motion adjusting a shirt collar, blazer lapel, or cuff on camera.</p></div>
+      <div class="pre"><span>10</span><h3>Fabric macro zoom</h3><p>Steady close-up push-in on fabric weave, embroidery, and fine stitching.</p></div>
+      <div class="pre"><span>11</span><h3>Subtle wind drape</h3><p>Controlled soft studio breeze creating realistic fabric flutter and drape.</p></div>
+    </div>
+
+    <div class="grid" id="g2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="pre"><span>12</span><h3>Earring and hair sweep</h3><p>Graceful close-up zoom as hair sweeps back to reveal earring drop and sparkle.</p></div>
+      <div class="pre"><span>13</span><h3>Ring and hand macro</h3><p>Refined hand micro-pan catching diamond facets and polished metal highlights.</p></div>
+      <div class="pre"><span>14</span><h3>Necklace and collarbone zoom</h3><p>Focused framing highlighting pendant scale, chain drape, and collarbone fit.</p></div>
+      <div class="pre"><span>15</span><h3>Bracelet glint and wrist turn</h3><p>Controlled wrist turn with crisp metallic and sapphire crystal reflections.</p></div>
+      <div class="pre"><span>16</span><h3>Handbag carry and sway</h3><p>Natural carry motion showcasing strap drop, leather grain, and metal clasp.</p></div>
+      <div class="pre"><span>17</span><h3>Footwear stride and heel step</h3><p>Low-angle stride showing heel structure, upper flex, and outsole profile.</p></div>
     </div>
   </div>
 </section>
 
-<!-- MANUAL PHOTOSHOP QA COMPARISON -->
-<section class="sec">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Manual Photoshop Quality Control</span>
-      <h2>Zero AI Mistakes on Your Final Product-on-Model Photos</h2>
-      <p>Manual retouching is always our priority. Whenever AI generates a flaw on a still photo, our senior Photoshop retouchers fix it manually before delivery.</p>
+    <div class="head">
+      <div>
+        <span class="pill"><i></i>Quality control</span>
+        <h2>Zero AI mistakes in your final photos</h2>
+      </div>
+      <p class="lede">Manual 16-bit retouching is always our priority. When AI leaves a flaw in a still photo, a senior retoucher fixes it by hand before delivery.</p>
     </div>
-    <div class="qa-grid">
-      <div class="qa-box win">
-        <h3>Retoucher Shoaib&reg; Product-on-Model + Manual QA</h3>
-        <ul class="qa-list">
-          <li><strong>100% Exact Logos &amp; Text:</strong> Any distorted brand labels or prints are manually masked and restored from your original RAW/product shot.</li>
-          <li><strong>True Swatch &amp; Pantone Color:</strong> Manual color calibration ensures the red, navy, or gold online matches the physical item to prevent returns.</li>
-          <li><strong>Anatomy &amp; Hand Fixes:</strong> Extra fingers, warped watch crowns, or melted jewelry prongs are cleaned up in 16-bit Photoshop.</li>
-          <li><strong>Pure Manual Retouching Available:</strong> Already have studio model shots? Explore our <a href="/services" style="color:var(--accent);text-decoration:underline">100% manual retouching departments</a> instead.</li>
+    <div class="qc">
+      <div class="ours">
+        <h3>Retoucher Shoaib&reg; product-on-model + manual QA</h3>
+        <ul>
+          <li><b>Exact logos and text.</b> Distorted labels and prints are manually masked and restored from your original product shot.</li>
+          <li><b>True swatch and Pantone color.</b> Calibrated so the garment online matches the physical item and reduces returns.</li>
+          <li><b>Anatomy and hand fixes.</b> Extra fingers, warped watch crowns, and melted jewelry prongs are cleaned up in 16-bit Photoshop.</li>
+          <li><b>Pure manual retouching available.</b> Already have studio model shots? <a href="/services">Explore our manual retouching departments</a>.</li>
         </ul>
       </div>
-      <div class="qa-box risk">
-        <h3>Raw Unedited AI Outputs</h3>
-        <ul class="qa-list">
+      <div class="raw">
+        <h3>Raw, unedited AI output</h3>
+        <ul>
           <li>Warped brand logos, garbled care labels, and shifted button counts.</li>
-          <li>Color drift under AI lighting that causes high customer return rates.</li>
+          <li>Color drift under synthetic lighting that drives customer returns.</li>
           <li>Plastic-looking skin, smudged gemstone facets, or crooked shoe soles.</li>
           <li>Inconsistent model faces and lighting across a 50-SKU collection.</li>
         </ul>
@@ -1203,49 +1352,62 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="sec">
+<section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker">Frequently Asked Questions</span>
-      <h2>AI Fashion Photography &amp; Video Service &mdash; FAQ</h2>
+    <div class="head">
+      <div>
+        <span class="pill"><i></i>FAQ</span>
+        <h2>Questions we get a lot</h2>
+      </div>
     </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>How do you ensure AI-generated product-on-model photos have zero mistakes?</summary>
-        <p>Manual retouching is always our core craft. After placing your product onto an editorial model, our senior Photoshop retouchers manually inspect and fix any AI mistakes &mdash; restoring exact brand logos, stitching, Pantone colors, hands, and natural skin texture.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Can I order only product-on-model photos, or both photos and 5&ndash;10s e-commerce videos?</summary>
-        <p>Both options are available. Many apparel and jewelry brands order clean product-on-model photos for their Shopify product pages, while others add 5 to 10 second <strong>ecommerce product videos</strong> and <strong>360 product videos</strong> for TikTok, Instagram Reels, and PDP motion loops.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How many video motion styles do you offer for fashion, jewelry, and accessories?</summary>
-        <p>We produce 17 curated studio video presets: 11 Garment &amp; Outfit Showcase Styles (including 360&deg; Full Spin, 45&deg; Studio Turn, Slow-Mo Runway Walk, and Fabric Macro Zoom) plus 6 Jewelry, Watch, Handbag, and Footwear Close-Up presets.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do you also offer a free DIY tool if I want to test prompts myself?</summary>
-        <p>Yes! You can test prompts and BYOK generation yourself on our free <a href="/ai-product-photography">AI Product Photography &amp; Video Generator</a> page, or hire our studio team for done-for-you catalog production with guaranteed manual Photoshop QA.</p>
-      </details>
+    <div class="faq-split">
+      <div class="faq">
+        <details open>
+          <summary>How do you make sure product-on-model photos have no mistakes?</summary>
+          <p>After placing your product on an editorial model, our senior Photoshop retouchers inspect every still image and fix AI errors by hand&mdash;restoring exact logos, stitching, Pantone colors, hands, and natural skin texture.</p>
+        </details>
+        <details>
+          <summary>What product inputs can I send to start?</summary>
+          <p>Flat-lay garment photos, ghost mannequin shots, front-and-back cutouts, multi-piece outfit sets, or 3-angle product shots (side, sole, top) for footwear and accessories. Even a single clean product photo works.</p>
+        </details>
+        <details>
+          <summary>Can I order only photos, or photos and 5&ndash;10s video?</summary>
+          <p>Both work. Many brands order product-on-model photos for their Shopify product pages, while others add 5&ndash;10 second <strong>ecommerce product videos</strong> and <strong>360 product videos</strong> for TikTok, Reels, and page motion.</p>
+        </details>
+        <details>
+          <summary>How many motion styles do you offer?</summary>
+          <p>Seventeen studio presets: eleven for garments and outfits, and six for jewelry, watches, handbags, and footwear.</p>
+        </details>
+        <details>
+          <summary>Is there a free tool to test prompts myself?</summary>
+          <p>Yes. Use our free <a href="/ai-product-photography">AI Product Photography &amp; Video Generator</a> with your own API key, or hire our studio team for done-for-you production with manual Photoshop QA.</p>
+        </details>
+      </div>
+
+      <div class="faq-video-box">
+        <div class="faq-video-inner">
+          <video src="/assets/ai_showcase/video-outfit-turn.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="agency-cta-wrap">
+<section class="band" style="padding-top:0;padding-bottom:0">
   <div class="wrap">
-    <div class="agency-cta-banner">
-      <div class="agency-cta-copy">
-        <span class="sec-kicker">Ready to Scale Your Catalog?</span>
-        <h2>Send 1 Product Photo &mdash; Get a Test On-Model + Video Sample</h2>
-        <p>Whether you need 100% manual 16-bit retouching or done-for-you product-on-model photography &amp; 5&ndash;10s e-commerce video production, send us a sample SKU and inspect the quality firsthand.</p>
+    <div class="cta-box">
+      <div>
+        <h2>Send one product photo. Get a test image and video.</h2>
+        <p>Whether you need 100% manual 16-bit retouching or done-for-you product-on-model photography and video, send a sample SKU and judge the quality yourself.</p>
       </div>
-      <div class="agency-cta-actions">
-        <a class="btn p" href="/contact?service=ai-fashion">Request a Test Sample &rarr;</a>
-        <a class="btn" href="https://wa.me/8801710763251" target="_blank" rel="noopener">WhatsApp Direct &#x2197;</a>
+      <div class="cta">
+        <a class="btn lime" href="/contact?service=ai-fashion">Request a test sample &rarr;</a>
+        <a class="btn alt" href="https://wa.me/8801710763251" target="_blank" rel="noopener">Message on WhatsApp &#x2197;</a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -1324,15 +1486,18 @@ html,body{overflow-x:hidden}
   });
   window.addEventListener('focus', syncHeaderClientState);
 
+  var reelStage = document.getElementById('reelStage');
   var reelVideo = document.getElementById('heroReelVideo');
   var reelTabs = document.querySelectorAll('.reel-option');
   if (reelVideo && reelTabs.length) {
     reelTabs.forEach(function(tab) {
       tab.addEventListener('click', function() {
         var src = tab.getAttribute('data-src');
+        var bg = tab.getAttribute('data-bg');
         if (!src) return;
         reelTabs.forEach(function(t) { t.classList.remove('active'); });
         tab.classList.add('active');
+        if (reelStage && bg) reelStage.style.background = bg;
         if (reelVideo.getAttribute('src') !== src) {
           reelVideo.setAttribute('src', src);
           reelVideo.load();
@@ -1341,6 +1506,16 @@ html,body{overflow-x:hidden}
       });
     });
   }
+
+  document.querySelectorAll('.tab').forEach(function(t) {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(x) {
+        x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+        var panel = document.getElementById(x.getAttribute('aria-controls'));
+        if (panel) panel.hidden = x !== t;
+      });
+    });
+  });
 })();
 </script>
 <script src="/assets/site-nav.js" defer></script>
