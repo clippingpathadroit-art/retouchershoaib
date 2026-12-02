@@ -14,7 +14,47 @@
     function setOpen(v){
       drop.classList.toggle('open', v);
       btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (v && menu.classList.contains('nav-mega')) {
+        menu.style.left = '';
+        var rect = menu.getBoundingClientRect();
+        var pad = 16;
+        if (rect.right > window.innerWidth - pad) {
+          var shift = rect.right - (window.innerWidth - pad);
+          var curLeft = parseFloat(getComputedStyle(menu).left) || 0;
+          menu.style.left = (curLeft - shift) + 'px';
+        }
+        rect = menu.getBoundingClientRect();
+        if (rect.left < pad) {
+          var curL = parseFloat(getComputedStyle(menu).left) || 0;
+          menu.style.left = (curL + (pad - rect.left)) + 'px';
+        }
+      }
     }
+
+    // Split Mega-Menu Tab Switching (Manual Post-Production vs AI Fashion & Product Video)
+    var megaTabs = menu.querySelectorAll('[data-svc-tab]');
+    var megaPanes = menu.querySelectorAll('[data-svc-pane]');
+    function activateMegaTab(key){
+      if (!megaTabs.length) return;
+      megaTabs.forEach(function(t){
+        var isHit = t.getAttribute('data-svc-tab') === key;
+        t.classList.toggle('active', isHit);
+        t.setAttribute('aria-selected', isHit ? 'true' : 'false');
+      });
+      megaPanes.forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-svc-pane') === key);
+      });
+    }
+    megaTabs.forEach(function(t){
+      var key = t.getAttribute('data-svc-tab');
+      t.addEventListener('mouseenter', function(){ activateMegaTab(key); });
+      t.addEventListener('focus', function(){ activateMegaTab(key); });
+      t.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        activateMegaTab(key);
+      });
+    });
 
     btn.addEventListener('click', function(e){
       e.preventDefault();
@@ -42,16 +82,22 @@
 
     // Mark active dropdown item + parent Services / Leistungen link when on service subpages
     var matchedSub = false;
+    var activeGroupKey = null;
     menu.querySelectorAll('a').forEach(function(a){
       var href = (a.getAttribute('href') || '').split('#')[0];
       if (href && href !== '/' && href !== '/services' && href !== '/de' && href !== '/de/' && (path === href || path === href.replace(/\/$/, ''))) {
         a.classList.add('cur-sub');
         a.setAttribute('aria-current', 'page');
         matchedSub = true;
+        var pane = a.closest('[data-svc-pane]');
+        if (pane) activeGroupKey = pane.getAttribute('data-svc-pane');
       } else if ((path === '/services' && href === '/services') || ((path === '/de' || path === '/de/') && (href === '/de' || href === '/de/'))) {
         a.classList.add('cur-sub');
       }
     });
+    if (activeGroupKey) {
+      activateMegaTab(activeGroupKey);
+    }
     if (matchedSub || path === '/services') {
       btn.classList.add('cur');
     }
@@ -108,7 +154,7 @@
           '<div class="mob-list">' +
             '<a class="mob-link" href="/">Home</a>' +
             '<details class="mob-acc" open>' +
-              '<summary>Services <span aria-hidden="true">&#9662;</span></summary>' +
+              '<summary>Manual Post-Production <span aria-hidden="true">&#9662;</span></summary>' +
               '<div class="mob-sub">' +
                 '<a href="/services"><span>All Services Overview</span></a>' +
                 '<a href="/ecommerce-product-retouching"><span>E-Commerce Product Retouching</span><em class="nav-new">Live</em></a>' +
@@ -117,6 +163,11 @@
                 '<a href="/model-portrait-photo-retouching"><span>Model &amp; Beauty Portraits</span><em class="nav-new">Live</em></a>' +
                 '<a href="/services#still"><span>Still Life &amp; Cosmetics</span></a>' +
                 '<a href="/automotive-photo-retouching"><span>Automotive Photo Retouching</span><em class="nav-new">Live</em></a>' +
+              '</div>' +
+            '</details>' +
+            '<details class="mob-acc" open>' +
+              '<summary>AI Fashion &amp; Product Video <span aria-hidden="true">&#9662;</span></summary>' +
+              '<div class="mob-sub">' +
                 '<a href="/ai-fashion-photography"><span>AI Fashion &amp; Product Video</span><em class="nav-new">New</em></a>' +
                 '<a href="/ai-product-photography"><span>AI Product Photography &amp; Video</span><em class="nav-new">Free</em></a>' +
               '</div>' +

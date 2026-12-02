@@ -209,7 +209,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap">
-<link rel="stylesheet" href="/assets/site-nav.css?v=2">
+<link rel="stylesheet" href="/assets/site-nav.css?v=3">
 <style>
 :root{
   --bg:#f4f6ee;
@@ -1574,7 +1574,7 @@ footer a:hover{
   html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/assets/editorial-light.css?v=2">
+<link rel="stylesheet" href="/assets/editorial-light.css?v=3">
 </head>
 <body>
 
@@ -1584,18 +1584,55 @@ footer a:hover{
     <nav>
       <div class="nav-drop" data-nav-drop>
         <a href="/services" class="nav-drop-btn cur" aria-haspopup="true" aria-expanded="false">Services <span class="nav-chev" aria-hidden="true">&#9662;</span></a>
-        <div class="nav-dd-menu" role="menu">
-          <a href="/services" role="menuitem"><strong>All Services Overview</strong><span>Compare all 6 commercial departments</span></a>
-          <div class="nav-dd-sep" role="separator"></div>
-          <a href="/ecommerce-product-retouching" role="menuitem"><strong>E-Commerce Product Retouching <em class="nav-new">Live</em></strong><span>Eyewear, bags, shoes &amp; packshots &middot; Volume Batch Rates</span></a>
-          <a href="/ghost-mannequin-fashion-photo-retouching" role="menuitem"><strong>Fashion &amp; Ghost Mannequin <em class="nav-new">Live</em></strong><span>3D neck joins, labels &amp; on-model lookbooks</span></a>
-          <a href="/jewelry-watch-photo-retouching" role="menuitem"><strong>Jewelry &amp; Watch Retouching <em class="nav-new">Live</em></strong><span>Diamond prongs, gold color &amp; watch dials</span></a>
-          <a href="/model-portrait-photo-retouching" role="menuitem"><strong>Model &amp; Beauty Portraits <em class="nav-new">Live</em></strong><span>Natural skin texture, hair &amp; headshots</span></a>
-          <a href="/services#still" role="menuitem"><strong>Still Life &amp; Cosmetics</strong><span>Glassware &amp; commercial bottles</span></a>
-          <a href="/automotive-photo-retouching" role="menuitem"><strong>Automotive Photo Retouching <em class="nav-new">Live</em></strong><span>Paintwork gloss &amp; studio background swap</span></a>
-          <div class="nav-dd-sep" role="separator"></div>
-          <a href="/ai-fashion-photography" role="menuitem"><strong>AI Fashion &amp; Product Video <em class="nav-new">New</em></strong><span>Done-for-you product-on-model &amp; 5&ndash;10s video</span></a>
-          <a href="/ai-product-photography" role="menuitem"><strong>AI Product Photography &amp; Video <em class="nav-new">Free</em></strong><span>Free BYOK model, try-on &amp; 9:16 video generator</span></a>
+        <div class="nav-dd-menu nav-mega" role="menu" aria-label="Services menu">
+          <div class="mega-rail" role="tablist" aria-label="Service categories">
+            <div class="mega-rail-label">Select Discipline</div>
+            <button type="button" class="mega-tab active" role="tab" aria-selected="true" data-svc-tab="manual">
+              <span class="mega-tab-num">01</span>
+              <span class="mega-tab-txt">
+                <strong>Manual Post-Production</strong>
+                <span>100% Human 16-bit craft</span>
+              </span>
+              <span class="mega-tab-arr" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="mega-tab" role="tab" aria-selected="false" data-svc-tab="ai">
+              <span class="mega-tab-num">02</span>
+              <span class="mega-tab-txt">
+                <strong>AI Fashion &amp; Product Video</strong>
+                <span>Campaigns &amp; Free BYOK tool</span>
+              </span>
+              <span class="mega-tab-arr" aria-hidden="true">&rarr;</span>
+            </button>
+            <a class="mega-rail-cta" href="/contact">
+              <strong>Free 24h Test Retouch</strong>
+              <span>Send 1&ndash;2 sample images &rarr;</span>
+            </a>
+          </div>
+          <div class="mega-content">
+            <div class="mega-pane active" data-svc-pane="manual">
+              <div class="mega-pane-head">Manual Post-Production Departments</div>
+              <div class="mega-grid">
+                <a href="/services" role="menuitem"><strong>All Services Overview</strong><span>Compare all 6 commercial departments</span></a>
+                <a href="/ecommerce-product-retouching" role="menuitem"><strong>E-Commerce Product <em class="nav-new">Live</em></strong><span>Eyewear, bags, shoes &amp; packshots</span></a>
+                <a href="/ghost-mannequin-fashion-photo-retouching" role="menuitem"><strong>Fashion &amp; Ghost <em class="nav-new">Live</em></strong><span>3D neck joins, labels &amp; lookbooks</span></a>
+                <a href="/jewelry-watch-photo-retouching" role="menuitem"><strong>Jewelry &amp; Watches <em class="nav-new">Live</em></strong><span>Diamond prongs, gold &amp; watch dials</span></a>
+                <a href="/model-portrait-photo-retouching" role="menuitem"><strong>Model &amp; Beauty <em class="nav-new">Live</em></strong><span>Natural skin texture, hair &amp; portraits</span></a>
+                <a href="/services#still" role="menuitem"><strong>Still Life &amp; Cosmetics</strong><span>Glassware &amp; commercial bottles</span></a>
+                <a href="/automotive-photo-retouching" role="menuitem"><strong>Automotive Retouching <em class="nav-new">Live</em></strong><span>Paintwork gloss &amp; studio swap</span></a>
+              </div>
+            </div>
+            <div class="mega-pane" data-svc-pane="ai">
+              <div class="mega-pane-head">AI Fashion, Try-On &amp; Video Studio</div>
+              <div class="mega-grid mega-grid-1">
+                <a href="/ai-fashion-photography" role="menuitem"><strong>AI Fashion &amp; Product Video <em class="nav-new">New</em></strong><span>Done-for-you product-on-model lookbooks &amp; 5&ndash;10s commercial video</span></a>
+                <a href="/ai-product-photography" role="menuitem"><strong>AI Product Photography &amp; Video <em class="nav-new">Free</em></strong><span>Free BYOK model creator, virtual try-on &amp; 9:16 video generator</span></a>
+              </div>
+              <div class="mega-ai-note">
+                <b>Hybrid Studio Advantage</b>
+                <span>Pair instant AI pre-visualization with 16-bit human retouching when your catalog goes live.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <a href="/studio">Studio</a>
@@ -2433,7 +2470,7 @@ footer a:hover{
   </div>
 </footer>
 
-<script src="/assets/site-nav.js" defer></script>
+<script src="/assets/site-nav.js?v=3" defer></script>
 <script>
 (function(){
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
