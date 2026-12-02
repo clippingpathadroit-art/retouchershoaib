@@ -109,6 +109,23 @@ nav a.cur{color:var(--text) !important;font-weight:700 !important}
   background:#eef3dc !important;
   border-color:rgba(107,143,0,.35) !important;
 }
+.mega-ico{
+  background:#f1f4e8 !important;
+  border-color:rgba(11,31,51,.1) !important;
+  color:var(--text) !important;
+}
+.nav-dd-menu.nav-mega .mega-grid a:hover .mega-ico,
+.nav-dd-menu.nav-mega .mega-grid a.cur-sub .mega-ico{
+  background:var(--accent) !important;
+  border-color:var(--text) !important;
+  color:var(--text) !important;
+}
+.mob-ico{
+  background:#eef3dc !important;
+  border-color:rgba(11,31,51,.12) !important;
+  color:var(--text) !important;
+}
+.mob-sub a{font-size:15px !important;padding:10px 10px !important}
 .mega-ai-note{
   background:#f8faf3 !important;
   border-color:rgba(11,31,51,.16) !important;
