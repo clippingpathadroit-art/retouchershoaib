@@ -15,24 +15,28 @@
 <title>Studio Director Admin Panel | Retoucher Shoaib®</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..900;1,300..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #0d0d0d;
-  --fg: #f5f5f0;
-  --panel: #161616;
-  --line: rgba(255,255,255,0.08);
-  --accent: #ff4d00;
-  --success: #16a34a;
-  --warning: #f59e0b;
-  --f-display: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --f-body: 'Inter Tight', -apple-system, sans-serif;
+  --bg: #f4f6ee;
+  --fg: #0b1f33;
+  --mut: #4c5e70;
+  --panel: #ffffff;
+  --surface-2: #ecefe4;
+  --line: rgba(11, 31, 51, 0.12);
+  --accent: #c6f432;
+  --accent-deep: #6b8f00;
+  --success: #0f8f5c;
+  --warning: #d97706;
+  --f-display: 'Bricolage Grotesque', sans-serif;
+  --f-body: 'DM Sans', sans-serif;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; -webkit-font-smoothing: antialiased; }
-body { overflow-x: hidden; }
+html { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; background: var(--bg); color: var(--fg); }
 a { color: inherit; text-decoration: none; }
 
 .w { width: 94%; max-width: 1440px; margin: 0 auto; }
@@ -40,32 +44,32 @@ a { color: inherit; text-decoration: none; }
 /* TOP BAR */
 .admin-navbar {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(13, 13, 13, 0.95);
-  backdrop-filter: blur(12px);
+  background: rgba(244, 246, 238, 0.92);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 3%;
 }
-.brand-tag { font-family: var(--f-display); font-size: 14px; font-weight: 800; }
+.brand-tag { font-family: var(--f-display); font-size: 15px; font-weight: 800; color: var(--fg); }
 .admin-badge {
-  background: rgba(255, 77, 0, 0.15); color: var(--accent);
-  border: 1px solid rgba(255, 77, 0, 0.3);
+  background: #eef5d9; color: var(--fg);
+  border: 1px solid rgba(107, 143, 0, 0.35);
   padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase;
 }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px 18px; border-radius: 8px;
+  padding: 9px 18px; border-radius: 99px;
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-  background: var(--fg); color: #000; border: 1px solid transparent;
+  background: var(--fg); color: #ffffff; border: 1px solid var(--fg);
   transition: all 0.2s ease; cursor: pointer;
 }
-.btn:hover { background: #fff; transform: translateY(-1px); }
-.btn.green { background: var(--success); color: #fff; }
-.btn.green:hover { background: #15803d; }
-.btn.outline { background: transparent; color: var(--fg); border-color: var(--line); }
-.btn.outline:hover { background: #222; }
-.btn.sm { padding: 5px 10px; font-size: 11px; }
+.btn:hover { background: var(--accent); color: var(--fg); border-color: var(--fg); transform: translateY(-1px); }
+.btn.green { background: var(--success); border-color: var(--success); color: #fff; }
+.btn.green:hover { background: #0c754b; border-color: #0c754b; color: #fff; }
+.btn.outline { background: #ffffff; color: var(--fg); border-color: rgba(11, 31, 51, 0.2); }
+.btn.outline:hover { background: var(--surface-2); border-color: var(--fg); }
+.btn.sm { padding: 6px 12px; font-size: 11px; }
 
 /* STATS */
 .stat-row {
@@ -73,11 +77,11 @@ a { color: inherit; text-decoration: none; }
   margin: 34px 0;
 }
 .stat-box {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-  padding: 22px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; box-shadow: 0 10px 28px rgba(11, 31, 51, 0.05);
 }
-.stat-num { font-family: var(--f-display); font-size: 34px; font-weight: 800; margin-bottom: 4px; }
-.stat-name { font-size: 11px; text-transform: uppercase; color: #888; font-weight: 700; letter-spacing: 0.08em; }
+.stat-num { font-family: var(--f-display); font-size: 34px; font-weight: 800; color: var(--fg); margin-bottom: 4px; }
+.stat-name { font-size: 11px; text-transform: uppercase; color: var(--mut); font-weight: 700; letter-spacing: 0.08em; }
 
 @media (max-width: 860px) {
   .stat-row { grid-template-columns: repeat(2, 1fr); }
@@ -85,126 +89,128 @@ a { color: inherit; text-decoration: none; }
 
 /* SECTION CARD */
 .section-card {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-  padding: 26px; margin-bottom: 30px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: 26px; margin-bottom: 30px; box-shadow: 0 10px 28px rgba(11, 31, 51, 0.05);
 }
 .section-head {
   display: flex; justify-content: space-between; align-items: center;
   margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
 }
-.section-title { font-family: var(--f-display); font-size: 18px; font-weight: 800; }
+.section-title { font-family: var(--f-display); font-size: 19px; font-weight: 800; color: var(--fg); }
 
 /* TABLE */
 .orders-table { width: 100%; border-collapse: collapse; text-align: left; }
 .orders-table th {
   padding: 12px 14px; font-size: 11px; text-transform: uppercase;
-  color: #777; border-bottom: 1px solid var(--line); letter-spacing: 0.06em;
+  color: var(--fg); background: var(--surface-2); border-bottom: 1px solid var(--line); letter-spacing: 0.06em; font-weight: 700;
 }
 .orders-table td {
-  padding: 16px 14px; border-bottom: 1px solid var(--line); font-size: 13px;
+  padding: 16px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--fg);
   vertical-align: middle;
 }
 .status-pill {
   display: inline-block; padding: 4px 10px; border-radius: 99px;
   font-size: 11px; font-weight: 700; text-transform: uppercase;
 }
-.status-pill.delivered { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(22, 163, 74, 0.4); }
-.status-pill.progress { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-.status-pill.received { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+.status-pill.delivered { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.status-pill.progress { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.status-pill.received { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 
 /* SELECTOR DROPDOWN */
 .status-select {
-  background: #222; color: #fff; border: 1px solid #444; border-radius: 6px;
-  padding: 6px 10px; font-size: 12px; font-family: inherit; outline: none;
+  background: #ffffff; color: var(--fg); border: 1px solid rgba(11, 31, 51, 0.22); border-radius: 8px;
+  padding: 6px 10px; font-size: 12.5px; font-family: inherit; outline: none;
 }
 
 /* STUDIO DIRECTOR GOOGLE SECURITY GATEWAY */
 #directorAuthModal {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
-  backdrop-filter: blur(16px); z-index: 100000;
-  display: flex; align-items: center; justify-content: center; padding: 20px;
+  position: fixed; inset: 0;
+  background: radial-gradient(circle at 82% 14%, rgba(198, 244, 50, 0.24), transparent 45%), #f4f6ee;
+  z-index: 100000;
+  display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
 }
 .director-auth-box {
-  background: #141416; border: 1px solid #2d2d32; border-radius: 24px;
-  padding: 42px 34px; width: 100%; max-width: 440px; text-align: center;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+  background: #ffffff; border: 1px solid var(--line); border-radius: 24px;
+  padding: 40px 32px; width: 100%; max-width: 440px; text-align: center;
+  color: var(--fg);
+  box-shadow: 0 22px 60px rgba(11, 31, 51, 0.08);
 }
 
 /* DELIVERY LINK MODAL (HYBRID R2 + GOOGLE DRIVE) */
 #delModal {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+  position: fixed; inset: 0; background: rgba(11, 31, 51, 0.45);
   backdrop-filter: blur(8px); z-index: 9999;
   display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
 }
 .del-box {
-  background: #141418; border: 1px solid #334155; border-radius: 16px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 20px;
   padding: 26px; width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto;
-  position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.85); color: #fff;
+  position: relative; box-shadow: 0 24px 64px rgba(11, 31, 51, 0.16); color: var(--fg);
 }
 .del-input {
-  width: 100%; padding: 12px 16px; background: #0b0d12; border: 1px solid #334155;
-  color: #fff; border-radius: 8px; font-size: 14px; margin: 12px 0; outline: none;
+  width: 100%; padding: 12px 16px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2);
+  color: var(--fg); border-radius: 10px; font-size: 14px; margin: 12px 0; outline: none;
 }
-.del-input:focus { border-color: #38bdf8; }
+.del-input:focus { border-color: var(--fg); background: #ffffff; }
 
 .r2-mode-tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  background: #0b0d12; border: 1px solid #27272a; padding: 5px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line); padding: 5px; border-radius: 12px;
   margin: 14px 0 18px;
 }
 .r2-mode-tab {
-  padding: 10px 12px; border-radius: 7px; border: 1px solid transparent;
-  background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700;
+  padding: 10px 12px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--mut); font-size: 12.5px; font-weight: 700;
   cursor: pointer; transition: all 0.2s; text-align: center;
 }
-.r2-mode-tab:hover { color: #fff; background: rgba(255,255,255,0.04); }
+.r2-mode-tab:hover { color: var(--fg); background: rgba(255, 255, 255, 0.7); }
 .r2-mode-tab.active[data-mode="r2"] {
-  background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(14,165,233,0.18));
-  color: #6ee7b7; border-color: rgba(16,185,129,0.5);
+  background: #ecfdf5;
+  color: #065f46; border-color: #10b981;
 }
 .r2-mode-tab.active[data-mode="drive"] {
-  background: rgba(59,130,246,0.18);
-  color: #93c5fd; border-color: rgba(59,130,246,0.45);
+  background: #eff6ff;
+  color: #1e40af; border-color: #3b82f6;
 }
 
 .r2-dropzone {
-  border: 2px dashed #334155; border-radius: 12px; padding: 26px 18px;
-  text-align: center; cursor: pointer; background: rgba(15,23,42,0.55);
+  border: 2px dashed rgba(11, 31, 51, 0.25); border-radius: 14px; padding: 26px 18px;
+  text-align: center; cursor: pointer; background: #f8faf3;
   transition: all 0.2s ease; margin-bottom: 14px;
 }
 .r2-dropzone:hover, .r2-dropzone.dragover {
-  border-color: #10b981; background: rgba(16,185,129,0.08);
+  border-color: #0f8f5c; background: #ecfdf5;
 }
 
 .r2-progress-track {
-  width: 100%; height: 10px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 10px 0;
+  width: 100%; height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 10px 0;
 }
 .r2-progress-fill {
-  height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #38bdf8);
+  height: 100%; width: 0%; background: linear-gradient(90deg, #0f8f5c, #0ea5e9);
   border-radius: 99px; transition: width 0.2s ease;
 }
 
 .r2-quota-bar-track {
-  width: 100%; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 8px 0;
+  width: 100%; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 8px 0;
 }
 .r2-quota-bar-fill {
-  height: 100%; width: 0%; background: #10b981; border-radius: 99px; transition: width 0.3s ease, background 0.3s ease;
+  height: 100%; width: 0%; background: #0f8f5c; border-radius: 99px; transition: width 0.3s ease, background 0.3s ease;
 }
-.r2-quota-bar-fill.warn { background: #f59e0b; }
-.r2-quota-bar-fill.danger { background: #ef4444; }
+.r2-quota-bar-fill.warn { background: #d97706; }
+.r2-quota-bar-fill.danger { background: #dc2626; }
 
 .r2-pill-btn {
-  background: #141820 !important; color: #cbd5e1 !important;
-  border: 1px solid #334155 !important; font-size: 11px !important;
+  background: #ffffff !important; color: var(--fg) !important;
+  border: 1px solid rgba(11, 31, 51, 0.2) !important; font-size: 11px !important;
   padding: 7px 13px !important; gap: 6px !important;
 }
-.r2-pill-btn:hover { background: #1e293b !important; color: #fff !important; }
+.r2-pill-btn:hover { background: var(--surface-2) !important; color: var(--fg) !important; }
 .r2-dot {
-  width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #64748b;
+  width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #94a3b8;
 }
-.r2-dot.safe { background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.6); }
-.r2-dot.warn { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.6); }
-.r2-dot.crit, .r2-dot.danger { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.6); }
+.r2-dot.safe { background: #10b981; box-shadow: 0 0 8px rgba(16,185,129,0.45); }
+.r2-dot.warn { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.45); }
+.r2-dot.crit, .r2-dot.danger { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.45); }
 
 .admin-nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -217,8 +223,8 @@ a { color: inherit; text-decoration: none; }
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 31, 51, 0.45);
+  backdrop-filter: blur(8px);
   z-index: 10000;
   display: none;
   align-items: center;
@@ -227,25 +233,25 @@ a { color: inherit; text-decoration: none; }
   overflow-y: auto;
 }
 .modal-box {
-  background: #18181b;
-  border: 1px solid #333;
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
   padding: 28px;
   width: 100%;
   max-width: 620px;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-  color: #fff;
+  box-shadow: 0 24px 64px rgba(11, 31, 51, 0.16);
+  color: var(--fg);
 }
 .modal-close {
   position: absolute;
   top: 18px;
   right: 18px;
-  background: #27272a;
-  border: 1px solid #3f3f46;
-  color: #aaa;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--fg);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -258,9 +264,9 @@ a { color: inherit; text-decoration: none; }
   z-index: 10;
 }
 .modal-close:hover {
-  background: #ef4444;
+  background: #dc2626;
   color: #fff;
-  border-color: #ef4444;
+  border-color: #dc2626;
 }
 
 /* ADMIN TOAST NOTIFICATION */
@@ -298,24 +304,24 @@ a { color: inherit; text-decoration: none; }
 <div id="directorAuthModal">
   <div class="director-auth-box">
     <div style="font-size: 42px; margin-bottom: 12px;">🛡️</div>
-    <div class="brand-tag" style="font-size: 19px; letter-spacing: 0.05em; margin-bottom: 4px; color: #fff;">RETOUCHER SHOAIB<sup>&reg;</sup></div>
-    <div style="font-size: 11px; font-weight: 800; color: #ff4d00; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px;">Studio Director Security Gateway</div>
+    <div class="brand-tag" style="font-size: 19px; letter-spacing: 0.04em; margin-bottom: 4px; color: #0b1f33;">RETOUCHER SHOAIB<sup style="color: #6b8f00;">&reg;</sup></div>
+    <div style="font-size: 11.5px; font-weight: 800; color: #6b8f00; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px;">Studio Director Security Gateway</div>
     
-    <p style="font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 22px;">
+    <p style="font-size: 13.5px; color: #4c5e70; line-height: 1.55; margin-bottom: 22px;">
       Strict biometric/OAuth access control. Only authorized Google account <br>
-      <span style="display: inline-block; background: #0f172a; color: #38bdf8; font-family: monospace; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid #1e293b; margin-top: 6px;">retouchershoaib@gmail.com</span><br>
+      <span style="display: inline-block; background: #eef5d9; color: #0b1f33; font-family: monospace; font-weight: 700; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(107,143,0,0.3); margin-top: 8px;">retouchershoaib@gmail.com</span><br>
       is permitted to enter this console.
     </p>
 
     <!-- OFFICIAL GOOGLE 1-CLICK AUTH BUTTON CONTAINER -->
-    <div id="g_id_signin_admin" style="display: flex; justify-content: center; margin-bottom: 12px; min-height: 44px;"></div>
+    <div id="g_id_signin_admin" style="display: flex; justify-content: center; margin-bottom: 12px; min-height: 44px; max-width: 100%; overflow: hidden;"></div>
 
     <!-- ERROR / ACCESS DENIED ALERT -->
-    <div id="directorAuthError" style="display: none; background: rgba(220, 38, 38, 0.15); border: 1px solid #dc2626; color: #fca5a5; padding: 12px 14px; border-radius: 8px; font-size: 12px; line-height: 1.5; margin-top: 14px; text-align: left;"></div>
+    <div id="directorAuthError" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; margin-top: 14px; text-align: left;"></div>
 
-    <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #262626; font-size: 11px; color: #666; display: flex; justify-content: space-between; align-items: center;">
+    <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(11, 31, 51, 0.12); font-size: 11.5px; color: #4c5e70; display: flex; justify-content: space-between; align-items: center;">
       <span>🔒 256-Bit TLS Secured</span>
-      <a href="/" style="color: #888; text-decoration: underline;">Return to Website ↗</a>
+      <a href="/" style="color: #6b8f00; font-weight: 700; text-decoration: underline;">Return to Website ↗</a>
     </div>
   </div>
 </div>
@@ -806,11 +812,11 @@ function renderInlineR2GoogleButtons() {
       if (box && !box.hasChildNodes()) {
         try {
           google.accounts.id.renderButton(box, {
-            theme: 'filled_black',
+            theme: 'outline',
             size: 'medium',
-            width: 280,
+            width: 260,
             text: 'continue_with',
-            shape: 'rectangular'
+            shape: 'pill'
           });
         } catch(e) {}
       }
@@ -1031,11 +1037,11 @@ function initDirectorGoogleAuth() {
       if (btnContainer) {
         btnContainer.innerHTML = '';
         google.accounts.id.renderButton(btnContainer, {
-          theme: 'filled_black',
+          theme: 'outline',
           size: 'large',
-          width: 320,
+          width: 268,
           text: 'continue_with',
-          shape: 'rectangular',
+          shape: 'pill',
           logo_alignment: 'left'
         });
       }
@@ -4084,7 +4090,7 @@ function saveStudioTin() {
 
     <div style="display: flex; justify-content: flex-end; gap: 10px;">
       <button class="btn sm outline" onclick="closeAdminTinModal()">Cancel</button>
-      <button class="btn sm" onclick="saveAdminTin()" style="background: #ff4d00; border: 0; color: #fff;">✓ Save &amp; Sync to Client Invoice</button>
+      <button class="btn sm" onclick="saveAdminTin()" style="background: #0b1f33; border: 0; color: #fff;">✓ Save &amp; Sync to Client Invoice</button>
     </div>
   </div>
 </div>
@@ -4129,7 +4135,7 @@ function saveStudioTin() {
       <button class="btn sm outline" onclick="clearAdminExtraFee()" style="color: #ef4444; border-color: #7f1d1d;">✕ Remove Fee</button>
       <div style="display: flex; gap: 8px;">
         <button class="btn sm outline" onclick="closeAdminExtraFeeModal()">Cancel</button>
-        <button class="btn sm" onclick="saveAdminExtraFee()" style="background: #ff4d00; border: 0; color: #fff;">✓ Save &amp; Sync to Client Invoice</button>
+        <button class="btn sm" onclick="saveAdminExtraFee()" style="background: #0b1f33; border: 0; color: #fff;">✓ Save &amp; Sync to Client Invoice</button>
       </div>
     </div>
   </div>
