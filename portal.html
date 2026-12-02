@@ -20,21 +20,20 @@
 
 <style>
 :root {
-  --bg-main: #f4f6ee;
+  --bg-main: #f4f7f6;
   --bg-card: #ffffff;
-  --fg: #0b1f33;
-  --mut: #4c5e70;
-  --line: rgba(11, 31, 51, 0.12);
-  --accent: #c6f432;
-  --accent-hover: #b9e619;
-  --accent-deep: #6b8f00;
+  --fg: #1e293b;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --accent: #ff4d00;
+  --accent-hover: #e04400;
   
-  --sidebar-bg: #0b1f33;
-  --sidebar-card: #132c46;
-  --sidebar-fg: #f4f6ee;
+  --sidebar-bg: #1e293b;
+  --sidebar-card: #27354a;
+  --sidebar-fg: #f8fafc;
   --sidebar-mut: #94a3b8;
-  --sidebar-line: rgba(255, 255, 255, 0.12);
-  --sidebar-active: #c6f432;
+  --sidebar-line: #334155;
+  --sidebar-active: #ff4d00;
 
   --success: #10b981;
   --success-bg: #ecfdf5;
@@ -110,10 +109,10 @@ body {
 .sidebar-brand span {
   font-size: 10px;
   background: var(--accent);
-  color: #0b1f33;
+  color: #fff;
   padding: 2px 6px;
   border-radius: 4px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
 }
 
@@ -136,9 +135,9 @@ body {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 2.5px solid var(--accent);
-  background: #132c46;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  border: 3px solid #3b82f6;
+  background: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   transition: filter 0.2s;
 }
 .avatar-wrap:hover .avatar-img {
@@ -151,15 +150,14 @@ body {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--accent);
-  color: #0b1f33;
+  background: #2563eb;
+  color: #ffffff;
   border: 2px solid var(--sidebar-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 800;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
   cursor: pointer;
 }
 .avatar-badge-online {
@@ -242,7 +240,7 @@ body {
   color: #fff;
 }
 .nav-item.active {
-  background: #132c46;
+  background: #27354a;
   color: #fff;
   font-weight: 700;
   box-shadow: inset 3px 0 0 var(--accent);
@@ -316,9 +314,7 @@ body {
 
 /* TOP APP BAR */
 .top-appbar {
-  background: rgba(244, 246, 238, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
   padding: 14px 28px;
   display: flex;
@@ -342,7 +338,7 @@ body {
   color: var(--fg);
 }
 .breadcrumb {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--mut);
   display: flex;
@@ -360,43 +356,41 @@ body {
 }
 .topbar-search input {
   width: 100%;
-  padding: 9px 14px 9px 36px;
-  background: #ffffff;
-  border: 1px solid rgba(11, 31, 51, 0.16);
+  padding: 8px 12px 8px 34px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
   border-radius: 99px;
-  font-size: 12.5px;
-  color: var(--fg);
+  font-size: 12px;
   outline: none;
   font-family: inherit;
   transition: all 0.2s;
 }
 .topbar-search input:focus {
   background: #fff;
-  border-color: #0b1f33;
-  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.45);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 .topbar-search-icon {
   position: absolute;
-  left: 13px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 13px;
-  color: var(--mut);
+  color: #94a3b8;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .live-clock-pill {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--fg);
-  background: #ffffff;
-  border: 1px solid var(--line);
-  padding: 7px 14px;
-  border-radius: 99px;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -410,11 +404,11 @@ body {
 
 /* PROMINENT PLACE NEW ORDER BUTTON */
 .btn-create-order {
-  background: var(--accent);
-  color: #0b1f33;
-  border: 1.5px solid #0b1f33;
+  background: linear-gradient(135deg, #ff4d00 0%, #ea580c 100%);
+  color: #fff;
+  border: 0;
   padding: 10px 20px;
-  border-radius: 99px;
+  border-radius: 10px;
   font-family: var(--f-display);
   font-size: 13px;
   font-weight: 800;
@@ -422,15 +416,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 4px 14px rgba(11, 31, 51, 0.12);
+  box-shadow: 0 4px 14px rgba(255, 77, 0, 0.28);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 .btn-create-order:hover {
-  background: #0b1f33;
-  color: #ffffff;
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(11, 31, 51, 0.2);
+  box-shadow: 0 6px 18px rgba(255, 77, 0, 0.38);
 }
 
 /* CONTENT INNER */
@@ -453,19 +446,18 @@ body {
 }
 .stat-card {
   background: #ffffff;
-  border-radius: 18px;
-  padding: 22px 22px;
-  box-shadow: 0 10px 28px rgba(11, 31, 51, 0.05);
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .stat-card:hover {
   transform: translateY(-2px);
-  border-color: #0b1f33;
-  box-shadow: 0 16px 36px rgba(11, 31, 51, 0.09);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
 }
 .stat-icon-wrap {
   width: 52px;
@@ -515,10 +507,10 @@ body {
 /* CARD CONTAINER */
 .app-card {
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: 0 12px 34px rgba(11, 31, 51, 0.05);
-  padding: 26px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 24px;
   margin-bottom: 24px;
 }
 .app-card-header {
@@ -533,7 +525,7 @@ body {
 }
 .app-card-title {
   font-family: var(--f-display);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--fg);
   display: flex;
@@ -541,7 +533,7 @@ body {
   gap: 8px;
 }
 .app-card-subtitle {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--mut);
   margin-top: 2px;
 }
@@ -551,8 +543,8 @@ body {
   font-family: var(--f-display);
   font-weight: 700;
   font-size: 13px;
-  padding: 9px 20px;
-  border-radius: 99px;
+  padding: 9px 18px;
+  border-radius: 8px;
   cursor: pointer;
   border: 1px solid transparent;
   display: inline-flex;
@@ -561,13 +553,13 @@ body {
   text-decoration: none;
   transition: all 0.2s ease;
 }
-.btn-primary { background: #0b1f33; color: #fff; border-color: #0b1f33; }
-.btn-primary:hover { background: var(--accent); color: #0b1f33; border-color: #0b1f33; }
-.btn-outline { background: #ffffff; color: #0b1f33; border-color: rgba(11, 31, 51, 0.2); }
-.btn-outline:hover { background: #f4f6ee; border-color: #0b1f33; }
-.btn-green { background: #0f8f5c; color: #fff; }
-.btn-green:hover { background: #0c754b; }
-.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-primary { background: #0f172a; color: #fff; }
+.btn-primary:hover { background: #1e293b; }
+.btn-outline { background: #fff; color: #334155; border-color: #cbd5e1; }
+.btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+.btn-green { background: #059669; color: #fff; }
+.btn-green:hover { background: #047857; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
 
 /* TIMER PILL & SLA */
 .timer-pill {
@@ -622,13 +614,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f8faf3;
-  border: 1px solid rgba(11, 31, 51, 0.12);
-  border-radius: 99px;
-  padding: 5px 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #0b1f33;
+  color: #334155;
 }
 .spec-tag.green {
   background: var(--success-bg);
@@ -695,10 +687,10 @@ body {
   color: #fff;
 }
 .tracker-step.active .step-circle {
-  background: var(--accent);
-  border-color: #0b1f33;
-  color: #0b1f33;
-  box-shadow: 0 0 0 4px rgba(198, 244, 50, 0.35);
+  background: #ff4d00;
+  border-color: #ff4d00;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.2);
 }
 .step-name { font-family: var(--f-display); font-size: 12px; font-weight: 700; color: #1e293b; }
 .step-sub { font-size: 11px; color: #64748b; }
@@ -970,7 +962,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(11, 31, 51, 0.48);
+  background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(8px);
   z-index: 10000;
   display: none;
@@ -979,59 +971,56 @@ body {
   padding: 20px;
 }
 .modal-box {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  background: #fff;
+  border-radius: 18px;
   width: 100%;
   max-width: 680px;
   max-height: 90vh;
   overflow-y: auto;
   padding: clamp(24px, 4vw, 36px);
   position: relative;
-  box-shadow: 0 24px 64px rgba(11, 31, 51, 0.18);
+  box-shadow: 0 25px 60px -10px rgba(0,0,0,0.3);
 }
 .modal-close {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #ecefe4;
-  border: 1px solid var(--line);
+  background: #f1f5f9;
+  border: 0;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  color: #0b1f33;
+  color: #64748b;
 }
-.modal-close:hover { background: #0b1f33; color: #ffffff; }
+.modal-close:hover { background: #e2e8f0; color: #000; }
 
 /* FORMS */
 .form-field { margin-bottom: 16px; }
 .form-label {
   display: block;
   font-family: var(--f-display);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #0b1f33;
+  color: #334155;
 }
 .form-input, .form-select, .form-textarea {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid rgba(11, 31, 51, 0.2);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   font-family: inherit;
-  font-size: 13.5px;
-  color: #0b1f33;
+  font-size: 13px;
   outline: none;
-  background: #f8faf3;
+  background: #fff;
   transition: all 0.2s;
 }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
-  background: #ffffff;
-  border-color: #0b1f33;
-  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.45);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 .form-input::placeholder, .form-textarea::placeholder {
   color: var(--mut);
@@ -1042,30 +1031,22 @@ body {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: radial-gradient(circle at 82% 14%, rgba(198, 244, 50, 0.24), transparent 45%), #f4f6ee;
+  background: #080c14;
   align-items: flex-start;
   justify-content: center;
   padding: 24px 16px;
   overflow-y: auto;
-  overflow-x: hidden;
 }
 #authGateScreen .auth-card {
   margin: auto;
-  max-width: 460px;
-  width: 100%;
-  box-sizing: border-box;
-}
-#googleBtnWrapper, #g_id_signin_portal, #g_id_signin_portal > div, #g_id_signin_portal iframe {
-  max-width: 100% !important;
 }
 #authGateScreen input::placeholder {
-  color: #4c5e70;
-  opacity: 0.65;
+  color: #9ca3af;
+  opacity: 0.48;
 }
 #authGateScreen input:focus {
-  background: #ffffff !important;
-  border-color: #0b1f33 !important;
-  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.45);
+  border-color: #ff4d00 !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.18);
 }
 .auth-two-col {
   display: grid;
@@ -1295,7 +1276,7 @@ body {
 .format-checkbox-card input[type="checkbox"] {
   width: 17px;
   height: 17px;
-  accent-color: var(--accent-deep);
+  accent-color: #ff4d00;
   margin-top: 2px;
   cursor: pointer;
 }
@@ -1874,42 +1855,42 @@ body {
      CLIENT AUTH GATE: FULL-SCREEN LOGIN & SIGN-UP WALL
      ======================================================== -->
 <div id="authGateScreen">
-  <div class="auth-card" style="background: #ffffff; border: 1px solid rgba(11, 31, 51, 0.12); border-radius: 22px; width: 100%; max-width: 460px; padding: 30px 28px; box-shadow: 0 22px 60px rgba(11, 31, 51, 0.08); color: #0b1f33;">
+  <div class="auth-card" style="background: #111827; border: 1px solid #1f2937; border-radius: 16px; width: 100%; max-width: 460px; padding: 30px 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.6); color: #fff;">
     <!-- BRAND LOGO -->
     <div style="text-align: center; margin-bottom: 20px;">
-      <div style="font-family: var(--f-display); font-size: 20px; font-weight: 800; letter-spacing: 0.03em; color: #0b1f33;">
-        RETOUCHER SHOAIB<sup style="color: #6b8f00;">&reg;</sup>
+      <div style="font-family: var(--f-display); font-size: 20px; font-weight: 800; letter-spacing: 0.05em; color: #fff;">
+        RETOUCHER SHOAIB<sup>&reg;</sup>
       </div>
-      <div style="font-size: 13px; color: #4c5e70; margin-top: 4px;">Commercial Post-Production Client Portal</div>
-      <div id="authTestimonialNotice" style="display: none; margin-top: 12px; padding: 10px 12px; background: #eef5d9; border: 1px solid rgba(107, 143, 0, 0.3); border-radius: 10px; font-size: 12.5px; color: #0b1f33; line-height: 1.45;">
+      <div style="font-size: 12px; color: #9ca3af; margin-top: 4px;">Commercial Post-Production Client Portal</div>
+      <div id="authTestimonialNotice" style="display: none; margin-top: 12px; padding: 10px 12px; background: rgba(200, 241, 53, 0.12); border: 1px solid rgba(200, 241, 53, 0.35); border-radius: 8px; font-size: 12px; color: #e2e8f0; line-height: 1.45;">
         ⭐ Log in to your verified client account to submit a testimonial.
       </div>
     </div>
 
     <!-- TABS: LOG IN / SIGN UP -->
-    <div style="display: flex; border-bottom: 1px solid rgba(11, 31, 51, 0.12); margin-bottom: 20px;">
-      <button type="button" id="tabBtnLogin" onclick="switchAuthTab('login')" style="flex: 1; padding: 10px; font-size: 14.5px; font-weight: 700; background: none; border: none; border-bottom: 2.5px solid #0b1f33; color: #0b1f33; cursor: pointer;">
+    <div style="display: flex; border-bottom: 1px solid #374151; margin-bottom: 20px;">
+      <button type="button" id="tabBtnLogin" onclick="switchAuthTab('login')" style="flex: 1; padding: 10px; font-size: 14px; font-weight: 700; background: none; border: none; border-bottom: 2px solid #ff4d00; color: #fff; cursor: pointer;">
         Log In
       </button>
-      <button type="button" id="tabBtnSignup" onclick="switchAuthTab('signup')" style="flex: 1; padding: 10px; font-size: 14.5px; font-weight: 700; background: none; border: none; border-bottom: 2.5px solid transparent; color: #4c5e70; cursor: pointer;">
+      <button type="button" id="tabBtnSignup" onclick="switchAuthTab('signup')" style="flex: 1; padding: 10px; font-size: 14px; font-weight: 700; background: none; border: none; border-bottom: 2px solid transparent; color: #9ca3af; cursor: pointer;">
         Sign Up
       </button>
     </div>
 
     <!-- GOOGLE OFFICIAL 1-CLICK AUTH (FIVERR-STYLE GIS) -->
-    <div id="googleBtnWrapper" style="width: 100%; max-width: 100%; overflow: hidden; display: flex; justify-content: center; min-height: 44px; margin-bottom: 4px;">
-      <div id="g_id_signin_portal" style="width: 100%; max-width: 100%;"></div>
+    <div id="googleBtnWrapper" style="width: 100%; display: flex; justify-content: center; min-height: 44px; margin-bottom: 4px;">
+      <div id="g_id_signin_portal" style="width: 100%;"></div>
     </div>
     <!-- Fallback/Direct Google Button -->
-    <button type="button" id="customGoogleBtn" onclick="handleGoogleSignIn()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; color: #0b1f33; border: 1px solid rgba(11, 31, 51, 0.18); border-radius: 99px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(11, 31, 51, 0.05);">
+    <button type="button" id="customGoogleBtn" onclick="handleGoogleSignIn()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #111827; border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
       <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
       <span>Continue with Google</span>
     </button>
 
-    <div style="display: flex; align-items: center; margin: 16px 0; color: #4c5e70; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-      <div style="flex: 1; height: 1px; background: rgba(11, 31, 51, 0.12);"></div>
+    <div style="display: flex; align-items: center; margin: 16px 0; color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">
+      <div style="flex: 1; height: 1px; background: #374151;"></div>
       <span style="padding: 0 10px;">or with email</span>
-      <div style="flex: 1; height: 1px; background: rgba(11, 31, 51, 0.12);"></div>
+      <div style="flex: 1; height: 1px; background: #374151;"></div>
     </div>
 
     <!-- INLINE FEEDBACK MESSAGE -->
@@ -1918,20 +1899,20 @@ body {
     <!-- 1. LOGIN FORM -->
     <form id="authLoginForm" onsubmit="handleAuthLogin(event)">
       <div style="margin-bottom: 13px;">
-        <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 5px;">Work / Studio Email</label>
-        <input type="email" id="authLoginEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 5px;">Work / Studio Email</label>
+        <input type="email" id="authLoginEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 10px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
       </div>
       <div style="margin-bottom: 18px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-          <label style="font-size: 12.5px; font-weight: 600; color: #0b1f33;">Password</label>
-          <button type="button" onclick="showForgotPasswordForm()" style="background: none; border: none; color: #4c5e70; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;">Forgot password?</button>
+          <label style="font-size: 12px; font-weight: 600; color: #d1d5db;">Password</label>
+          <button type="button" onclick="showForgotPasswordForm()" style="background: none; border: none; color: #9ca3af; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;">Forgot password?</button>
         </div>
         <div class="auth-pass-wrap">
-          <input type="password" id="authLoginPass" required autocomplete="current-password" placeholder="••••••••" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+          <input type="password" id="authLoginPass" required autocomplete="current-password" placeholder="••••••••" style="width: 100%; padding: 10px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
           <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('authLoginPass', this)" aria-label="Toggle password visibility" title="Show/Hide password">👁️</button>
         </div>
       </div>
-      <button type="submit" id="authLoginSubmitBtn" style="width: 100%; background: #0b1f33; color: #ffffff; border: none; border-radius: 99px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: opacity 0.2s ease;">
+      <button type="submit" id="authLoginSubmitBtn" style="width: 100%; background: #ff4d00; color: #fff; border: none; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.2s ease;">
         Log In to Workspace &rarr;
       </button>
     </form>
@@ -1939,41 +1920,41 @@ body {
     <!-- 1B. FORGOT PASSWORD RECOVERY FORM (6-DIGIT OTP VIA RESEND) -->
     <div id="authForgotForm" style="display: none;">
       <form id="forgotStep1" onsubmit="handleForgotPassword(event)">
-        <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 12px; line-height: 1.5;">
+        <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5;">
           Enter your registered studio email to receive a 6-digit verification code — or click <strong>Continue with Google</strong> above if your account uses Google Sign-In.
         </p>
         <div style="margin-bottom: 14px;">
-          <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 5px;">Registered Email *</label>
-          <input type="email" id="authForgotEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+          <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 5px;">Registered Email *</label>
+          <input type="email" id="authForgotEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 10px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
         </div>
-        <button type="submit" id="authForgotSubmitBtn" style="width: 100%; background: #0b1f33; color: #ffffff; border: none; border-radius: 99px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+        <button type="submit" id="authForgotSubmitBtn" style="width: 100%; background: #ff4d00; color: #fff; border: none; border-radius: 8px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
           Send Verification Code &rarr;
         </button>
       </form>
 
       <form id="forgotStep2" onsubmit="handleConfirmPasswordReset(event)" style="display: none;">
-        <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 12px; line-height: 1.5;">
-          Enter the 6-digit code sent to <strong id="forgotOtpEmailLabel" style="color: #0b1f33;"></strong> and choose your new password.
+        <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5;">
+          Enter the 6-digit code sent to <strong id="forgotOtpEmailLabel" style="color: #fff;"></strong> and choose your new password.
         </p>
         <div style="margin-bottom: 11px;">
-          <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 5px;">6-Digit Verification Code *</label>
-          <input type="text" id="authForgotOtp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 482910" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; outline: none; box-sizing: border-box;">
+          <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 5px;">6-Digit Verification Code *</label>
+          <input type="text" id="authForgotOtp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 482910" style="width: 100%; padding: 10px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; outline: none; box-sizing: border-box;">
         </div>
         <div style="margin-bottom: 14px;">
-          <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 5px;">New Password (min. 6 characters) *</label>
+          <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 5px;">New Password (min. 6 characters) *</label>
           <div class="auth-pass-wrap">
-            <input type="password" id="authForgotNewPass" required minlength="6" autocomplete="new-password" placeholder="Enter new password" style="width: 100%; padding: 10px 42px 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
-            <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('authForgotNewPass', this)" aria-label="Show password">👁️</button>
+            <input type="password" id="authForgotNewPass" required minlength="6" autocomplete="new-password" placeholder="Enter new password" style="width: 100%; padding: 10px 42px 10px 12px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
+            <button type="button" class="auth-pass-toggle" onclick="togglePasswordVisibility('authForgotNewPass', this)" aria-label="Show password">👁️</button>
           </div>
         </div>
-        <button type="submit" id="authConfirmResetBtn" style="width: 100%; background: #10b981; color: #ffffff; border: none; border-radius: 99px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+        <button type="submit" id="authConfirmResetBtn" style="width: 100%; background: #10b981; color: #fff; border: none; border-radius: 8px; padding: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
           Verify Code &amp; Update Password &rarr;
         </button>
       </form>
 
       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
-        <button type="button" onclick="backToLoginForm()" style="background: none; border: none; color: #4c5e70; font-weight: 600; cursor: pointer; padding: 0;">&larr; Back to Log In</button>
-        <a href="https://wa.me/8801710763251" target="_blank" rel="noopener" style="color: #6b8f00; font-weight: 700; text-decoration: none;">WhatsApp Support ↗</a>
+        <button type="button" onclick="backToLoginForm()" style="background: none; border: none; color: #9ca3af; font-weight: 600; cursor: pointer; padding: 0;">&larr; Back to Log In</button>
+        <a href="https://wa.me/8801710763251" target="_blank" rel="noopener" style="color: #34d399; font-weight: 600; text-decoration: none;">WhatsApp Support ↗</a>
       </div>
     </div>
 
@@ -1981,36 +1962,36 @@ body {
     <form id="authSignupForm" onsubmit="handleAuthSignup(event)" style="display: none;">
       <div class="auth-two-col" style="margin-bottom: 11px;">
         <div>
-          <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 4px;">Your Full Name *</label>
-          <input type="text" id="authSignName" required minlength="2" autocomplete="name" placeholder="e.g. Alexander Vance" style="width: 100%; padding: 9px 11px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+          <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 4px;">Your Full Name *</label>
+          <input type="text" id="authSignName" required minlength="2" autocomplete="name" placeholder="e.g. Alexander Vance" style="width: 100%; padding: 9px 11px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
         </div>
         <div>
-          <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 4px;">Studio / Brand Name *</label>
-          <input type="text" id="authSignCompany" required minlength="2" autocomplete="organization" placeholder="e.g. Vance Studio" style="width: 100%; padding: 9px 11px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+          <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 4px;">Studio / Brand Name *</label>
+          <input type="text" id="authSignCompany" required minlength="2" autocomplete="organization" placeholder="e.g. Vance Studio" style="width: 100%; padding: 9px 11px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
         </div>
       </div>
       <div style="margin-bottom: 11px;">
-        <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 4px;">Work / Studio Email *</label>
-        <input type="email" id="authSignEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 9px 11px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 4px;">Work / Studio Email *</label>
+        <input type="email" id="authSignEmail" required autocomplete="email" placeholder="e.g. client@brand.com" style="width: 100%; padding: 9px 11px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
       </div>
       <div style="margin-bottom: 11px;">
-        <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 4px;">Billing Address / Country *</label>
-        <input type="text" id="authSignAddress" required minlength="3" autocomplete="street-address" placeholder="e.g. 100 Broadway, New York, NY 10005" style="width: 100%; padding: 9px 11px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 4px;">Billing Address / Country *</label>
+        <input type="text" id="authSignAddress" required minlength="3" autocomplete="street-address" placeholder="e.g. 100 Broadway, New York, NY 10005" style="width: 100%; padding: 9px 11px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
       </div>
       <div style="margin-bottom: 16px;">
-        <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 4px;">Create Password (min. 6 characters) *</label>
+        <label style="display: block; font-size: 12px; font-weight: 600; color: #d1d5db; margin-bottom: 4px;">Create Password (min. 6 characters) *</label>
         <div class="auth-pass-wrap">
-          <input type="password" id="authSignPass" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" style="width: 100%; padding: 9px 11px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 13.5px; outline: none; box-sizing: border-box;">
+          <input type="password" id="authSignPass" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" style="width: 100%; padding: 9px 11px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #fff; font-size: 13px; outline: none; box-sizing: border-box;">
           <button type="button" class="auth-eye-btn" onclick="togglePasswordVisibility('authSignPass', this)" aria-label="Toggle password visibility" title="Show/Hide password">👁️</button>
         </div>
       </div>
-      <button type="submit" id="authSignupSubmitBtn" style="width: 100%; background: #0b1f33; color: #ffffff; border: none; border-radius: 99px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: opacity 0.2s ease;">
+      <button type="submit" id="authSignupSubmitBtn" style="width: 100%; background: #ff4d00; color: #fff; border: none; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.2s ease;">
         Create My Client Workspace &rarr;
       </button>
     </form>
 
-    <p style="text-align: center; font-size: 12px; color: #4c5e70; margin: 16px 0 0; line-height: 1.5;">
-      Protected by Studio NDA. By signing in, you agree to our <a href="/privacy" style="color: #6b8f00; font-weight: 700; text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: #6b8f00; font-weight: 700; text-decoration: underline;">Terms</a>.
+    <p style="text-align: center; font-size: 12px; color: #64748b; margin: 16px 0 0; line-height: 1.5;">
+      Protected by Studio NDA. By signing in, you agree to our <a href="/privacy" style="color: #94a3b8; text-decoration: underline;">Privacy Policy</a> &amp; <a href="/terms" style="color: #94a3b8; text-decoration: underline;">Terms</a>.
     </p>
   </div>
 </div>
@@ -2104,10 +2085,10 @@ body {
       <!-- STUDIO DIRECTOR SHORTCUT (VISIBLE ONLY WHEN SHOAIB LOGS IN) -->
       <a href="/admin" id="sideNavDirectorLink" class="nav-item" style="display: none; background: rgba(255, 77, 0, 0.14); border: 1px solid rgba(255, 77, 0, 0.35); margin-top: 10px; border-radius: 8px;">
         <div class="nav-item-left">
-          <span class="nav-item-icon" style="color: #6b8f00;"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <span style="color: #6b8f00; font-weight: 800;">Director Console</span>
+          <span class="nav-item-icon" style="color: #ff4d00;"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <span style="color: #ff4d00; font-weight: 800;">Director Console</span>
         </div>
-        <span style="font-size: 10px; background: #c6f432; color: #0b1f33; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Admin ↗</span>
+        <span style="font-size: 10px; background: #ff4d00; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Admin ↗</span>
       </a>
       
     </nav>
@@ -2133,7 +2114,7 @@ body {
         <span>🛡️</span>
         <span><strong>Studio Director Mode</strong> (<span style="color: #38bdf8;">retouchershoaib@gmail.com</span>)</span>
       </div>
-      <a href="/admin" class="btn btn-sm" style="background: #c6f432; color: #0b1f33; font-weight: 700; padding: 6px 14px; border-radius: 6px; text-decoration: none;">
+      <a href="/admin" class="btn btn-sm" style="background: #ff4d00; color: #fff; font-weight: 700; padding: 6px 14px; border-radius: 6px; text-decoration: none;">
         Open Studio Director Console ↗
       </a>
     </div>
@@ -2242,7 +2223,7 @@ body {
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px;">
               <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 14px 18px;">
                 <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 0.05em;">Total Unpaid Balance</div>
-                <div style="font-size: 22px; font-weight: 800; color: #6b8f00; font-family: var(--f-display); margin-top: 3px;" id="invListTotalUnpaid">$1,090.00 USD</div>
+                <div style="font-size: 22px; font-weight: 800; color: #ff4d00; font-family: var(--f-display); margin-top: 3px;" id="invListTotalUnpaid">$1,090.00 USD</div>
                 <div style="font-size: 12px; color: #d97706; margin-top: 2px;" id="invListUnpaidCount">2 Invoices Pending Payment</div>
               </div>
               <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 14px 18px;">
@@ -2415,7 +2396,7 @@ body {
                   </div>
                   <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; border-top: 2px solid var(--fg); padding-top: 10px;">
                     <span>Total Payable:</span>
-                    <span style="color: #6b8f00;" id="invTotalPayableDisplay">$490.00 USD</span>
+                    <span style="color: #ff4d00;" id="invTotalPayableDisplay">$490.00 USD</span>
                   </div>
                 </div>
               </div>
@@ -2988,7 +2969,7 @@ body {
         </div>
         <div>
           <div class="inv-meta-label">Agreed Amount</div>
-          <div id="modalPriceAmount" style="font-size: 18px; font-weight: 800; color: #6b8f00;">$490.00 USD</div>
+          <div id="modalPriceAmount" style="font-size: 18px; font-weight: 800; color: #ff4d00;">$490.00 USD</div>
         </div>
       </div>
       <!-- EXTRA FEE BANNER -->
@@ -3793,7 +3774,7 @@ function renderDashboardOverview() {
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; max-width: 640px; margin: 0 auto 26px; text-align: left;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;">
-            <div style="font-size: 11px; font-weight: 800; color: #6b8f00; margin-bottom: 4px;">STEP 1</div>
+            <div style="font-size: 11px; font-weight: 800; color: #ff4d00; margin-bottom: 4px;">STEP 1</div>
             <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Upload RAWs / Brief</div>
             <div style="font-size: 12px; color: #64748b; margin-top: 2px;">Drop files or paste a link with your SLA turnaround.</div>
           </div>
@@ -6897,13 +6878,13 @@ function switchAuthTab(tab) {
   if (tab === 'signup') {
     if (loginForm) loginForm.style.display = 'none';
     if (signupForm) signupForm.style.display = 'block';
-    if (btnLogin) { btnLogin.style.color = '#4c5e70'; btnLogin.style.borderBottomColor = 'transparent'; }
-    if (btnSignup) { btnSignup.style.color = '#0b1f33'; btnSignup.style.borderBottomColor = '#0b1f33'; }
+    if (btnLogin) { btnLogin.style.color = '#9ca3af'; btnLogin.style.borderBottomColor = 'transparent'; }
+    if (btnSignup) { btnSignup.style.color = '#fff'; btnSignup.style.borderBottomColor = '#ff4d00'; }
   } else {
     if (signupForm) signupForm.style.display = 'none';
     if (loginForm) loginForm.style.display = 'block';
-    if (btnSignup) { btnSignup.style.color = '#4c5e70'; btnSignup.style.borderBottomColor = 'transparent'; }
-    if (btnLogin) { btnLogin.style.color = '#0b1f33'; btnLogin.style.borderBottomColor = '#0b1f33'; }
+    if (btnSignup) { btnSignup.style.color = '#9ca3af'; btnSignup.style.borderBottomColor = 'transparent'; }
+    if (btnLogin) { btnLogin.style.color = '#fff'; btnLogin.style.borderBottomColor = '#ff4d00'; }
   }
 }
 
@@ -7818,7 +7799,7 @@ document.addEventListener('DOMContentLoaded', checkAuthGate);
   align-self: flex-start;
 }
 .ai-msg.user {
-  background: #0b1f33;
+  background: #ff4d00;
   color: #fff;
   align-self: flex-end;
 }
