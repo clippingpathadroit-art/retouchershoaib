@@ -2737,13 +2737,21 @@ body {
                 <div class="order-step-row">
                   <div class="form-field">
                     <label class="form-label" for="ordService">Service department <b>*</b></label>
-                    <select id="ordService" class="form-select" required onchange="updateOrderSummary()">
+                    <select id="ordService" class="form-select" required onchange="syncOrderServiceMode(); updateOrderSummary()">
                       <option value="" disabled selected>-- Select a Service --</option>
-                      <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
-                      <option value="Jewelry & Watches">Luxury Jewelry &amp; Watches</option>
-                      <option value="Beauty & Skin">High-End Beauty &amp; Portrait</option>
-                      <option value="E-Commerce & Packshot">Commercial Packshot &amp; Catalog</option>
-                      <option value="Clipping Path & Masking">Clipping Path &amp; Masking</option>
+                      <optgroup label="01 · Manual Post-Production">
+                        <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
+                        <option value="Jewelry & Watches">Luxury Jewelry &amp; Watches</option>
+                        <option value="Beauty & Skin">High-End Beauty &amp; Portrait</option>
+                        <option value="E-Commerce & Packshot">Commercial Packshot &amp; Catalog</option>
+                        <option value="Still Life & Cosmetics">Still Life &amp; Cosmetics</option>
+                        <option value="Automotive Retouching">Automotive Retouching</option>
+                        <option value="Clipping Path & Masking">Clipping Path &amp; Masking</option>
+                      </optgroup>
+                      <optgroup label="02 · AI Services">
+                        <option value="Product on AI Model">Product on AI Model</option>
+                        <option value="AI Fashion & Product Video">AI Fashion &amp; Product Video</option>
+                      </optgroup>
                     </select>
                   </div>
                   <div class="form-field">
@@ -2761,25 +2769,25 @@ body {
 
                 <div class="order-step-row" style="margin-top: 14px;">
                   <div class="form-field">
-                    <label class="form-label" for="ordImgCount">Number of images <b>*</b></label>
+                    <label class="form-label" for="ordImgCount" id="ordQtyLabel">Number of images <b>*</b></label>
                     <input type="number" id="ordImgCount" class="form-input" min="1" max="5000" placeholder="e.g. 24" required value="" oninput="this.dataset.userEdited='1'; updateOrderSummary()">
-                    <div class="step-hint">Count of RAW / PSD files to retouch.</div>
+                    <div class="step-hint" id="ordQtyHint">Count of RAW / PSD files to retouch.</div>
                   </div>
                   <div class="form-field">
-                    <label class="form-label" for="ordBudget">Target budget per image (USD) <b>*</b></label>
+                    <label class="form-label" for="ordBudget" id="ordBudgetLabel">Target budget per image (USD) <b>*</b></label>
                     <div class="order-money-input">
                       <span>$</span>
                       <input type="number" id="ordBudget" class="form-input" min="0" step="0.5" placeholder="e.g. 25.00" required value="" oninput="updateOrderSummary()">
                     </div>
-                    <div class="step-hint">Your proposed commercial rate per image.</div>
+                    <div class="step-hint" id="ordBudgetHint">Your proposed commercial rate per image.</div>
                   </div>
                 </div>
               </section>
 
               <!-- 2. DELIVERY FORMATS -->
               <section class="order-step-sec s2" id="formatFieldWrapper">
-                <h2><i>2</i>Delivery formats</h2>
-                <p class="step-sub">Choose every deliverable format you want back.</p>
+                <h2 id="formatStepTitle"><i>2</i>Delivery formats</h2>
+                <p class="step-sub" id="formatStepSub">Choose every deliverable format you want back.</p>
 
                 <div class="order-chips-grid" id="fmts">
                   <label class="order-chip">
@@ -2818,6 +2826,43 @@ body {
                     </span>
                   </label>
                 </div>
+                <div class="order-chips-grid" id="fmtsVideo" style="display: none;">
+                  <label class="order-chip">
+                    <input type="checkbox" name="ordFormats" value="MP4 720p" onchange="updateOrderSummary()">
+                    <span>
+                      <strong>🎬 MP4 · 720p</strong>
+                      <small>HD web &amp; social delivery</small>
+                    </span>
+                  </label>
+                  <label class="order-chip">
+                    <input type="checkbox" name="ordFormats" value="MP4 360p" onchange="updateOrderSummary()">
+                    <span>
+                      <strong>⚡ MP4 · 360p</strong>
+                      <small>Lightweight preview &amp; fast load</small>
+                    </span>
+                  </label>
+                  <label class="order-chip">
+                    <input type="checkbox" name="ordFormats" value="9:16 Vertical" onchange="updateOrderSummary()">
+                    <span>
+                      <strong>📱 9:16 Vertical</strong>
+                      <small>Reels, TikTok &amp; Shorts</small>
+                    </span>
+                  </label>
+                  <label class="order-chip">
+                    <input type="checkbox" name="ordFormats" value="16:9 Widescreen" onchange="updateOrderSummary()">
+                    <span>
+                      <strong>🖥️ 16:9 Widescreen</strong>
+                      <small>Website hero &amp; landscape</small>
+                    </span>
+                  </label>
+                  <label class="order-chip">
+                    <input type="checkbox" name="ordFormats" value="1:1 Square" onchange="updateOrderSummary()">
+                    <span>
+                      <strong>⬛ 1:1 Square</strong>
+                      <small>Instagram feed &amp; catalog ads</small>
+                    </span>
+                  </label>
+                </div>
                 <div id="formatErrorText" style="display: none; color: #dc2626; font-size: 12px; font-weight: 700; margin-top: 10px;">
                   ⚠️ Please select at least one deliverable format (PSD, JPEG, WEBP, TIFF, or PNG).
                 </div>
@@ -2834,7 +2879,7 @@ body {
                     <path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5"/>
                     <path d="M12 21v-8M9 15.5l3-3 3 3"/>
                   </svg>
-                  <strong style="color: #0b6e4b; font-size: 16px; display: block; margin-bottom: 4px;">Drop RAW, PSD or TIFF files here</strong>
+                  <strong id="ordDropTitle" style="color: #0b6e4b; font-size: 16px; display: block; margin-bottom: 4px;">Drop RAW, PSD or TIFF files here</strong>
                   <small style="color: #64748b; font-size: 12.5px;">or click to browse from your computer</small>
                 </div>
 
@@ -2868,7 +2913,7 @@ body {
                 <h2><i>4</i>Instructions</h2>
                 <p class="step-sub">The more details you provide, the closer the result.</p>
                 <div class="form-field" style="margin-bottom: 0;">
-                  <label class="form-label" for="ordNotes">Retouching brief &amp; specifications <b>*</b></label>
+                  <label class="form-label" for="ordNotes" id="ordNotesLabel">Retouching brief &amp; specifications <b>*</b></label>
                   <textarea id="ordNotes" class="form-textarea" rows="4" placeholder="Detail background preferences, shadow styles, skin texture preservation, hair cleanup, color references, delivery expectations..." required></textarea>
                 </div>
               </section>
@@ -2881,7 +2926,7 @@ body {
                 <dl class="order-sum-dl">
                   <div><dt>Service</dt><dd id="summaryOrderService">--</dd></div>
                   <div><dt>Turnaround</dt><dd id="summaryOrderTat">--</dd></div>
-                  <div><dt>Images</dt><dd id="summaryOrderQty">0 RAWs</dd></div>
+                  <div><dt id="summaryOrderQtyLabel">Images</dt><dd id="summaryOrderQty">0 RAWs</dd></div>
                   <div><dt>Formats</dt><dd id="summaryOrderFmts">None</dd></div>
                   <div><dt>Files attached</dt><dd id="summaryOrderFiles">0 file(s)</dd></div>
                   <div class="sum-total-row"><dt>Estimated total</dt><dd id="summaryOrderTotal">$0.00</dd></div>
@@ -4310,6 +4355,7 @@ function switchPortalSection(section) {
 
 function openNewOrderForm() {
   switchPortalSection('new');
+  if (typeof syncOrderServiceMode === "function") syncOrderServiceMode();
   if (typeof updateOrderSummary === "function") updateOrderSummary();
 }
 
@@ -5686,11 +5732,73 @@ function printOfficialInvoiceOnly() {
 // ========================================================
 // ORDER FORM LIVE SUMMARY & PROGRESS MODAL CONTROLLERS
 // ========================================================
+function syncOrderServiceMode() {
+  const svc = document.getElementById('ordService')?.value || '';
+  const isVideo = svc === 'AI Fashion & Product Video';
+  const isAiModel = svc === 'Product on AI Model';
+
+  const fmtsImg = document.getElementById('fmts');
+  const fmtsVid = document.getElementById('fmtsVideo');
+  if (fmtsImg) fmtsImg.style.display = isVideo ? 'none' : '';
+  if (fmtsVid) fmtsVid.style.display = isVideo ? '' : 'none';
+
+  // Clear hidden group checkboxes so stale formats never carry over
+  const clearScope = isVideo ? fmtsImg : fmtsVid;
+  clearScope?.querySelectorAll('input[name="ordFormats"]:checked').forEach(cb => { cb.checked = false; });
+
+  const fmtTitle = document.getElementById('formatStepTitle');
+  const fmtSub = document.getElementById('formatStepSub');
+  const fmtErr = document.getElementById('formatErrorText');
+  if (fmtTitle) fmtTitle.innerHTML = isVideo ? '<i>2</i>Video format &amp; dimensions' : '<i>2</i>Delivery formats';
+  if (fmtSub) fmtSub.textContent = isVideo
+    ? 'Choose MP4 resolution (720p or 360p) and aspect ratio(s) for your video.'
+    : 'Choose every deliverable format you want back.';
+  if (fmtErr) fmtErr.textContent = isVideo
+    ? '⚠️ Please select at least one MP4 resolution or video aspect ratio (720p, 360p, 9:16, 16:9, or 1:1).'
+    : '⚠️ Please select at least one deliverable format (PSD, JPEG, WEBP, TIFF, or PNG).';
+
+  const qtyLabel = document.getElementById('ordQtyLabel');
+  const qtyHint = document.getElementById('ordQtyHint');
+  const budLabel = document.getElementById('ordBudgetLabel');
+  const budHint = document.getElementById('ordBudgetHint');
+  const dropTitle = document.getElementById('ordDropTitle');
+  const notesLabel = document.getElementById('ordNotesLabel');
+  const notesEl = document.getElementById('ordNotes');
+  const sumQtyLabel = document.getElementById('summaryOrderQtyLabel');
+
+  if (qtyLabel) qtyLabel.innerHTML = isVideo ? 'Number of videos <b>*</b>' : 'Number of images <b>*</b>';
+  if (qtyHint) qtyHint.textContent = isVideo ? 'Count of 5–10s AI video clips to produce.' : 'Count of RAW / PSD files to retouch.';
+  if (budLabel) budLabel.innerHTML = isVideo ? 'Target budget per video (USD) <b>*</b>' : 'Target budget per image (USD) <b>*</b>';
+  if (budHint) budHint.textContent = isVideo ? 'Your proposed commercial rate per video clip.' : 'Your proposed commercial rate per image.';
+  if (sumQtyLabel) sumQtyLabel.textContent = isVideo ? 'Videos' : 'Images';
+
+  if (dropTitle) {
+    dropTitle.textContent = isVideo
+      ? 'Drop product photos or reference clips here'
+      : isAiModel
+        ? 'Drop product photos, flat-lays or ghost mannequin files here'
+        : 'Drop RAW, PSD or TIFF files here';
+  }
+  if (notesLabel) {
+    notesLabel.innerHTML = (isVideo || isAiModel)
+      ? 'Creative brief &amp; AI direction <b>*</b>'
+      : 'Retouching brief &amp; specifications <b>*</b>';
+  }
+  if (notesEl) {
+    notesEl.placeholder = isVideo
+      ? 'Describe camera motion, model movement or product rotation, pacing (5–10s), lighting, and background scene...'
+      : isAiModel
+        ? 'Specify model look/age/ethnicity, pose, studio or lifestyle background, lighting, and styling references...'
+        : 'Detail background preferences, shadow styles, skin texture preservation, hair cleanup, color references, delivery expectations...';
+  }
+}
+
 function updateOrderSummary() {
   const serviceEl = document.getElementById('ordService');
   const tatEl = document.getElementById('ordTurnaround');
   const qtyEl = document.getElementById('ordImgCount');
   const budEl = document.getElementById('ordBudget');
+  const isVideo = (serviceEl?.value || '') === 'AI Fashion & Product Video';
   
   const sService = document.getElementById('summaryOrderService');
   const sTat = document.getElementById('summaryOrderTat');
@@ -5710,7 +5818,9 @@ function updateOrderSummary() {
   if (sTat) sTat.textContent = tatText;
 
   const count = parseInt(qtyEl?.value, 10) || 0;
-  if (sQty) sQty.textContent = count > 0 ? (count + ' RAWs') : '0 RAWs';
+  if (sQty) sQty.textContent = isVideo
+    ? (count > 0 ? (count + ' Videos') : '0 Videos')
+    : (count > 0 ? (count + ' RAWs') : '0 RAWs');
 
   const checkedFmts = Array.from(document.querySelectorAll('input[name="ordFormats"]:checked')).map(c => c.value);
   if (sFmts) sFmts.textContent = checkedFmts.join(', ') || 'None';

@@ -499,6 +499,28 @@ textarea{
   outline:2px solid var(--text);
   outline-offset:2px;
 }
+.chips.svc-groups{
+  display:grid;
+  gap:12px;
+}
+.svc-group{
+  background:#f8faf3;
+  border:1px solid rgba(11,31,51,.1);
+  border-radius:14px;
+  padding:12px 14px;
+}
+.svc-group-title{
+  font:700 11.5px/1.2 var(--display);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent-deep);
+  margin-bottom:9px;
+}
+.svc-group-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
 .hp{
   position:absolute;
   left:-9999px;
@@ -745,14 +767,26 @@ footer a:hover{
 
             <div id="pS" class="f g" style="padding:0">
               <div class="f">
-                <span class="lb" id="svl">What do you need?</span>
-                <div class="chips" role="radiogroup" aria-labelledby="svl">
-                  <label><input type="radio" name="service" value="Jewelry and watches" checked><span>Jewelry and watches</span></label>
-                  <label><input type="radio" name="service" value="Fashion and ghost mannequin"><span>Fashion</span></label>
-                  <label><input type="radio" name="service" value="Model and beauty"><span>Beauty</span></label>
-                  <label><input type="radio" name="service" value="E-commerce packshots"><span>Packshots</span></label>
-                  <label><input type="radio" name="service" value="Still life and cosmetics"><span>Cosmetics</span></label>
-                  <label><input type="radio" name="service" value="Automotive retouching"><span>Automotive</span></label>
+                <span class="lb" id="svl">Service</span>
+                <div class="chips svc-groups" role="radiogroup" aria-labelledby="svl">
+                  <div class="svc-group">
+                    <div class="svc-group-title">01 · Manual Post-Production</div>
+                    <div class="svc-group-list">
+                      <label><input type="radio" name="service" value="Jewelry and watches" checked><span>Jewelry and watches</span></label>
+                      <label><input type="radio" name="service" value="Fashion and ghost mannequin"><span>Fashion</span></label>
+                      <label><input type="radio" name="service" value="Model and beauty"><span>Beauty</span></label>
+                      <label><input type="radio" name="service" value="E-commerce packshots"><span>Packshots</span></label>
+                      <label><input type="radio" name="service" value="Still life and cosmetics"><span>Cosmetics</span></label>
+                      <label><input type="radio" name="service" value="Automotive retouching"><span>Automotive</span></label>
+                    </div>
+                  </div>
+                  <div class="svc-group">
+                    <div class="svc-group-title">02 · AI Services</div>
+                    <div class="svc-group-list">
+                      <label><input type="radio" name="service" value="Product on AI Model"><span>Product on AI Model</span></label>
+                      <label><input type="radio" name="service" value="AI Fashion &amp; Product Video"><span>AI Fashion &amp; Product Video</span></label>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="f">
@@ -779,13 +813,25 @@ footer a:hover{
             <div id="pQ" class="f g" style="padding:0" hidden>
               <div class="f">
                 <span class="lb" id="qsvl">Service</span>
-                <div class="chips" role="radiogroup" aria-labelledby="qsvl">
-                  <label><input type="radio" name="quote_service" value="Jewelry and watches" checked><span>Jewelry and watches</span></label>
-                  <label><input type="radio" name="quote_service" value="Fashion and ghost mannequin"><span>Fashion</span></label>
-                  <label><input type="radio" name="quote_service" value="Model and beauty"><span>Beauty</span></label>
-                  <label><input type="radio" name="quote_service" value="E-commerce packshots"><span>Packshots</span></label>
-                  <label><input type="radio" name="quote_service" value="Still life and cosmetics"><span>Cosmetics</span></label>
-                  <label><input type="radio" name="quote_service" value="Automotive retouching"><span>Automotive</span></label>
+                <div class="chips svc-groups" role="radiogroup" aria-labelledby="qsvl">
+                  <div class="svc-group">
+                    <div class="svc-group-title">01 · Manual Post-Production</div>
+                    <div class="svc-group-list">
+                      <label><input type="radio" name="quote_service" value="Jewelry and watches" checked><span>Jewelry and watches</span></label>
+                      <label><input type="radio" name="quote_service" value="Fashion and ghost mannequin"><span>Fashion</span></label>
+                      <label><input type="radio" name="quote_service" value="Model and beauty"><span>Beauty</span></label>
+                      <label><input type="radio" name="quote_service" value="E-commerce packshots"><span>Packshots</span></label>
+                      <label><input type="radio" name="quote_service" value="Still life and cosmetics"><span>Cosmetics</span></label>
+                      <label><input type="radio" name="quote_service" value="Automotive retouching"><span>Automotive</span></label>
+                    </div>
+                  </div>
+                  <div class="svc-group">
+                    <div class="svc-group-title">02 · AI Services</div>
+                    <div class="svc-group-list">
+                      <label><input type="radio" name="quote_service" value="Product on AI Model"><span>Product on AI Model</span></label>
+                      <label><input type="radio" name="quote_service" value="AI Fashion &amp; Product Video"><span>AI Fashion &amp; Product Video</span></label>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="f">
@@ -973,7 +1019,10 @@ footer a:hover{
       beauty: 'Model and beauty',
       ecom: 'E-commerce packshots',
       still: 'Still life and cosmetics',
-      automotive: 'Automotive retouching'
+      automotive: 'Automotive retouching',
+      ai: 'Product on AI Model',
+      'ai-fashion': 'Product on AI Model',
+      'ai-video': 'AI Fashion & Product Video'
     };
     if (svcMap[svcParam]) {
       var targetSampleRadio = document.querySelector('input[name="service"][value="' + svcMap[svcParam] + '"]');
