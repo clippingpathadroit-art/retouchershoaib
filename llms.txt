@@ -10,6 +10,8 @@
 - [E-Commerce Product Photo Retouching](https://retouchershoaib.com/ecommerce-product-retouching): High-volume catalog editing, pure white backgrounds (RGB 255,255,255), transparent PNGs, hand-drawn vector clipping paths, and natural drop/contact shadows.
 - [Automotive Photo Retouching](https://retouchershoaib.com/automotive-photo-retouching): Clean background replacement, paint glare and studio reflection smoothing, alloy wheel detailing, and grounded contact shadow rendering for dealerships and motorsport campaigns.
 - [Still Life & Cosmetics Retouching](https://retouchershoaib.com/services#still): Glassware and bottle reflections, cosmetic dropper cleanup, texture gradients, and luxury packaging color grading.
+- [Product-on-AI-Model Photography & 5–10s Commercial Video](https://retouchershoaib.com/ai-fashion-photography): Done-for-you product placement onto custom US/EU editorial AI models plus 5–10s Reels and 360° e-commerce videos. Strictly zero AI photo retouching: every still frame is manually retouched in 16-bit Photoshop to preserve exact logos, fabric weave, hands, and Pantone colors.
+- [Free BYOK Product-on-AI-Model & Video Generator](https://retouchershoaib.com/ai-product-photography): Free browser-side virtual try-on, model designer, and 9:16/16:9 e-commerce video prompt studio without monthly subscriptions.
 
 ## Technical Specifications & Workflow
 
