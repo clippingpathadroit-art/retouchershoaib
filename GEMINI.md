@@ -102,16 +102,21 @@ This document establishes the mandatory standards for all development, SEO, typo
 
 ---
 
-### 9. X (Twitter) Buffer Integration & 4-in-1 Multi-Channel Engine (টুইটার ও মাল্টি-চ্যানেল অটোমেশন)
-- **Profile:** Professional Account `@RetoucherShoaib` (`https://x.com/RetoucherShoaib`), Category: `Professional Services`.
-- **Zero-Cost X Posting via Buffer:** Make.com scenario `Retoucher Shoaib - Social Engine` (ID: `8616077`) connects to Twitter/X via Buffer Channel `6aff7b9eece6dfde5f26e6bd` (`RetoucherShoaib`, ID: `1828349032739282945`).
-- **Strict Character Safety Limits:**
-  - X posts must not exceed 280 characters.
-  - In `automation/scheduled_publisher.mjs`, AI generation prompt is strictly limited to `<= 220 characters` with automatic fallback truncation (`slice(0, 160) + "..." + url + hashtags`).
-- **4-in-1 Multi-Channel Router Structure:**
-  - One trigger automatically broadcasts to **LinkedIn [7]**, **Facebook Pages [8]**, **Pinterest [10]** (to the 3D Ghost Mannequin board), and **Buffer [15]** (for Twitter/X).
-  - Inbound payload aliases (`url`, `image`, `image_url`, `imageUrl`) guarantee zero HTTP module validation errors.
-- **X Luxury Header Banner:** Generated at `social_vault/output/x_twitter_header_banner_1500x500.png` using `automation/render_x_banner.mjs` (Alabaster monochrome theme, 72px bold typography, editorial model, luxury jewelry, and ghost mannequin apparel showcase).
+### 9. Make.com 3-in-1 Social Engine & Publishing Safety Rules (Updated Dec 6, 2026)
+- **Scenario Status & Flow:**
+  - **Scenario:** `"Retoucher Shoaib - Social Engine"` (ID: `8616077`, Team: `3650397`)
+  - **Status:** `ACTIVE (ON)` — Schedule: `"Immediately as data arrives"` | Queue Cleared (`0/50`)
+  - **Webhook URL:** `https://hook.eu1.make.com/tgwsml7u8d82v4ia4nophw2nltyu9yfx`
+  - **Active 3-in-1 Pipeline:** `Webhook (1)` -> `HTTP Download a file (6)` -> `Router (3)` ->
+    - **Branch 1 — LinkedIn (7):** Create a User Image Post (full-length `linkedin.post_body` — NOT truncated).
+    - **Branch 2 — Facebook Pages (8):** Create a Post with Photos (full-length `facebook.post_body` — NOT truncated).
+    - **Branch 3 — Pinterest (10):** Create a Pin (`Board Section` Map toggle OFF; `Pin Name = substring(1.article_title; 0; 95)` for 100-char safety; `Description = substring(1.linkedin.post_body; 0; 790)` for 800-char safety).
+  - **Buffer / X (15) Removed:** Removed completely due to `DataError: 400: Picture parameter passed without thumbnail parameter` that previously deactivated the scenario; empty/orphaned `+` placeholder modules also cleaned.
+- **Strict Future Article Publishing Rules:**
+  - **Index 0 Rule:** Always place newly published articles at **index `0`** of `feed.json` (EN) or `de/feed.json` (DE).
+  - **Image Format Rule (CRITICAL):** Always keep `image_url` (and live `og:image`) as **`.jpg` or `.png`** — **NEVER `.webp`**, because Make.com's LinkedIn image upload rejects `.webp`.
+  - **Deduplication Rule:** Never re-send already published article IDs (`automation/published_history.json` / webhook). Already published backlog batch (Dec 6, 2026): *How to Edit Jewelry Photos in Photoshop*, *3D-Hohlpuppen-Retusche: Kragenmontage & Zalando-Specs*, and *Precision Vector Silhouetting: Excision® Industrial Cold Saw Case Study*.
+- **X Luxury Header Banner (Archive):** `social_vault/output/x_twitter_header_banner_1500x500.png` (`automation/render_x_banner.mjs`).
 
 ---
 
@@ -119,10 +124,10 @@ This document establishes the mandatory standards for all development, SEO, typo
 সোশ্যাল মিডিয়া এসইও ও অর্গানিক রিচ সর্বোচ্চ রাখতে এবং স্বয়ংক্রিয় ওয়েবসাইট আর্টিকেলের সাথে কোনো ধরনের কনটেন্ট সংঘর্ষ (Post Cannibalization) প্রতিরোধে নিচের নিয়মগুলো স্থায়ী নীতি হিসেবে পালিত হবে:
 
 1. **৭ দিনের সংঘাতহীন মাস্টার ক্যালেন্ডার:**
-   - **সোমবার (সন্ধ্যা ৭:০০ BDT):** 🤖 **অটোমেটেড ওয়েবসাইট আর্টিকেল** (Make.com 4-in-1 ইঞ্জিন — LinkedIn, FB, Pinterest, X)। কোনো ম্যানুয়াল ফটো কার্ড পোস্ট করা সম্পূর্ণ নিষিদ্ধ।
+   - **সোমবার (সন্ধ্যা ৭:০০ BDT):** 🤖 **অটোমেটেড ওয়েবসাইট আর্টিকেল** (Make.com **3-in-1** ইঞ্জিন — LinkedIn, FB Pages, Pinterest)। কোনো ম্যানুয়াল ফটো কার্ড পোস্ট করা সম্পূর্ণ নিষিদ্ধ।
    - **মঙ্গলবার (সন্ধ্যা ৭:০০ BDT):** 📸 **ফটো কার্ড স্লট ১ (৪:৫)** — খাঁটি বিফোর/আফটার কেস স্টাডি (যেমন: এক্সিশন মেশিনারি, আইওয়্যার বা জুয়েলারি)।
    - **বুধবার (রাত ৮:০০ BDT):** 🎬 **ভিডিও রিল স্লট ১ (৯:১৬)** — হাই-এনার্জি মোশন রিল (Instagram Reels, Facebook Reels, YouTube Shorts)।
-   - **বৃহস্পতিবার (সন্ধ্যা ৭:০০ BDT):** 🤖 **অটোমেটেড ওয়েবসাইট আর্টিকেল** (Make.com 4-in-1 ইঞ্জিন — LinkedIn, FB, Pinterest, X)। কোনো ম্যানুয়াল ফটো কার্ড পোস্ট করা সম্পূর্ণ নিষিদ্ধ।
+   - **বৃহস্পতিবার (সন্ধ্যা ৭:০০ BDT):** 🤖 **অটোমেটেড ওয়েবসাইট আর্টিকেল** (Make.com **3-in-1** ইঞ্জিন — LinkedIn, FB Pages, Pinterest)। কোনো ম্যানুয়াল ফটো কার্ড পোস্ট করা সম্পূর্ণ নিষিদ্ধ।
    - **শুক্রবার (সন্ধ্যা ৭:০০ BDT):** 📸 **ফটো কার্ড স্লট ২ (৪:৫)** — এডিটোরিয়াল মাস্টারক্লাস বা লাক্সারি জুয়েলারি স্প্লিট কার্ড।
    - **শনিবার:** 💬 **নেটওয়ার্কিং ও এঙ্গেজমেন্ট ডে** — ফিডে নতুন পোস্ট নয়; কমেন্টের উত্তর, ডিএম ও ক্লায়েন্ট কানেকশন মেসেজিং।
    - **রবিবার (রাত ৮:০০ BDT):** 🎬 **ভিডিও রিল স্লট ২ (৯:১৬)** — বিহাইন্ড-দ্য-সিন্স বা ৪০০X জুম রিটাচিং রিল।
@@ -135,4 +140,24 @@ This document establishes the mandatory standards for all development, SEO, typo
 3. **EXTRA ASSET CALENDAR QUEUING PROTOCOL (অতিরিক্ত অ্যাসেট সাজিয়ে রাখার নিয়ম):**
    - ব্যবহারকারী বা এজেন্ট যদি অতিরিক্ত ফটো কার্ড বা রিল বানিয়ে রাখেন, সেগুলো কখনোই একসাথে পোস্ট হবে না।
    - এজেন্ট সেগুলোকে স্বয়ংক্রিয়ভাবে ক্যালেন্ডারের পরবর্তী মঙ্গলবার/শুক্রবার (ফটো কার্ডের জন্য) এবং বুধবার/রবিবার (রিলের জন্য) স্লট অনুযায়ী ক্রমানুসারে সাজিয়ে রাখবে এবং ব্যবহারকারীকে পরবর্তী প্রকাশের তারিখ জানিয়ে দেবে।
+
+---
+
+### 11. Article Production Pause Checkpoint (`2026-12-06` — ওয়েবসাইট আর্টিকেল ড্রাফট অগ্রগতি)
+- **Official Studio Google Accounts (CRITICAL — Never Mix Up!):**
+  - **Google Search Console (`retouchershoaib.com`):** Always use **`retouchershoaib@gmail.com`** (`https://search.google.com/u/2/search-console`).
+  - **Google Sheets (7-Day Workflow & Outreach):** Always use **`s.siddique.me@gmail.com`**.
+- **Current State:** **PAUSED at `5 / 18` drafts** (per user instruction on `2026-12-06` — publish & syndicate the first 5 completed drafts before generating any remaining articles).
+- **Zero Windows Popups Rule (`2026-12-06`):** Do **not** register Windows desktop popups or startup `.vbs` reminders. Track the 5-article queue silently in `automation/article_publish_tracker.json` (`weekly_limit: 2`, Mon & Thu schedule) and run the full Morning-to-Night 7-day workflow directly from Google Sheets:
+  - **AI-Operated Workflow Skill (`retoucher-shoaib-daily-workflow`):** The user does NOT read the Google Sheet manually. Whenever the user starts work or asks what to do today/next (any time of day), Antigravity MUST read the Master Google Sheet (`1N1AzCPBnqFf7dVvBVWSg08zT6KYBmnEdLv2hXho9EQc`, account `s.siddique.me@gmail.com`) via `gsheets`, handle automatic Monday weekly archive/reset if a new week started, check missed slots (`max 2 articles/week`), guide the user **step-by-step ONE task at a time** (Morning Outreach 10-20 leads -> Afternoon Off-Page SEO/Backlinks -> Evening Publish/Social -> Night Wrap-up), and mark each completed checkbox `TRUE` in the Sheet before moving to the next step.
+- **Master Roadmap File:** `C:\Users\USER\.gemini\antigravity\brain\c0649148-eed4-40a9-bf62-00af071916ee\content-keyword-titles-roadmap.md`
+- **Completed Drafts (`5` — ready in `drafts/` folder):**
+  1. Roadmap #1: `why-shopify-product-photos-look-blurry-and-washed-out.html`
+  2. Roadmap #3: `how-fashion-brands-reduce-clothing-return-rates-with-color-accurate-photography.html`
+  3. Roadmap #4: `amazon-main-image-rejected-9-hidden-reasons.html`
+  4. Roadmap #5: `zalando-product-image-requirements-1-144-ratio-guide.html`
+  5. Roadmap #6: `ai-fashion-models-vs-real-photography-avoid-warped-logos.html`
+- **Remaining Queue (`13` — paused until next batch):**
+  - Track A (`3` remaining): Roadmap `#7` (*How to Photograph Black Clothing Without Losing Fabric Weave and Seam Detail* — next in queue), `#8`, and `#2` (*deferred Shopify image size guide*).
+  - Track B (`10` remaining): Roadmap `#9` through `#18`.
 
