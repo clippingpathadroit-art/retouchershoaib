@@ -6,7 +6,6 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /404
 Disallow: /404.html
-Disallow: /preview_amy_lynn.html
-Disallow: /preview_shine_studio.html
+Disallow: /preview_
 
 Sitemap: https://retouchershoaib.com/sitemap.xml
