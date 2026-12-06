@@ -452,6 +452,77 @@ h2{
   margin:0;
 }
 
+/* PRODUCTION FLOOR */
+.fl{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(28px,5vw,64px);
+  align-items:center;
+}
+@media(max-width:860px){
+  .fl{grid-template-columns:1fr}
+}
+.fl-media{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 22px 56px rgba(11,31,51,.08);
+}
+.fl-media img{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+.fl-cap{
+  padding:14px 20px;
+  border-top:1px solid var(--line);
+  background:#f9faf5;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.fl-cap strong{
+  color:var(--text);
+  font-weight:700;
+}
+.fl-copy p{
+  color:var(--muted);
+  margin:18px 0 0;
+  line-height:1.65;
+}
+.fl-pts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:26px;
+}
+.fl-pt{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+}
+.fl-pt strong{
+  display:block;
+  font:700 15px/1.25 var(--display);
+  color:var(--text);
+  margin-bottom:4px;
+}
+.fl-pt span{
+  display:block;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
 /* HOW WE WORK / SPECS */
 .tech{
   display:grid;
@@ -674,7 +745,7 @@ footer a:hover{
         <span class="l"><span style="--i:0">We are</span></span>
         <span class="l"><span style="--i:1">Retoucher Shoaib.</span></span>
       </h1>
-      <p class="sub">A commercial post-production studio built around pixel precision, color integrity and non-destructive craft. Led by Founder &amp; Studio Director Shoaib Siddique alongside a collective of 10 to 15 senior retouchers.</p>
+      <p class="sub">A commercial post-production studio built around pixel precision, color integrity and non-destructive craft. Led by Founder &amp; Studio Director Shoaib Siddique alongside a 20+ specialist production floor and 10 to 15 senior retouchers.</p>
     </div>
   </div>
 
@@ -683,7 +754,7 @@ footer a:hover{
       <div class="fr">
         <img id="tp" src="/assets/studio_team_collective.webp" alt="Retoucher Shoaib commercial photo retouching studio team and senior specialists" width="1024" height="576" loading="eager" fetchpriority="high" decoding="async">
       </div>
-      <figcaption>Studio production floor &middot; 10&ndash;15 senior retouchers</figcaption>
+      <figcaption>Studio leadership &amp; collective &middot; 20+ production specialists</figcaption>
     </figure>
   </div>
 
@@ -696,7 +767,7 @@ footer a:hover{
         </div>
         <div class="tx rv">
           <p>Founded by Studio Director <b>Shoaib Siddique</b>, Retoucher Shoaib began over a decade ago partnering with commercial photographers, fashion designers, e-commerce brands and jewelry houses across North America, the UK, Germany and France.</p>
-          <p>Today our studio operates through dedicated discipline desks of <b>10 to 15 hand-picked senior retouchers</b>. We are never a bulk-outsourcing mill&mdash;we work as an accountable boutique team where beauty, jewelry and apparel leads review every file through multi-pass manual quality control.</p>
+          <p>Today our studio operates a <b>20+ specialist production floor led by 10 to 15 senior retouchers</b> across dedicated discipline desks. We are never an anonymous bulk-outsourcing mill&mdash;beauty, jewelry and apparel leads review every file through multi-pass manual quality control.</p>
           <div class="act">
             <a class="btn p" href="/contact">Work with our team</a>
             <a class="btn" href="/work">View selected work</a>
@@ -756,6 +827,36 @@ footer a:hover{
             <p>Specializing in 3D hollow neck joints, garment drape symmetry, crease smoothing and catalog fashion consistency.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="floor" style="padding-top:0">
+    <div class="wrap">
+      <div class="fl">
+        <figure class="fl-media rv" style="margin:0">
+          <img src="/assets/studio_production_floor.webp" alt="Retoucher Shoaib production floor with 20+ specialists editing apparel and footwear alongside live SLA tracking" width="1024" height="576" loading="lazy" decoding="async">
+          <figcaption class="fl-cap">
+            <strong>Live Studio Production Floor</strong>
+            <span>Two dedicated shifts &amp; multi-pass QA</span>
+          </figcaption>
+        </figure>
+        <div class="fl-copy rv">
+          <p class="eye">Inside the studio</p>
+          <h2>Dedicated desks built for volume and precision.</h2>
+          <p>Every client batch enters a structured, two-shift production floor equipped with dedicated retouching workstations, color-calibrated displays, and live SLA tracking boards.</p>
+          <p>From footwear and apparel masking to multi-pass jewelry polish, specialists collaborate side-by-side so urgent lookbooks hit your inbox within 12 to 24 hours without compromising layer hygiene.</p>
+          <div class="fl-pts">
+            <div class="fl-pt">
+              <strong>100% Hand-Crafted</strong>
+              <span>Manual pen paths and layered edits, never automated shortcuts</span>
+            </div>
+            <div class="fl-pt">
+              <strong>Live SLA &amp; Batch QC</strong>
+              <span>Real-time shift tracking from file intake to final sign-off</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
