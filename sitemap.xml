@@ -357,4 +357,14 @@
       <image:title>How to Edit Jewelry Photos in Photoshop: Focus Stacking &amp; Glare Removal</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://retouchershoaib.com/why-shopify-product-photos-look-blurry-and-washed-out</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://retouchershoaib.com/assets/article_images/shopify-hero-studio.jpg</image:loc>
+      <image:title>Why Shopify Product Photos Look Blurry and Washed Out (And How sRGB Fixes It)</image:title>
+    </image:image>
+  </url>
 </urlset>

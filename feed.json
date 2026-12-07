@@ -6,6 +6,21 @@
   "description": "Practical perspectives on modern photo retouching, non-destructive dodge & burn, jewelry specular highlights, and luxury e-commerce standards.",
   "items": [
     {
+      "id": "why-shopify-product-photos-look-blurry-and-washed-out",
+      "url": "https://retouchershoaib.com/why-shopify-product-photos-look-blurry-and-washed-out",
+      "title": "Why Shopify Product Photos Look Blurry and Washed Out (And How sRGB Fixes It)",
+      "tags": [
+        "Shopify Product Photos",
+        "sRGB Color Accuracy",
+        "Ecommerce Retouching",
+        "Color Management"
+      ],
+      "summary": "Step-by-step technical guide to fixing blurry Shopify product photos, dull washed-out colors, ICC profile stripping, and multi-SKU color mismatches.",
+      "content_text": "Fix blurry, washed-out Shopify product images fast: convert Adobe RGB to sRGB before upload, export at 2048x2048px with clean srcset sizing, and prevent Shopify CDN ICC profile stripping.",
+      "image": "https://retouchershoaib.com/assets/article_images/shopify-hero-studio.jpg",
+      "date_published": "2026-12-07T10:07:00Z"
+    },
+    {
       "id": "how-to-edit-jewelry-photos-in-photoshop",
       "url": "https://retouchershoaib.com/how-to-edit-jewelry-photos-in-photoshop",
       "title": "How to Edit Jewelry Photos in Photoshop: Focus Stacking, Glare Removal & Pure White Backgrounds",
