@@ -200,7 +200,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="/assets/hero_jewelry_poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero_frames/hero-frame-jewelry.webp" fetchpriority="high">
 <noscript></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -380,42 +380,53 @@ nav a.cur{
 }
 .ring{
   position:relative;
-  aspect-ratio:1;
   width:100%;
-  max-width:620px;
+  max-width:500px;
   justify-self:end;
-  border-radius:32px;
-  overflow:hidden;
-  background:radial-gradient(circle at 50% 50%, #050507 0%, #0b1929 100%);
-  border:1px solid rgba(11,31,51,.12);
-  box-shadow:0 28px 70px rgba(11,31,51,.16);
+  overflow:visible;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:14px;
+  row-gap:14px;
+  align-items:start;
+  background:transparent;
+  border:none;
+  box-shadow:none;
 }
-.ring video{
+.hero-frame{
   position:relative;
-  will-change:transform;
+  border-radius:20px;
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid #e3eeb8;
+  border-left:3px solid #c6f432;
+  box-shadow:0 10px 26px rgba(11,31,51,.06), 0 2px 6px rgba(11,31,51,.03);
+  aspect-ratio:1/1;
+  padding:12px;
+  will-change:transform, opacity;
+  transform:translate3d(0, calc(var(--base-y,0px) + var(--sy,0px) * var(--sd,1)), 0) scale(1);
+  transition:transform .48s cubic-bezier(.16,1,.3,1), box-shadow .48s cubic-bezier(.16,1,.3,1), border-color .35s ease, opacity .38s ease;
+  z-index:1;
+}
+.ring:hover .hero-frame:not(:hover){
+  opacity:.74;
+  transform:translate3d(0, calc(var(--base-y,0px) + var(--sy,0px) * var(--sd,1)), 0) scale(.97);
+}
+.hero-frame:hover{
+  transform:translate3d(0, calc(var(--base-y,0px) + var(--sy,0px) * var(--sd,1) - 4px), 0) scale(1.09);
+  box-shadow:0 28px 60px rgba(11,31,51,.15), 0 0 0 1px rgba(198,244,50,.45);
+  border-color:#c6f432;
+  z-index:6;
+}
+.hero-frame img{
   width:100%;
   height:100%;
-  object-fit:cover;
-  mix-blend-mode:screen;
-  opacity:0;
-  transition:opacity .9s;
+  object-fit:contain;
+  display:block;
+  transition:transform .52s cubic-bezier(.16,1,.3,1);
 }
-.ring.live video{
-  opacity:var(--o,1);
-}
-.ring-poster{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  mix-blend-mode:screen;
-  opacity:1;
-  transition:opacity .45s ease;
-  pointer-events:none;
-}
-.ring.live .ring-poster{
-  opacity:0;
+.hero-frame:hover img{
+  transform:scale(1.04);
 }
 @media(max-width:860px){
   .hero .wrap{
@@ -1512,12 +1523,19 @@ footer a:hover{
         <a class="btn mag" href="/work">Explore 83+ Client Works &rarr;</a>
       </div>
     </div>
-    <div class="ring" id="ring" aria-hidden="true">
-      <img class="ring-poster" src="/assets/hero_jewelry_poster.webp" alt="Commercial high-end jewelry ring retouching with polished gold facets and clean diamonds" width="720" height="1280" fetchpriority="high" decoding="sync">
-      <video id="rv" muted playsinline loop preload="metadata" poster="/assets/hero_jewelry_poster.webp">
-        <source src="/assets/hero_jewelry_rotation_v2.mp4" type="video/mp4">
-        <source src="/assets/hero_jewelry_rotation_v2.webm" type="video/webm">
-      </video>
+    <div class="ring" id="ring" aria-label="Commercial product retouching showcase frames">
+      <div class="hero-frame" style="--sd:-0.35;--base-y:-8px">
+        <img src="/assets/hero_frames/hero-frame-jewelry.webp" alt="Commercial macro rose-gold diamond ring photo retouching on pure white background" width="720" height="720" fetchpriority="high" decoding="sync">
+      </div>
+      <div class="hero-frame" style="--sd:0.45;--base-y:22px">
+        <img src="/assets/hero_frames/hero-frame-fashion.webp" alt="3D ghost mannequin camel wool blazer apparel retouching on pure white background" width="720" height="540" loading="eager" decoding="async">
+      </div>
+      <div class="hero-frame" style="--sd:-0.35;--base-y:-8px">
+        <img src="/assets/hero_frames/hero-frame-footwear.webp" alt="Cognac leather oxford dress shoe e-commerce packshot retouching on pure white background" width="720" height="540" loading="eager" decoding="async">
+      </div>
+      <div class="hero-frame" style="--sd:0.45;--base-y:22px">
+        <img src="/assets/hero_frames/hero-frame-handbag.webp" alt="Structured espresso leather ladies handbag e-commerce packshot retouching on pure white background" width="720" height="720" loading="eager" decoding="async">
+      </div>
     </div>
   </div>
 </div>
@@ -2569,63 +2587,7 @@ footer a:hover{
   });
   window.addEventListener('focus', syncHeaderClientState);
 
-  // 9. HERO 3D FLOATING RING VIDEO CONTROLLER (Instant LCP poster -> smooth playback after load)
-  (function(){
-    var r = document.getElementById('ring');
-    var v = document.getElementById('rv');
-    if (!r || !v) return;
-    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (rm) return;
-
-    var loopedOnce = false, loopRaf = null;
-    function f(){
-      var d = v.duration || 10, t = v.currentTime, o = 1;
-      if (loopedOnce && t < 0.6) o = t / 0.6;
-      else if (t > d - 0.6) { o = Math.max(0, (d - t) / 0.6); loopedOnce = true; }
-      r.style.setProperty('--o', o);
-      loopRaf = requestAnimationFrame(f);
-    }
-
-    function revealVideo(){
-      r.classList.add('live');
-      if (!loopRaf) loopRaf = requestAnimationFrame(f);
-    }
-
-    function startVideo(){
-      v.preload = 'auto';
-      v.loop = true;
-      v.addEventListener('playing', revealVideo, { once: true });
-      if (v.readyState >= 3) revealVideo();
-      var p = v.play();
-      if (p && p.catch) p.catch(function(){});
-    }
-
-    if (document.readyState === 'complete') startVideo();
-    else window.addEventListener('load', startVideo, { once: true });
-
-    // Subtle scroll drift only (no mouse-move shifting)
-    var sy = 0;
-    window.addEventListener('scroll', function(){
-      sy = Math.min(window.scrollY || 0, 700) * 0.12;
-      v.style.transform = 'translateY(' + sy + 'px)';
-    }, { passive: true });
-
-    // IntersectionObserver: automatically pause off-screen to preserve CPU/GPU
-    if ('IntersectionObserver' in window) {
-      var heroObs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            if (v.paused && v.preload === 'auto') v.play().catch(function(){});
-          } else {
-            if (!v.paused) v.pause();
-          }
-        });
-      }, { threshold: 0.1 });
-      heroObs.observe(r);
-    }
-  })();
-
-  // 10. PROGRESSIVE MARQUEE WARMUP (keeps initial LCP clean, preloads off-screen horizontal tiles before scroll)
+  // 9. PROGRESSIVE MARQUEE WARMUP (keeps initial LCP clean, preloads off-screen horizontal tiles before scroll)
   (function(){
     var mq = document.getElementById('marqueeShowcase');
     if (!mq || !('IntersectionObserver' in window)) return;
@@ -2650,5 +2612,21 @@ footer a:hover{
 })();
 </script>
 <script src="/assets/site-nav.js?v=4" defer></script>
+<script>
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ring = document.getElementById('ring');
+  if (!ring) return;
+  var raf = 0, sy = 0;
+  function apply() {
+    raf = 0;
+    ring.style.setProperty('--sy', sy.toFixed(1) + 'px');
+  }
+  addEventListener('scroll', function() {
+    sy = Math.min(26, Math.max(-26, window.scrollY * 0.08));
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
