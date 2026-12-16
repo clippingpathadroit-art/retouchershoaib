@@ -6,6 +6,22 @@
   "description": "Fundierte Fachbeiträge, E-Commerce Richtlinien und High-End Retusche-Leitfäden für den DACH-Raum.",
   "items": [
     {
+      "id": "shopify-shopware-produktbilder-unscharf-srgb",
+      "url": "https://retouchershoaib.com/de/shopify-shopware-produktbilder-unscharf-srgb",
+      "title": "Shopify & Shopware Produktbilder unscharf? sRGB & Export-Fix",
+      "tags": [
+        "Shopify",
+        "Shopware 6",
+        "sRGB",
+        "Produktbilder",
+        "E-Commerce DACH"
+      ],
+      "summary": "Produktfotos im Onlineshop unscharf oder flau? Erfahren Sie, wie Farbprofile (sRGB), Theme-Skalierung und Export-Maße in Shopify und Shopware 6 Schärfe retten.",
+      "content_text": "Praxisnahe Anleitung für DACH-Onlineshops: Warum Produktbilder in Shopify und Shopware 6 nach dem Upload unscharf oder verwaschen wirken und wie sRGB IEC61966-2.1, 2048px-Exporte und saubere Theme-Größen das Problem lösen.",
+      "image": "https://retouchershoaib.com/assets/articles/hero-shopify-shopware-srgb.jpg",
+      "date_published": "2026-12-17T02:00:00+06:00"
+    },
+    {
       "id": "geisterpuppen-retusche-mode-leitfaden",
       "url": "https://retouchershoaib.com/de/geisterpuppen-retusche-mode-leitfaden",
       "title": "3D-Hohlpuppen-Retusche: Symmetrische Kragenmontage & Zalando-Standards",
