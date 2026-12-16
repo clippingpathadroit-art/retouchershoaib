@@ -283,6 +283,40 @@ async function dispatchToMake(payload) {
   console.log('✅ [Make.com] Successfully received and dispatched to LinkedIn & Facebook!');
 }
 
+function extractArticleHeroImage(htmlPath) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const toAbsoluteUrl = (rawUrl) => {
+    if (!rawUrl) return null;
+    const trimmed = rawUrl.trim();
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
+    const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+    return `https://retouchershoaib.com${normalized}`;
+  };
+
+  // 1. Prefer the article's designated og:image (always points to the retouched hero/social visual)
+  const ogMatch = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["'][^>]*>/i)
+    || html.match(/<meta[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["'][^>]*>/i);
+  if (ogMatch?.[1]) {
+    return toAbsoluteUrl(ogMatch[1]);
+  }
+
+  // 2. Fall back to the hero/showcase <img> inside the article body
+  const bodyMatch = html.match(/<body[\s\S]*$/i);
+  const bodyHtml = bodyMatch ? bodyMatch[0] : html;
+  const highPriorityImg = bodyHtml.match(/<img[^>]*fetchpriority=["']high["'][^>]*src=["']([^"']+)["'][^>]*>/i)
+    || bodyHtml.match(/<img[^>]*src=["']([^"']+)["'][^>]*fetchpriority=["']high["'][^>]*>/i);
+  if (highPriorityImg?.[1]) {
+    return toAbsoluteUrl(highPriorityImg[1]);
+  }
+
+  const showcaseImg = bodyHtml.match(/<img[^>]*src=["']([^"']*assets\/agency_showcase\/[^"']+)["'][^>]*>/i);
+  if (showcaseImg?.[1]) {
+    return toAbsoluteUrl(showcaseImg[1]);
+  }
+
+  return null;
+}
+
 async function runScheduledPublisher(forceId = null) {
   console.log(`\n======================================================`);
   console.log(`📅 Retoucher Shoaib® Social Auto-Publisher [${new Date().toISOString()}]`);
@@ -359,6 +393,14 @@ async function runScheduledPublisher(forceId = null) {
       return;
     }
     console.log(`✅ [Gatekeeper Passed] 100% SEO, AIO, GEO and Design Standards Verified!`);
+
+    const heroImage = extractArticleHeroImage(articleHtmlFile);
+    if (heroImage && heroImage !== targetArticle.image) {
+      console.log(`🖼️ [Hero Image Sync] Overriding feed image "${targetArticle.image}" -> "${heroImage}"`);
+      targetArticle.image = heroImage;
+    } else if (heroImage) {
+      console.log(`🖼️ [Hero Image Verified] "${heroImage}"`);
+    }
   }
 
   try {

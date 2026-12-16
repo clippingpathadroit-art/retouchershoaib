@@ -7,7 +7,10 @@
     "ghost-mannequin-apparel-retouching-guide",
     "pen-tool-vs-automated-masks",
     "excision-industrial-cold-saw-case-study",
-    "geisterpuppen-retusche-mode-leitfaden"
+    "geisterpuppen-retusche-mode-leitfaden",
+    "how-to-edit-jewelry-photos-in-photoshop",
+    "why-shopify-product-photos-look-blurry-and-washed-out",
+    "how-fashion-brands-reduce-clothing-return-rates-with-color-accurate-photography"
   ],
   "log": [
     {
@@ -62,6 +65,34 @@
       "linkedin_feed_post": "https://www.linkedin.com/posts/retouchershoaib_ffffff-ghostmannequin-modefotografie-share-7530991099583242240-n-Yc/",
       "linkedin_activity_urn": "urn:li:activity:7530991100627689474",
       "linkedin_published_at": "2026-11-24T13:53:10.000Z"
+    },
+    {
+      "article_id": "how-to-edit-jewelry-photos-in-photoshop",
+      "title": "How to Edit Jewelry Photos in Photoshop: Focus Stacking, Glare Removal & Pure White Backgrounds",
+      "language": "en",
+      "published_at": "2026-12-02T13:00:20.114Z",
+      "status": "success"
+    },
+    {
+      "article_id": "how-to-edit-jewelry-photos-in-photoshop",
+      "title": "How to Edit Jewelry Photos in Photoshop: Focus Stacking, Glare Removal & Pure White Backgrounds",
+      "language": "en",
+      "published_at": "2026-12-03T13:08:40.458Z",
+      "status": "success"
+    },
+    {
+      "article_id": "why-shopify-product-photos-look-blurry-and-washed-out",
+      "title": "Why Shopify Product Photos Look Blurry and Washed Out (And How sRGB Fixes It)",
+      "language": "en",
+      "published_at": "2026-12-07T13:14:31.824Z",
+      "status": "success"
+    },
+    {
+      "article_id": "how-fashion-brands-reduce-clothing-return-rates-with-color-accurate-photography",
+      "title": "How Fashion Brands Reduce Clothing Return Rates With Color-Accurate Photography",
+      "language": "en",
+      "published_at": "2026-12-14T13:00:15.566Z",
+      "status": "success"
     }
   ]
 }

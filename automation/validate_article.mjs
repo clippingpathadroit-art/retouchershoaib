@@ -137,6 +137,7 @@ export function validateArticle(filePathArg) {
   let missingImgs = 0;
   imgMatches.forEach(m => {
     const src = m[1];
+    if (src.startsWith('data:')) return;
     let localImgPath = src;
     if (src.startsWith('/')) {
       localImgPath = path.join(BASE_DIR, src.replace(/\//g, path.sep));
