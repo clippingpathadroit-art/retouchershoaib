@@ -4240,7 +4240,7 @@ function openDirectEmailModal() {
   if (statusEl) { statusEl.style.display = 'none'; statusEl.innerHTML = ''; }
   if (toEl) toEl.value = email;
   if (subEl) subEl.value = ordId ? ('Regarding Your Order ' + ordId + ' - Retoucher Shoaib®') : 'Message from Retoucher Shoaib®';
-  if (bodyEl) bodyEl.value = 'Dear ' + name + ',\n\n\n\nWarm regards,\nShoaib Siddique\nRetoucher Shoaib® | contact@retouchershoaib.com';
+  if (bodyEl) bodyEl.value = 'Dear ' + name + ',\n\n\n\nWarm regards,\nShoaib Siddique\nRetoucher Shoaib® | retouchershoaib.com';
   const dm = document.getElementById('directEmailModal');
   if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
   if (bodyEl) bodyEl.focus();
@@ -4349,22 +4349,34 @@ async function openDeliveryCompletedEmailModal() {
     statusEl.textContent = linkNotice;
   }
 
-  const downloadBlock = directDownloadUrl
-    ? ('Download Your Completed Files:\n' + directDownloadUrl + '\n\nClient Portal (Orders & Invoices): https://retouchershoaib.com/portal')
-    : ('Download Your Completed Files via Client Portal:\nhttps://retouchershoaib.com/portal');
+  const directBlock = directDownloadUrl
+    ? ('---------------------------------------------\n1. DIRECT DOWNLOAD ACCESS\n---------------------------------------------\nDownload Your Completed Files:\n' + directDownloadUrl + '\n\n')
+    : '';
 
   if (bodyEl) {
     bodyEl.value =
       'Dear ' + name + ',\n\n' +
       'Your order #' + cleanId + ' (' + projectTitle + ' - ' + serviceName + ') has been completed and passed our final quality check.\n\n' +
+      directBlock +
       '---------------------------------------------\n' +
-      'DOWNLOAD ACCESS\n' +
+      (directDownloadUrl ? '2' : '1') + '. HOW TO DOWNLOAD FROM YOUR CLIENT PORTAL\n' +
       '---------------------------------------------\n' +
-      downloadBlock + '\n\n' +
+      'You can also access your files anytime from your private studio workspace:\n' +
+      '1. Sign in at: https://retouchershoaib.com/portal\n' +
+      '2. Go to "Orders" and locate Order #' + cleanId + '.\n' +
+      '3. Click "Download Finished Masters" to save your completed deliverables.\n\n' +
+      '---------------------------------------------\n' +
+      (directDownloadUrl ? '3' : '2') + '. INVOICE & PAYMENT INSTRUCTIONS\n' +
+      '---------------------------------------------\n' +
+      'To review and settle your invoice for this order:\n' +
+      '1. Open the "Invoices" tab inside your Client Portal.\n' +
+      '2. Click "View Invoice" or "Pay" on Order #' + cleanId + '.\n' +
+      '3. Choose your preferred payment method (USD Bank ACH, EUR SEPA, GBP, Wise, or Debit/Credit Card).\n' +
+      '4. After completing your transfer, enter your payment reference number and click "Confirm Transfer" so we can mark your invoice PAID and issue your official PDF receipt.\n\n' +
       'Please review the finished files and let us know if you need any adjustments.\n\n' +
       'Warm regards,\n' +
       'Shoaib Siddique\n' +
-      'Retoucher Shoaib® | contact@retouchershoaib.com';
+      'Retoucher Shoaib® | retouchershoaib.com';
     bodyEl.focus();
   }
 }
