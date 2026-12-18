@@ -214,6 +214,22 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
+    // (A0) ভেরিফাইড রিসিভিং অ্যাকাউন্টস ও পেমেন্ট গেটওয়ে ক্লাউডে সেভ করা
+    if (data.action === "save_receiving_accounts") {
+      var accounts = Array.isArray(data.accounts) ? data.accounts : [];
+      var lockAcc = LockService.getScriptLock();
+      lockAcc.tryLock(10000);
+      try {
+        var dbAcc = getDatabase(rootFolder);
+        dbAcc.receivingAccounts = accounts;
+        saveDatabase(rootFolder, dbAcc);
+      } finally {
+        lockAcc.releaseLock();
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", count: accounts.length }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     // (A) ক্লায়েন্ট ফোল্ডার তৈরি বা রিটার্ন করা
     if (data.action === "create_client_folder") {
       var email = data.email.toLowerCase().trim();

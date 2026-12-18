@@ -1132,17 +1132,20 @@ body {
    ======================================================== */
 @media print {
   @page {
-    size: auto;
-    margin: 0;
+    size: A4 portrait;
+    margin: 10mm;
   }
   html, body {
     background: #fff !important;
     color: #000 !important;
     display: block !important;
+    width: 100% !important;
     min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: visible !important;
+    font-size: 13px !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -1188,18 +1191,30 @@ body {
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-    padding: 14mm 15mm !important;
+    padding: 4mm 6mm !important;
     margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   .invoice-sheet .inv-grid-2 {
     grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .inv-table {
+    width: 100% !important;
+    page-break-inside: auto !important;
   }
   .inv-table thead {
     display: table-header-group;
   }
-  .inv-top-bar, .inv-grid-2, #invoicePaidOfficialReceipt, .inv-table tr {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .inv-top-bar, .inv-grid-2, #invoicePaidOfficialReceipt, #invAcceptedPaymentsPrintBox, .inv-print-acc-card, .inv-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #invAcceptedPaymentsPrintGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
   }
 }
 
@@ -2434,6 +2449,14 @@ body {
                 </div>
               </div>
 
+              <!-- ACCEPTED RECEIVING ACCOUNTS SUMMARY (INCLUDED ON PRINT / PDF) -->
+              <div id="invAcceptedPaymentsPrintBox" style="margin-top: 14px; padding: 14px 16px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;">
+                <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 10px;">
+                  Accepted Payment Methods &amp; Receiving Details
+                </div>
+                <div id="invAcceptedPaymentsPrintGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-size: 11.5px; color: #0f172a;"></div>
+              </div>
+
               <!-- OFFICIAL PAID RECEIPT NOTICE (SHOWN WHEN INVOICE IS SETTLED) -->
               <div id="invoicePaidOfficialReceipt" style="display: none; background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 12px; padding: 22px; margin-top: 20px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
@@ -2564,6 +2587,9 @@ body {
                     </div>
                   </div>
                 </div>
+
+                <!-- 6. DYNAMIC CUSTOM PAYMENT GATEWAYS (SYNCED FROM ADMIN) -->
+                <div id="customPaymentBankPanels"></div>
 
                 <!-- CONFIRM TRANSFER BOX -->
                 <div style="display: flex; gap: 10px; margin-top: 18px; align-items: center; flex-wrap: wrap;">
@@ -5123,6 +5149,7 @@ function selectInvoiceTab(tab) {
 }
 
 function loadInvoiceDetails() {
+  if (typeof renderClientReceivingAccounts === 'function') renderClientReceivingAccounts();
   const isPaid84 = localStorage.getItem('shoaib_status_paid_084') === '1';
   const isPaid85 = localStorage.getItem('shoaib_status_paid_085') === '1';
 
@@ -5646,6 +5673,133 @@ function updateCurrencyConversionDisplay() {
   }
 }
 
+function getClientReceivingAccounts() {
+  try {
+    const raw = localStorage.getItem('shoaib_receiving_accounts');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return [
+    { id: 'usd', title: '🇺🇸 USD (USA Domestic ACH)', lines: ['Bank: Community Federal Savings Bank', 'Routing (ACH): 026073150', 'Account: 8314244452', 'SWIFT: CMFGUS33'] },
+    { id: 'eur', title: '🇪🇺 EUR (SEPA - Europe)', lines: ['Bank: Wise Europe SA (Brussels)', 'IBAN: BE50 9030 5754 7018', 'SWIFT: TRWIBEB1XXX', 'Coverage: Germany, Austria, France, EU'] },
+    { id: 'gbp', title: '🇬🇧 GBP (UK Domestic)', lines: ['Bank: Wise Payments Ltd (London)', 'Sort Code: 23-14-70', 'Account: 91061342', 'IBAN: GB45 TRWI 2314 7091 0613 42'] },
+    { id: 'card', title: '💳 Card Gateway (Wise Pay)', lines: ['Direct Link: ' + (localStorage.getItem('shoaib_card_pay_url') || 'https://wise.com/pay/me/mdshoaibs')] }
+  ];
+}
+
+function escapePortalHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildBankTilesHtml(lines, prefixId) {
+  return (lines || []).map((line, i) => {
+    const urlMatch = line.match(/https?:\/\/\S+/i);
+    const colonIdx = line.indexOf(':');
+    const tileId = prefixId + '_' + i;
+    if (urlMatch) {
+      const label = colonIdx > 0 && !/^https?:/i.test(line) ? line.slice(0, colonIdx).trim() : 'Payment Link';
+      const url = urlMatch[0];
+      return `<div class="bank-tile" style="grid-column: span 2;"><div><div class="inv-meta-label">${escapePortalHtml(label)}</div><strong id="${tileId}" style="word-break: break-all;">${escapePortalHtml(url)}</strong></div><a href="${escapePortalHtml(url)}" target="_blank" rel="noopener" class="copy-pill" style="text-decoration:none;background:#0f8f5c;color:#fff;">Pay ↗</a></div>`;
+    }
+    if (colonIdx > 0 && colonIdx < 28) {
+      const k = line.slice(0, colonIdx).trim();
+      const v = line.slice(colonIdx + 1).trim();
+      return `<div class="bank-tile"><div><div class="inv-meta-label">${escapePortalHtml(k)}</div><strong id="${tileId}">${escapePortalHtml(v)}</strong></div><button type="button" class="copy-pill" onclick="copyText('${tileId}')">Copy</button></div>`;
+    }
+    return `<div class="bank-tile"><div><div class="inv-meta-label">Detail</div><strong id="${tileId}">${escapePortalHtml(line)}</strong></div><button type="button" class="copy-pill" onclick="copyText('${tileId}')">Copy</button></div>`;
+  }).join('');
+}
+
+function renderClientReceivingAccounts() {
+  const list = getClientReceivingAccounts();
+  const tabsWrap = document.getElementById('paymentCurrencyTabs');
+  const customWrap = document.getElementById('customPaymentBankPanels');
+  const printGrid = document.getElementById('invAcceptedPaymentsPrintGrid');
+
+  // 1. Update printable invoice summary box
+  if (printGrid) {
+    printGrid.innerHTML = list.map(acc => {
+      const rows = (acc.lines || []).map(l => `<div style="color:#334155;line-height:1.45;word-break:break-word;">${escapePortalHtml(l)}</div>`).join('');
+      return `<div class="inv-print-acc-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;"><div style="font-weight:800;color:#0f172a;margin-bottom:4px;font-size:12px;">${escapePortalHtml(acc.title)}</div>${rows}</div>`;
+    }).join('');
+  }
+
+  // 2. Sync built-in bank panels (USD, EUR, GBP, CARD) with Admin edits
+  const usdAcc = list.find(a => a.id === 'usd');
+  const eurAcc = list.find(a => a.id === 'eur');
+  const gbpAcc = list.find(a => a.id === 'gbp');
+  const cardAcc = list.find(a => a.id === 'card');
+
+  if (usdAcc && document.getElementById('bankUSD')) {
+    document.getElementById('bankUSD').innerHTML = buildBankTilesHtml(usdAcc.lines, 'dynUsd');
+  }
+  if (eurAcc && document.getElementById('bankEUR')) {
+    document.getElementById('bankEUR').innerHTML = buildBankTilesHtml(eurAcc.lines, 'dynEur');
+  }
+  if (gbpAcc && document.getElementById('bankGBP')) {
+    document.getElementById('bankGBP').innerHTML = buildBankTilesHtml(gbpAcc.lines, 'dynGbp');
+  }
+  if (cardAcc && document.getElementById('bankCARD')) {
+    const linkLine = (cardAcc.lines || []).find(l => /https?:\/\//i.test(l));
+    const urlMatch = linkLine ? linkLine.match(/https?:\/\/\S+/i) : null;
+    if (urlMatch) {
+      const cardBtn = document.querySelector('#bankCARD a');
+      if (cardBtn) cardBtn.href = urlMatch[0];
+    }
+  }
+
+  // 3. Render custom payment panels & rebuild tabs in Admin position order
+  const customAccounts = list.filter(a => !['usd', 'eur', 'gbp', 'card'].includes(a.id));
+  if (customWrap) {
+    customWrap.innerHTML = customAccounts.map(acc => {
+      const safeId = 'bankCUSTOM_' + String(acc.id).replace(/[^a-zA-Z0-9_-]/g, '');
+      return `<div id="${safeId}" class="bank-grid custom-bank-panel" style="display: none;">${buildBankTilesHtml(acc.lines, 'dyn_' + String(acc.id).replace(/[^a-zA-Z0-9_-]/g, ''))}</div>`;
+    }).join('');
+  }
+
+  if (tabsWrap) {
+    const builtInBtns = {
+      usd: document.getElementById('currBtnUSD'),
+      eur: document.getElementById('currBtnEUR'),
+      gbp: document.getElementById('currBtnGBP'),
+      wise: document.getElementById('currBtnWISE'),
+      card: document.getElementById('currBtnCARD')
+    };
+    // Remove previously injected custom tab buttons
+    tabsWrap.querySelectorAll('.curr-btn-custom').forEach(el => el.remove());
+
+    // Reorder & inject in Admin's exact order
+    const orderedNodes = [];
+    list.forEach(acc => {
+      if (builtInBtns[acc.id]) {
+        const b = builtInBtns[acc.id];
+        b.style.display = '';
+        orderedNodes.push(b);
+      } else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'curr-btn curr-btn-custom';
+        btn.id = 'currBtnCUSTOM_' + String(acc.id).replace(/[^a-zA-Z0-9_-]/g, '');
+        const key = 'custom:' + String(acc.id).replace(/[^a-zA-Z0-9_-]/g, '');
+        btn.setAttribute('onclick', `switchCurrency('${key}', this)`);
+        btn.innerHTML = `<span class="pill-flag">🏦</span><span>${escapePortalHtml(acc.title)}</span><span class="pill-check">✓</span>`;
+        orderedNodes.push(btn);
+      }
+    });
+    // Keep Wise Direct Transfer tab available right after listed accounts
+    if (builtInBtns.wise) orderedNodes.push(builtInBtns.wise);
+    // Hide built-in tabs that Admin deleted
+    ['usd', 'eur', 'gbp', 'card'].forEach(id => {
+      if (!list.some(a => a.id === id) && builtInBtns[id]) {
+        builtInBtns[id].style.display = 'none';
+      }
+    });
+    orderedNodes.forEach(node => tabsWrap.appendChild(node));
+  }
+}
+
 function switchCurrency(curr, btn) {
   if (btn) window.currencyUserSelected = true;
   activeSelectedCurrency = curr || 'usd';
@@ -5664,12 +5818,18 @@ function switchCurrency(curr, btn) {
     const el = document.getElementById(b);
     if (el) el.style.display = 'none';
   });
+  document.querySelectorAll('.custom-bank-panel').forEach(el => { el.style.display = 'none'; });
 
   if (curr === 'usd') document.getElementById('bankUSD').style.display = 'grid';
-  if (curr === 'eur') document.getElementById('bankEUR').style.display = 'grid';
-  if (curr === 'gbp') document.getElementById('bankGBP').style.display = 'grid';
-  if (curr === 'wise') document.getElementById('bankWISE').style.display = 'grid';
-  if (curr === 'card') document.getElementById('bankCARD').style.display = 'block';
+  else if (curr === 'eur') document.getElementById('bankEUR').style.display = 'grid';
+  else if (curr === 'gbp') document.getElementById('bankGBP').style.display = 'grid';
+  else if (curr === 'wise') document.getElementById('bankWISE').style.display = 'grid';
+  else if (curr === 'card') document.getElementById('bankCARD').style.display = 'block';
+  else if (String(curr).startsWith('custom:')) {
+    const cid = 'bankCUSTOM_' + String(curr).slice(7);
+    const customPanel = document.getElementById(cid);
+    if (customPanel) customPanel.style.display = 'grid';
+  }
 
   updateCurrencyConversionDisplay();
 }
@@ -8219,6 +8379,19 @@ async function syncPortalFromCloud() {
     const data = await res.json();
     if (data && data.status === 'success') {
       let changed = false;
+
+      // -1. Sync Verified Receiving Accounts & Custom Payment Gateways from Admin Cloud
+      if (Array.isArray(data.receivingAccounts) && data.receivingAccounts.length > 0) {
+        try {
+          const prevAcc = localStorage.getItem('shoaib_receiving_accounts') || '';
+          const nextAcc = JSON.stringify(data.receivingAccounts);
+          if (prevAcc !== nextAcc) {
+            localStorage.setItem('shoaib_receiving_accounts', nextAcc);
+            changed = true;
+          }
+          if (typeof renderClientReceivingAccounts === 'function') renderClientReceivingAccounts();
+        } catch (eAcc) {}
+      }
 
       // 0. Sync Deleted Orders from Cloud (Purge immediately across client portal)
       if (data.deletedOrders && typeof data.deletedOrders === 'object') {

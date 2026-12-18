@@ -1139,6 +1139,12 @@ async function syncAdminFromCloud(showToastNotice = false) {
     }
 
     if (data && data.status === 'success') {
+      if (Array.isArray(data.receivingAccounts) && data.receivingAccounts.length > 0) {
+        try {
+          localStorage.setItem('shoaib_receiving_accounts', JSON.stringify(data.receivingAccounts));
+          if (typeof renderReceivingAccounts === 'function') renderReceivingAccounts();
+        } catch(eAcc) {}
+      }
       if (syncBtn) {
         syncBtn.style.color = '#38bdf8';
         syncBtn.style.borderColor = '#334155';
@@ -4067,6 +4073,14 @@ function saveReceivingAccountsList(list) {
       const m = linkLine.match(/https?:\/\/\S+/i);
       if (m) localStorage.setItem('shoaib_card_pay_url', m[0]);
     }
+  }
+  if (typeof GOOGLE_DRIVE_WEBHOOK_URL === 'string' && GOOGLE_DRIVE_WEBHOOK_URL) {
+    fetch(GOOGLE_DRIVE_WEBHOOK_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'save_receiving_accounts', accounts: list })
+    }).catch(e => console.warn('Receiving accounts cloud sync error:', e));
   }
 }
 
