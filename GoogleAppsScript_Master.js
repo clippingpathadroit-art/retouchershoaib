@@ -915,7 +915,38 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    // (E2D) ভেরিফাইড ক্লায়েন্ট পাসওয়ার্ড হ্যাশ আপডেট
+    // (E2C-2) সাইন-আপ ইমেইল ভেরিফিকেশন OTP পাঠানো
+    if (data.action === "send_signup_otp") {
+      var sEmail = String(data.email || "").toLowerCase().trim();
+      var sName = String(data.name || "Valued Client").trim();
+      var sOtp = String(data.otp || "").trim();
+      if (!sEmail || sEmail.indexOf("@") === -1 || !sOtp) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Invalid signup OTP request." }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      var sOtpSubject = "Verify Your Email: " + sOtp + " - Retoucher Shoaib\u00AE";
+      var sOtpBody = "Dear " + sName + ",\n\n" +
+        "Welcome to Retoucher Shoaib\u00AE! Please enter the 6-digit verification code below to verify your email address and activate your Client Portal workspace:\n\n" +
+        "---------------------------------------------\n" +
+        "YOUR VERIFICATION CODE: " + sOtp + "\n" +
+        "---------------------------------------------\n\n" +
+        "This code expires in 15 minutes.\n" +
+        "If you did not request this account, you can safely ignore this email.\n\n" +
+        "Warm regards,\n" +
+        "Client Services Team\n" +
+        "Retoucher Shoaib\u00AE | contact@retouchershoaib.com\n";
+
+      sendAgencyEmail_({
+        to: sEmail,
+        subject: sOtpSubject,
+        body: sOtpBody,
+        senderName: "Retoucher Shoaib\u00AE",
+        replyTo: AGENCY_EMAIL
+      });
+
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     if (data.action === "update_client_password") {
       var uEmail = String(data.email || "").toLowerCase().trim();
       var newHash = String(data.passHash || "").trim();

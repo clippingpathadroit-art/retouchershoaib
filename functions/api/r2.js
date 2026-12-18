@@ -974,7 +974,7 @@ export async function onRequest(context) {
       }, 200, request);
     }
 
-    if (action === 'register-client') {
+    if (action === 'request-signup-otp') {
       const name = String(body.name || '').trim();
       const company = String(body.company || '').trim();
       const email = String(body.email || '').toLowerCase().trim();
@@ -998,6 +998,96 @@ export async function onRequest(context) {
       }
       if (!password || password.length < 6) {
         return jsonResponse({ status: 'error', message: 'Password must be at least 6 characters long.' }, 400, request);
+      }
+
+      const db = await fetchStudioDatabase();
+      const users = db.users || {};
+      if (users[email]) {
+        const isGoogleOnly = !users[email].passHash && !users[email].pass;
+        return jsonResponse({
+          status: 'error',
+          code: 'ACCOUNT_EXISTS',
+          message: isGoogleOnly
+            ? 'An account with this email already exists via Google Sign-In. Please click "Continue with Google" above.'
+            : 'An account already exists with this email. Please select "Log In" above.',
+        }, 409, request);
+      }
+
+      const rnd = new Uint32Array(1);
+      crypto.getRandomValues(rnd);
+      const otp = String(100000 + (rnd[0] % 900000));
+      const otpHash = await sha256Hex(`${email}:${otp}`);
+      const signupChallenge = await issueSessionToken(cfg.authSecret, {
+        sub: email,
+        role: 'client',
+        ttlSeconds: 15 * 60,
+        extraClaims: { purpose: 'signup_otp', otpHash },
+      });
+
+      const gasRes = await fetch(GAS_DB_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'send_signup_otp',
+          email,
+          name,
+          otp,
+        }),
+      });
+      if (!gasRes.ok) {
+        return jsonResponse({ status: 'error', message: 'Unable to send verification code right now. Please try again.' }, 502, request);
+      }
+
+      return jsonResponse({
+        status: 'success',
+        signupChallenge,
+      }, 200, request);
+    }
+
+    if (action === 'register-client') {
+      const name = String(body.name || '').trim();
+      const company = String(body.company || '').trim();
+      const email = String(body.email || '').toLowerCase().trim();
+      const address = String(body.address || '').trim();
+      const password = String(body.password || '');
+      const otp = String(body.otp || '').trim();
+      const signupChallenge = String(body.signupChallenge || '').trim();
+
+      if (!name || name.length < 2) {
+        return jsonResponse({ status: 'error', message: 'Please enter your full name.' }, 400, request);
+      }
+      if (!company || company.length < 2) {
+        return jsonResponse({ status: 'error', message: 'Please enter your studio, agency, or brand name.' }, 400, request);
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return jsonResponse({ status: 'error', message: 'Please enter a valid work or studio email address.' }, 400, request);
+      }
+      if (email === AUTHORIZED_DIRECTOR_EMAIL) {
+        return jsonResponse({ status: 'error', message: 'This reserved studio email must sign in via Google.' }, 403, request);
+      }
+      if (!address || address.length < 3) {
+        return jsonResponse({ status: 'error', message: 'Please enter your billing address or country.' }, 400, request);
+      }
+      if (!password || password.length < 6) {
+        return jsonResponse({ status: 'error', message: 'Password must be at least 6 characters long.' }, 400, request);
+      }
+      if (!otp || !/^\d{6}$/.test(otp) || !signupChallenge) {
+        return jsonResponse({ status: 'error', message: 'Please enter the 6-digit verification code sent to your email.' }, 400, request);
+      }
+
+      let signupClaims;
+      try {
+        signupClaims = await verifySessionToken(cfg.authSecret, signupChallenge);
+      } catch (err) {
+        return jsonResponse({ status: 'error', message: 'Verification code expired. Please request a new code.' }, 401, request);
+      }
+      if (signupClaims.purpose !== 'signup_otp' || signupClaims.sub !== email || !signupClaims.otpHash) {
+        return jsonResponse({ status: 'error', message: 'Invalid verification session. Please restart sign-up.' }, 401, request);
+      }
+      const expectedSignupHash = await sha256Hex(`${email}:${otp}`);
+      if (!timingSafeEqualStr(expectedSignupHash, signupClaims.otpHash)) {
+        return jsonResponse({ status: 'error', message: 'Invalid verification code. Please check your email and try again.' }, 401, request);
       }
 
       const db = await fetchStudioDatabase();

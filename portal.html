@@ -2001,8 +2001,26 @@ body {
         </div>
       </div>
       <button type="submit" id="authSignupSubmitBtn" style="width: 100%; background: #0b1f33; color: #ffffff; border: none; border-radius: 99px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: opacity 0.2s ease;">
-        Create My Client Workspace &rarr;
+        Send Verification Code &rarr;
       </button>
+    </form>
+
+    <!-- 2B. SIGNUP EMAIL OTP VERIFICATION FORM -->
+    <form id="authSignupOtpForm" onsubmit="handleConfirmSignupOtp(event)" style="display: none;">
+      <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 12px; line-height: 1.5;">
+        Enter the 6-digit verification code sent to <strong id="signupOtpEmailLabel" style="color: #0b1f33;"></strong> to verify your email and activate your workspace.
+      </p>
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 12.5px; font-weight: 600; color: #0b1f33; margin-bottom: 5px;">6-Digit Verification Code *</label>
+        <input type="text" id="authSignupOtp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 482910" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.2); border-radius: 10px; color: #0b1f33; font-size: 15px; font-weight: 700; letter-spacing: 0.2em; outline: none; box-sizing: border-box;">
+      </div>
+      <button type="submit" id="authSignupVerifyBtn" style="width: 100%; background: #0f8f5c; color: #ffffff; border: none; border-radius: 99px; padding: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+        Verify Email &amp; Create Workspace &rarr;
+      </button>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+        <button type="button" onclick="backToSignupStep1()" style="background: none; border: none; color: #4c5e70; font-weight: 600; cursor: pointer; padding: 0;">&larr; Edit Details</button>
+        <button type="button" onclick="resendSignupOtp()" style="background: none; border: none; color: #6b8f00; font-weight: 700; cursor: pointer; padding: 0;">Resend Code</button>
+      </div>
     </form>
 
     <p style="text-align: center; font-size: 12px; color: #4c5e70; margin: 16px 0 0; line-height: 1.5;">
@@ -7059,6 +7077,8 @@ function switchAuthTab(tab) {
 
   showAuthMsg('', '');
   if (forgotForm) forgotForm.style.display = 'none';
+  const signupOtpForm = document.getElementById('authSignupOtpForm');
+  if (signupOtpForm) signupOtpForm.style.display = 'none';
 
   if (tab === 'signup') {
     if (loginForm) loginForm.style.display = 'none';
@@ -7647,15 +7667,15 @@ async function handleAuthSignup(e) {
     return;
   }
 
-  if (btn) { btn.disabled = true; btn.textContent = 'Creating Workspace...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending Verification Code...'; }
 
   try {
     let apiUnavailableForLocal = false;
 
-    // 1. Authoritative Server Registration (Duplicate Check + PBKDF2 Hash + Cloud Save + Session Token)
+    // 1. Authoritative Server Step 1: Duplicate Check + 6-Digit Email OTP Challenge
     if (window.location.protocol !== 'file:') {
       try {
-        const res = await fetch(R2_API_URL + '?action=register-client', {
+        const res = await fetch(R2_API_URL + '?action=request-signup-otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -7677,44 +7697,37 @@ async function handleAuthSignup(e) {
           return;
         }
 
-        if (res.ok && data && data.status === 'success' && data.token) {
-          setClientApiToken(data.token, data.expiresIn);
-          // Store only non-sensitive profile metadata locally (no plaintext password!)
-          let users = {};
-          try { users = JSON.parse(localStorage.getItem('shoaib_users') || '{}'); } catch(err) {}
-          users[emailLower] = {
+        if (res.ok && data && data.status === 'success' && data.signupChallenge) {
+          window._pendingSignupData = {
             name: name,
             company: company,
             email: emailLower,
             address: address,
-            phone: '',
-            tin: '',
-            createdAt: new Date().toISOString()
+            password: pass,
+            signupChallenge: data.signupChallenge
           };
-          localStorage.setItem('shoaib_users', JSON.stringify(users));
-
-          finalizeAuthenticatedClientWorkspace({
-            name: name,
-            company: company,
-            email: emailLower,
-            address: address,
-            phone: '',
-            tin: ''
-          }, '🎉 Welcome, ' + name + '! Your studio workspace has been created successfully.');
+          const f1 = document.getElementById('authSignupForm');
+          const f2 = document.getElementById('authSignupOtpForm');
+          const lbl = document.getElementById('signupOtpEmailLabel');
+          if (f1) f1.style.display = 'none';
+          if (f2) f2.style.display = 'block';
+          if (lbl) lbl.textContent = emailLower;
+          showAuthMsg('✓ 6-digit verification code sent to ' + emailLower + '. Enter it below to activate your workspace.', 'ok');
+          document.getElementById('authSignupOtp')?.focus();
           return;
         }
 
         if (res.status === 404 && isLocalStaticEnv()) {
           apiUnavailableForLocal = true;
         } else {
-          showAuthMsg((data && data.message) || 'Could not create account right now. Please try again.', 'err');
+          showAuthMsg((data && data.message) || 'Could not send verification code right now. Please try again.', 'err');
           return;
         }
       } catch (netErr) {
         if (isLocalStaticEnv()) {
           apiUnavailableForLocal = true;
         } else {
-          showAuthMsg('Network error while creating workspace. Please check your connection and try again.', 'err');
+          showAuthMsg('Network error while sending verification code. Please check your connection and try again.', 'err');
           return;
         }
       }
@@ -7772,7 +7785,112 @@ async function handleAuthSignup(e) {
       }, '🎉 Welcome, ' + name + '! Your studio workspace has been created successfully.');
     }
   } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = 'Create My Client Workspace &rarr;'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Send Verification Code &rarr;'; }
+  }
+}
+
+function backToSignupStep1() {
+  showAuthMsg('', '');
+  const f1 = document.getElementById('authSignupForm');
+  const f2 = document.getElementById('authSignupOtpForm');
+  if (f2) f2.style.display = 'none';
+  if (f1) f1.style.display = 'block';
+}
+
+async function resendSignupOtp() {
+  const pending = window._pendingSignupData;
+  if (!pending) { backToSignupStep1(); return; }
+  showAuthMsg('Sending a new verification code...', 'info');
+  try {
+    const res = await fetch(R2_API_URL + '?action=request-signup-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: pending.name,
+        company: pending.company,
+        email: pending.email,
+        address: pending.address,
+        password: pending.password
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.status === 'success' && data.signupChallenge) {
+      pending.signupChallenge = data.signupChallenge;
+      showAuthMsg('✓ A fresh 6-digit verification code has been sent to ' + pending.email + '.', 'ok');
+      document.getElementById('authSignupOtp')?.focus();
+    } else {
+      showAuthMsg((data && data.message) || 'Could not resend verification code.', 'err');
+    }
+  } catch (err) {
+    showAuthMsg('Network error while resending code.', 'err');
+  }
+}
+
+async function handleConfirmSignupOtp(e) {
+  e.preventDefault();
+  showAuthMsg('', '');
+  const pending = window._pendingSignupData;
+  if (!pending || !pending.signupChallenge) {
+    backToSignupStep1();
+    showAuthMsg('Please submit your sign-up details first.', 'err');
+    return;
+  }
+  const otp = (document.getElementById('authSignupOtp')?.value || '').trim();
+  if (!/^d{6}$/.test(otp)) {
+    showAuthMsg('Please enter the 6-digit numeric verification code from your email.', 'err');
+    document.getElementById('authSignupOtp')?.focus();
+    return;
+  }
+  const btn = document.getElementById('authSignupVerifyBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Verifying & Creating Workspace...'; }
+  try {
+    const res = await fetch(R2_API_URL + '?action=register-client', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: pending.name,
+        company: pending.company,
+        email: pending.email,
+        address: pending.address,
+        password: pending.password,
+        otp: otp,
+        signupChallenge: pending.signupChallenge
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.status === 'success' && data.token) {
+      setClientApiToken(data.token, data.expiresIn);
+      let users = {};
+      try { users = JSON.parse(localStorage.getItem('shoaib_users') || '{}'); } catch(err) {}
+      users[pending.email] = {
+        name: pending.name,
+        company: pending.company,
+        email: pending.email,
+        address: pending.address,
+        phone: '',
+        tin: '',
+        createdAt: new Date().toISOString()
+      };
+      localStorage.setItem('shoaib_users', JSON.stringify(users));
+      const otpInput = document.getElementById('authSignupOtp');
+      if (otpInput) otpInput.value = '';
+      window._pendingSignupData = null;
+
+      finalizeAuthenticatedClientWorkspace({
+        name: pending.name,
+        company: pending.company,
+        email: pending.email,
+        address: pending.address,
+        phone: '',
+        tin: ''
+      }, '🎉 Email verified! Welcome, ' + pending.name + ' — your studio workspace is ready.');
+    } else {
+      showAuthMsg((data && data.message) || 'Invalid or expired verification code.', 'err');
+    }
+  } catch (err) {
+    showAuthMsg('Network error while verifying code. Please try again.', 'err');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Verify Email &amp; Create Workspace &rarr;'; }
   }
 }
 
