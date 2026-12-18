@@ -340,7 +340,7 @@ a { color: inherit; text-decoration: none; }
     <button type="button" class="modal-close" onclick="closeDelModal()">✕</button>
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 36px;">
       <h3 style="font-size: 18px; font-weight: 800; margin: 0;">Deliver Final Master Files</h3>
-      <span id="delOrderBadge" style="background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;">#--</span>
+      <span id="delOrderBadge" style="background: rgba(56,189,248,0.15); color: #0369a1; border: 1px solid rgba(56,189,248,0.35); padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;">#--</span>
     </div>
     <p id="delOrderMeta" style="font-size: 12.5px; color: #4c5e70; margin-top: 6px;">Choose Cloudflare R2 Direct ZIP (up to 7+ GB, zero client login) or classic Google Drive link.</p>
 
@@ -371,7 +371,7 @@ a { color: inherit; text-decoration: none; }
             <div id="delR2ExistingName" style="font-size: 13px; font-weight: 700; color: #0b1f33; margin-top: 3px; word-break: break-all;">Order_Masters.zip</div>
           </div>
           <div style="display: flex; gap: 6px; align-items: center;">
-            <button type="button" class="btn sm outline" id="delR2TestBtn" onclick="testCurrentOrderR2Download()" style="border-color: #38bdf8; color: #38bdf8; font-size: 11px; padding: 5px 10px;">⚡ Test Download</button>
+            <button type="button" class="btn sm outline" id="delR2TestBtn" onclick="testCurrentOrderR2Download()" style="border-color: #0369a1; color: #0369a1; font-size: 11px; padding: 5px 10px;">⚡ Test Download</button>
             <button type="button" class="btn sm" id="delR2RemoveBtn" onclick="deleteCurrentOrderR2Zip()" style="background: #dc2626; color: #fff; border: 0; font-size: 11px; padding: 5px 10px;">🗑️ Delete ZIP</button>
           </div>
         </div>
@@ -381,7 +381,7 @@ a { color: inherit; text-decoration: none; }
       <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.12); color: #0b1f33; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; gap: 8px; flex-wrap: wrap;">
           <span style="color: #4c5e70; font-weight: 600;">R2 Free Tier Storage: <strong id="delR2QuotaText" style="color: #0b1f33;">Checking...</strong></span>
-          <button type="button" onclick="openR2StorageModal()" style="background: none; border: none; color: #38bdf8; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">Manage Storage &amp; Mode ↗</button>
+          <button type="button" onclick="openR2StorageModal()" style="background: none; border: none; color: #0369a1; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">Manage Storage &amp; Mode ↗</button>
         </div>
         <div class="r2-quota-bar-track">
           <div class="r2-quota-bar-fill" id="delR2QuotaBar"></div>
@@ -412,7 +412,7 @@ a { color: inherit; text-decoration: none; }
         <div style="font-size: 12.5px; font-weight: 800; color: #fca5a5; margin-bottom: 4px;">⚠️ Free Tier Limit Warning (10 GB / Month Free)</div>
         <p id="delR2OverageMsg" style="font-size: 12px; color: #fecaca; line-height: 1.45; margin-bottom: 8px;">Adding this file will cross the 10 GB Free Tier.</p>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-          <label style="display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #fde68a; cursor: pointer;">
+          <label style="display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #92400e; cursor: pointer;">
             <input type="checkbox" id="delR2AllowOverageChk" style="accent-color: #f59e0b;">
             Allow temporary overage ($0.015/GB/mo)
           </label>
@@ -426,7 +426,7 @@ a { color: inherit; text-decoration: none; }
       <!-- ACTIVE UPLOAD PROGRESS -->
       <div id="delR2ProgressWrap" style="display: none; background: #f0f9ff; border: 1px solid #0284c7; color: #0b1f33; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700;">
-          <span id="delR2ProgressLabel" style="color: #38bdf8;">Preparing upload...</span>
+          <span id="delR2ProgressLabel" style="color: #0369a1;">Preparing upload...</span>
           <span id="delR2ProgressPct" style="color: #065f46;">0%</span>
         </div>
         <div class="r2-progress-track">
@@ -472,7 +472,7 @@ a { color: inherit; text-decoration: none; }
         <h3 style="font-size: 19px; font-weight: 800; color: #0b1f33;">☁️ Cloudflare R2 Storage &amp; Delivery Mode</h3>
         <p style="font-size: 12.5px; color: #4c5e70; margin-top: 2px;">Keep storage below <strong>10.00 GB</strong> (decimal billing) to stay 100% on the $0.00/mo free tier.</p>
       </div>
-      <button type="button" class="btn sm outline" onclick="loadR2StorageInventory(true)" style="border-color: #38bdf8; color: #38bdf8; font-size: 11px;">🔄 Refresh</button>
+      <button type="button" class="btn sm outline" onclick="loadR2StorageInventory(true)" style="border-color: #0369a1; color: #0369a1; font-size: 11px;">🔄 Refresh</button>
     </div>
 
     <!-- SYSTEM DEFAULT ENGINE SWITCH -->
@@ -518,7 +518,7 @@ a { color: inherit; text-decoration: none; }
     <!-- ORPHANED MULTIPART UPLOADS CLEANUP -->
     <div id="r2IncompleteWrap" style="display: none; background: rgba(245,158,11,0.12); border: 1px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <div style="font-size: 12px; color: #fde68a;">
+        <div style="font-size: 12px; color: #92400e;">
           <strong>⚠️ Interrupted Multipart Parts Found:</strong> <span id="r2IncompleteCount">0</span> uncompleted upload(s) can silently consume R2 quota.
         </div>
         <button type="button" class="btn sm" onclick="abortAllIncompleteR2Uploads()" style="background: #f59e0b; color: #000; border: 0; font-size: 11px;">🧹 Abort &amp; Reclaim Space</button>
@@ -585,7 +585,7 @@ a { color: inherit; text-decoration: none; }
       <div class="stat-name">Delivered &bull; Ready for Download</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num" style="color: #60a5fa;" id="admClaimCount">0</div>
+      <div class="stat-num" style="color: #1d4ed8;" id="admClaimCount">0</div>
       <div class="stat-name">Pending Wise Verifications</div>
     </div>
   </div>
@@ -1688,10 +1688,10 @@ function renderAdminTable() {
     if (currentTab === 'archived') {
       html = `
         <tr>
-          <td colspan="7" style="text-align: center; padding: 48px 20px; color: #888;">
+          <td colspan="7" style="text-align: center; padding: 48px 20px; color: #4c5e70;">
             <div style="font-size: 36px; margin-bottom: 12px;">📦</div>
             <div style="font-size: 16px; font-weight: 700; color: #0b1f33; margin-bottom: 6px;">No Archived Orders</div>
-            <div style="font-size: 13px; color: #777; max-width: 480px; margin: 0 auto;">
+            <div style="font-size: 13px; color: #4c5e70; font-weight: 700; max-width: 480px; margin: 0 auto;">
               Completed orders moved to Archived status will appear here. You can restore them to the active pipeline anytime.
             </div>
           </td>
@@ -1700,11 +1700,11 @@ function renderAdminTable() {
     } else {
       html = `
         <tr>
-          <td colspan="7" style="text-align: center; padding: 48px 20px; color: #888;">
+          <td colspan="7" style="text-align: center; padding: 48px 20px; color: #4c5e70;">
             <div style="font-size: 36px; margin-bottom: 12px;">📭</div>
             <div style="font-size: 16px; font-weight: 700; color: #0b1f33; margin-bottom: 6px;">No Active Client Orders in Queue</div>
-            <div style="font-size: 13px; color: #777; max-width: 480px; margin: 0 auto;">
-              Orders placed by clients via the <a href="/portal" target="_blank" style="color: #60a5fa; text-decoration: underline;">Client Portal</a> will automatically appear here in real time.
+            <div style="font-size: 13px; color: #4c5e70; font-weight: 700; max-width: 480px; margin: 0 auto;">
+              Orders placed by clients via the <a href="/portal" target="_blank" style="color: #1d4ed8; text-decoration: underline;">Client Portal</a> will automatically appear here in real time.
             </div>
           </td>
         </tr>
@@ -1745,7 +1745,7 @@ function renderAdminTable() {
             <strong style="color: #0b1f33; font-family: var(--f-display);">${ord.id}</strong>
           </td>
           <td>
-            <a href="javascript:void(0)" onclick="openClientDetailModal('${id}')" style="color: #60a5fa; font-weight: 700; text-decoration: underline;" title="Click for Full Profile, WhatsApp & Audit">
+            <a href="javascript:void(0)" onclick="openClientDetailModal('${id}')" style="color: #1d4ed8; font-weight: 700; text-decoration: underline;" title="Click for Full Profile, WhatsApp & Audit">
               ${ord.clientName} ↗
             </a>
             <div style="font-size: 11px; color: #4c5e70; font-family: monospace; margin-top: 2px;">
@@ -1755,7 +1755,7 @@ function renderAdminTable() {
           </td>
           <td>
             <strong style="color: #0b1f33;">${ord.service}</strong>
-            <div style="font-size: 11px; color: #777; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px;" title="${ord.instructions}">
+            <div style="font-size: 11px; color: #4c5e70; font-weight: 700; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px;" title="${ord.instructions}">
               ${ord.instructions}
             </div>
           </td>
@@ -1773,7 +1773,7 @@ function renderAdminTable() {
               
               <div style="margin-top: 4px; display: flex; gap: 4px; flex-wrap: wrap;">
                 <button type="button" class="btn sm outline" onclick="openEditPriceModal('${id}', '${displayPrice}')" 
-                        style="font-size: 10px; padding: 2px 7px; border-radius: 4px; color: #38bdf8; border-color: #0284c7;" title="Negotiate & Edit Agreed Price">
+                        style="font-size: 10px; padding: 2px 7px; border-radius: 4px; color: #0369a1; border-color: #0284c7;" title="Negotiate & Edit Agreed Price">
                   ✏️ Edit Price
                 </button>
                 <button type="button" class="btn sm" onclick="openAdminExtraFeeModal('${id}')" 
@@ -1846,7 +1846,7 @@ function renderAdminTable() {
               ${isR2Uri(ord.deliveryTarget) ? `
                 <button class="btn sm" onclick="openDelModal('${id}')" style="background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; font-size: 11px; padding: 5px 9px;" title="Delivered via Cloudflare R2 Direct ZIP (${escapeHtml(extractR2Key(ord.deliveryTarget).split('/').pop())})">⚡ R2 ZIP</button>
               ` : (localStorage.getItem('shoaib_del_url_' + id) ? `
-                <button class="btn sm outline" onclick="openDelModal('${id}')" style="border-color: #38bdf8; color: #38bdf8; font-size: 11px; padding: 5px 9px;" title="Classic Delivery Link Saved — Click to Edit or Switch to R2 ZIP">🔗 Drive ✓</button>
+                <button class="btn sm outline" onclick="openDelModal('${id}')" style="border-color: #0369a1; color: #0369a1; font-size: 11px; padding: 5px 9px;" title="Classic Delivery Link Saved — Click to Edit or Switch to R2 ZIP">🔗 Drive ✓</button>
               ` : `
                 <button class="btn sm outline" onclick="openDelModal('${id}')" style="font-size: 11px; padding: 5px 9px;" title="Upload 7GB ZIP via R2 or Paste Classic Drive Link">🔗 Delivery</button>
               `)}
@@ -2230,7 +2230,7 @@ function openAllClientsModal() {
   let rowsHtml = '';
   const clientKeys = Object.keys(clientsMap);
   if (clientKeys.length === 0) {
-    rowsHtml = '<tr><td colspan="5" style="text-align: center; padding: 30px; color: #888;">No registered clients found yet. Clients will automatically appear here upon sign-up or order submission.</td></tr>';
+    rowsHtml = '<tr><td colspan="5" style="text-align: center; padding: 30px; color: #4c5e70;">No registered clients found yet. Clients will automatically appear here upon sign-up or order submission.</td></tr>';
   } else {
     clientKeys.forEach(email => {
       const c = clientsMap[email];
@@ -2240,10 +2240,10 @@ function openAllClientsModal() {
         <tr>
           <td>
             <strong style="color: #0b1f33; font-size: 13px;">${c.name}</strong>
-            <div style="font-size: 11px; color: #888;">${c.company}</div>
+            <div style="font-size: 11px; color: #4c5e70;">${c.company}</div>
           </td>
           <td>
-            <span style="color: #38bdf8; font-family: monospace; font-weight: 700;">${c.email}</span>
+            <span style="color: #0369a1; font-family: monospace; font-weight: 700;">${c.email}</span>
           </td>
           <td style="text-align: center;">
             <span class="status-pill delivered" style="font-size: 11px;">${c.ordersCount} Project${c.ordersCount !== 1 ? 's' : ''}</span>
@@ -3715,7 +3715,7 @@ function closeAppsScriptGuideModal() {
 async function testAppsScriptLiveConnection() {
   const resultEl = document.getElementById('appsScriptTestResult');
   if (resultEl) {
-    resultEl.innerHTML = '<span style="color: #38bdf8;">🔄 Testing live connection to script.google.com...</span>';
+    resultEl.innerHTML = '<span style="color: #0369a1;">🔄 Testing live connection to script.google.com...</span>';
   }
   try {
     const res = await fetch(GOOGLE_DRIVE_WEBHOOK_URL + '?action=get_database');
@@ -4260,7 +4260,7 @@ function saveStudioTin() {
     <div style="font-size: 13px; color: #334155; line-height: 1.6; margin-bottom: 16px;">
       <strong>How to deploy in 3 quick steps:</strong>
       <ol style="margin: 8px 0 0 18px; padding: 0;">
-        <li>Open <a href="https://script.google.com" target="_blank" style="color: #38bdf8; text-decoration: underline;">script.google.com</a> and select your Retoucher Shoaib project.</li>
+        <li>Open <a href="https://script.google.com" target="_blank" style="color: #0369a1; text-decoration: underline;">script.google.com</a> and select your Retoucher Shoaib project.</li>
         <li>Paste the updated code from <code>GoogleAppsScript_Master.js</code> and click Save (💾).</li>
         <li>Click <strong>Deploy &gt; Manage deployments &gt; Edit (Pencil) &gt; Version: New version &gt; Deploy</strong>.</li>
       </ol>
@@ -4283,12 +4283,12 @@ function saveStudioTin() {
     </p>
 
     <div class="form-field" style="margin-bottom: 16px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Client Agency / Name</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Client Agency / Name</label>
       <input type="text" id="admTinClientName" readonly style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
     </div>
 
     <div class="form-field" style="margin-bottom: 20px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Tax Identification / TIN / VAT / EIN Number</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Tax Identification / TIN / VAT / EIN Number</label>
       <input type="text" id="admTinInput" placeholder="e.g. US-EIN: 12-3456789 or VAT: DE815234567" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
     </div>
 
@@ -4310,33 +4310,33 @@ function saveStudioTin() {
     </p>
 
     <div class="form-field" style="margin-bottom: 14px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Order ID &amp; Client</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Order ID &amp; Client</label>
       <input type="text" id="admExtraClientDisplay" readonly style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
     </div>
 
     <div class="form-field" style="margin-bottom: 14px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Additional Work Description *</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Additional Work Description *</label>
       <input type="text" id="admExtraDescInput" placeholder="e.g. Additional 5 Clipping Paths &amp; White BG Export" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;" value="Additional 5 Clipping Paths &amp; High-Res Transparent PNGs">
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
       <div class="form-field">
-        <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Quantity *</label>
+        <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Quantity *</label>
         <input type="number" id="admExtraQtyInput" min="1" max="100" value="5" oninput="calcAdmExtraTotal()" onkeyup="calcAdmExtraTotal()" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
       </div>
       <div class="form-field">
-        <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Rate per item ($ USD) *</label>
+        <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Rate per item ($ USD) *</label>
         <input type="number" id="admExtraRateInput" min="1" max="500" value="10" oninput="calcAdmExtraTotal()" onkeyup="calcAdmExtraTotal()" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
       </div>
     </div>
 
     <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-size: 13px; font-weight: 700; color: #fde68a;">Additional Amount to Bill:</span>
+      <span style="font-size: 13px; font-weight: 700; color: #92400e;">Additional Amount to Bill:</span>
       <span style="font-size: 18px; font-weight: 800; color: #f59e0b;" id="admExtraTotalPreview">+$50.00 USD</span>
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <button class="btn sm outline" onclick="clearAdminExtraFee()" style="color: #ef4444; border-color: #7f1d1d;">✕ Remove Fee</button>
+      <button class="btn sm outline" onclick="clearAdminExtraFee()" style="color: #ef4444; border-color: #fca5a5;">✕ Remove Fee</button>
       <div style="display: flex; gap: 8px;">
         <button class="btn sm outline" onclick="closeAdminExtraFeeModal()">Cancel</button>
         <button class="btn sm" onclick="saveAdminExtraFee()" style="background: #0b1f33; border: 0; color: #fff;">✓ Save &amp; Sync to Client Invoice</button>
@@ -4358,7 +4358,7 @@ function saveStudioTin() {
     </p>
 
     <div class="form-field" style="margin-bottom: 16px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Your Studio Tax ID / TIN Number</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Your Studio Tax ID / TIN Number</label>
       <input type="text" id="admStudioTinInput" placeholder="e.g. BD-TIN: 8492019381 or VAT: 123456789" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
     </div>
 
@@ -4393,32 +4393,32 @@ function saveStudioTin() {
     <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 10px; padding: 16px; margin-bottom: 14px;">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
         <div>
-          <div style="font-size: 11px; text-transform: uppercase; color: #777;">Client Full Name</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700;">Client Full Name</div>
           <strong style="color: #0b1f33;" id="cdmName">Sarah Jenkins</strong>
         </div>
         <div>
-          <div style="font-size: 11px; text-transform: uppercase; color: #777;">Company / Agency</div>
-          <strong style="color: #60a5fa;" id="cdmCompany">Studio New York</strong>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700;">Company / Agency</div>
+          <strong style="color: #1d4ed8;" id="cdmCompany">Studio New York</strong>
         </div>
         <div>
-          <div style="font-size: 11px; text-transform: uppercase; color: #777;">Unique Username (Full Email)</div>
-          <span style="color: #38bdf8; font-family: monospace; font-weight: 700;" id="cdmEmail">sarah@jenkinsstudio.com</span>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700;">Unique Username (Full Email)</div>
+          <span style="color: #0369a1; font-family: monospace; font-weight: 700;" id="cdmEmail">sarah@jenkinsstudio.com</span>
         </div>
         <div>
-          <div style="font-size: 11px; text-transform: uppercase; color: #777;">Client Tax ID / VAT</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700;">Client Tax ID / VAT</div>
           <span style="color: #b45309;" id="cdmTin">None (Optional)</span>
         </div>
       </div>
 
-      <div style="margin-top: 12px; font-size: 13px; border-top: 1px solid #262626; padding-top: 10px;">
-        <div style="font-size: 11px; text-transform: uppercase; color: #777;">Billing Address</div>
+      <div style="margin-top: 12px; font-size: 13px; border-top: 1px solid rgba(11, 31, 51, 0.12); padding-top: 10px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700;">Billing Address</div>
         <span style="color: #4c5e70;" id="cdmAddress">450 West 33rd Street, New York, NY 10001, USA</span>
       </div>
 
       <!-- WHATSAPP DIRECT CHAT BUTTON -->
       <div id="cdmWhatsAppRow" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 12px; border-radius: 8px;">
         <div>
-          <div style="font-size: 10px; text-transform: uppercase; color: #a7f3d0; font-weight: 700;">Direct WhatsApp / Phone:</div>
+          <div style="font-size: 10px; text-transform: uppercase; color: #065f46; font-weight: 700;">Direct WhatsApp / Phone:</div>
           <span style="font-size: 13px; color: #0b1f33; font-weight: 800;" id="cdmPhone">+1 (212) 555-0199</span>
         </div>
         <a id="cdmWhatsAppBtn" href="https://wa.me/8801710763251" target="_blank" class="btn sm" style="background: #10b981; color: #fff; font-weight: 800; border: none; text-decoration: none; font-size: 11px; padding: 5px 12px;">
@@ -4428,7 +4428,7 @@ function saveStudioTin() {
 
       <!-- GOOGLE DRIVE CLIENT ROOT FOLDER LINK -->
       <div style="margin-top: 10px;">
-        <a id="cdmDriveLink" href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: #3b82f6; color: #60a5fa; font-size: 11px; padding: 7px;">
+        <a id="cdmDriveLink" href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: #3b82f6; color: #1d4ed8; font-size: 11px; padding: 7px;">
           📂 Open Client's Root Google Drive Hub ↗
         </a>
       </div>
@@ -4436,10 +4436,10 @@ function saveStudioTin() {
 
     <!-- CREATIVE BRIEF & INSTRUCTIONS BOX -->
     <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-      <div style="font-size: 11px; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 6px;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700; margin-bottom: 6px;">
         📝 Creative Brief &amp; Retouching Instructions:
       </div>
-      <div id="cdmInstructions" style="font-size: 12px; color: #ddd; max-height: 110px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap;">
+      <div id="cdmInstructions" style="font-size: 12px; color: #0b1f33; max-height: 110px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap;">
         Clean dust, micro scratches on metal surface, preserve natural diamond facets.
       </div>
     </div>
@@ -4447,7 +4447,7 @@ function saveStudioTin() {
     <!-- STUDIO TIN TOGGLE & EXTRA FEE ACTIONS -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
       <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="font-size: 11px; color: #888; margin-bottom: 4px;">Studio Official TIN:</div>
+        <div style="font-size: 11px; color: #4c5e70; margin-bottom: 4px;">Studio Official TIN:</div>
         <div style="font-size: 12px; font-weight: 700; color: #0b1f33; margin-bottom: 6px;">8249-1092-4819</div>
         <button type="button" class="btn sm outline" id="cdmTinToggleBtn" onclick="toggleStudioTinInModal()" style="font-size: 10px; padding: 4px 8px;">
           🏷️ Toggle Studio TIN
@@ -4455,7 +4455,7 @@ function saveStudioTin() {
       </div>
 
       <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
-        <div style="font-size: 11px; color: #888; margin-bottom: 4px;">Additional Revision Fee:</div>
+        <div style="font-size: 11px; color: #4c5e70; margin-bottom: 4px;">Additional Revision Fee:</div>
         <div style="font-size: 12px; font-weight: 700; color: #f59e0b; margin-bottom: 6px;">Add stacks / revisions</div>
         <button type="button" class="btn sm" onclick="openExtraFeeFromModal()" style="background: #f59e0b; color: #000; font-weight: 700; border: none; font-size: 10px; padding: 4px 8px;">
           💰 + Add Extra Fee
@@ -4470,7 +4470,7 @@ function saveStudioTin() {
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div>
           <div style="font-size: 15px; font-weight: 800; color: #0b1f33;" id="cdmCountry">🇺🇸 United States (New York)</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 2px;">Public IP: <strong style="color: #38bdf8;" id="cdmIp">Verified Client IP</strong></div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 2px;">Public IP: <strong style="color: #0369a1;" id="cdmIp">Verified Client IP</strong></div>
         </div>
         <div id="cdmStatus">
           <span style="background: #ecfdf5; color: #065f46; border: 1px solid #86efac; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;">
@@ -4499,7 +4499,7 @@ function saveStudioTin() {
           Registered studio clients with verified emails, total orders, and direct communication links.
         </p>
       </div>
-      <a href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="border-color: #3b82f6; color: #60a5fa;">
+      <a href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="border-color: #3b82f6; color: #1d4ed8;">
         📂 Root Drive ↗
       </a>
     </div>
@@ -4541,12 +4541,12 @@ function saveStudioTin() {
     </p>
 
     <div class="form-field" style="margin-bottom: 14px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Order ID</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Order ID</label>
       <input type="text" id="admEditPriceOrderId" readonly style="width: 100%; padding: 10px; background: #f1f5f9; border: 1px solid rgba(11, 31, 51, 0.18); color: #0b1f33; border-radius: 6px;">
     </div>
 
     <div class="form-field" style="margin-bottom: 20px;">
-      <label style="display: block; font-size: 12px; color: #ccc; margin-bottom: 6px;">Agreed Commercial Rate (USD)</label>
+      <label style="display: block; font-size: 12px; color: #334155; font-weight: 600; margin-bottom: 6px;">Agreed Commercial Rate (USD)</label>
       <input type="text" id="admEditPriceValue" placeholder="e.g. 35.00" style="width: 100%; padding: 10px; background: #ffffff; border: 1.5px solid #0284c7; color: #0b1f33; border-radius: 6px; font-weight: 700; font-size: 15px;">
     </div>
 
