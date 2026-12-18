@@ -6139,11 +6139,15 @@ async function handleNewOrderSubmit(e) {
   const clientCompany = curSess?.company || curProf?.company || 'Client Studio';
 
   const realTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  let regionName = 'International Client';
-  if (realTimezone.includes('Dhaka') || realTimezone.includes('Asia/')) regionName = 'Bangladesh / Asia (' + realTimezone + ')';
-  else if (realTimezone.includes('London') || realTimezone.includes('Europe/')) regionName = 'Europe (' + realTimezone + ')';
-  else if (realTimezone.includes('New_York') || realTimezone.includes('America/')) regionName = 'North America (' + realTimezone + ')';
-  else regionName = realTimezone;
+  const cachedGeo = localStorage.getItem('shoaib_client_country') || '';
+  let regionName = cachedGeo || '';
+  if (!regionName) {
+    if (realTimezone === 'Asia/Dhaka') regionName = 'Bangladesh (Asia/Dhaka)';
+    else if (realTimezone.startsWith('Australia/')) regionName = 'Australia (' + realTimezone.split('/')[1].replace(/_/g, ' ') + ')';
+    else if (realTimezone.startsWith('Europe/')) regionName = 'Europe (' + realTimezone.split('/')[1].replace(/_/g, ' ') + ')';
+    else if (realTimezone.startsWith('America/')) regionName = 'Americas (' + realTimezone.split('/').slice(1).join(', ').replace(/_/g, ' ') + ')';
+    else regionName = realTimezone.replace(/_/g, ' ');
+  }
 
   const newOrder = {
     id: fullOrderId,
@@ -6549,6 +6553,21 @@ window.addEventListener('storage', (e) => {
 // ========================================================
 async function captureClientIpLocation() {
   try {
+    const res = await fetch('https://ipwho.is/');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.success !== false && data.ip) {
+        localStorage.setItem('shoaib_client_ip', data.ip);
+        const locParts = [data.city, data.country].filter(Boolean);
+        if (locParts.length > 0) {
+          localStorage.setItem('shoaib_client_country', locParts.join(', '));
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+
+  try {
     const res = await fetch('https://api.ipify.org?format=json');
     if (res.ok) {
       const data = await res.json();
@@ -6558,15 +6577,13 @@ async function captureClientIpLocation() {
     }
   } catch(e) {}
 
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
-  let countryName = 'Bangladesh / Asia (' + tz + ')';
-  if (tz.includes('New_York') || tz.includes('Chicago') || tz.includes('Los_Angeles') || tz.includes('America')) {
-    countryName = 'United States (' + tz + ')';
-  } else if (tz.includes('London')) {
-    countryName = 'United Kingdom (' + tz + ')';
-  } else if (tz.includes('Berlin') || tz.includes('Paris')) {
-    countryName = 'Europe (' + tz + ')';
-  }
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  let countryName = tz.replace(/_/g, ' ');
+  if (tz === 'Asia/Dhaka') countryName = 'Bangladesh (Asia/Dhaka)';
+  else if (tz.startsWith('Australia/')) countryName = 'Australia (' + tz.split('/')[1].replace(/_/g, ' ') + ')';
+  else if (tz.includes('London')) countryName = 'United Kingdom (' + tz + ')';
+  else if (tz.startsWith('America/')) countryName = 'Americas (' + tz.split('/').slice(1).join(', ').replace(/_/g, ' ') + ')';
+  else if (tz.startsWith('Europe/')) countryName = 'Europe (' + tz.split('/')[1].replace(/_/g, ' ') + ')';
   localStorage.setItem('shoaib_client_country', countryName);
 }
 captureClientIpLocation();
