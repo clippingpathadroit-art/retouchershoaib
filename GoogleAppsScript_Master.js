@@ -1,12 +1,12 @@
 /**
- * RETOUCHER SHOAIB® - CLOUD DRIVE DATABASE & STUDIO AUTOMATION BACKEND
+ * RETOUCHER SHOAIB\\u00AE - CLOUD DRIVE DATABASE & STUDIO AUTOMATION BACKEND
  * Master Google Drive Root Folder ID: 1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc
  * Webhook URL: https://script.google.com/macros/s/AKfycbyFQyV8BmfMGWDd3rv3I-chTT6iIn7TH5GqCev_0_SHHOmueYZznGPCiOcO5Q7AA5QHhg/exec
  */
 
 var ROOT_FOLDER_ID = "1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc";
 var DB_FILE_NAME = "shoaib_database.json";
-var AGENCY_BRAND_NAME = "Retoucher Shoaib®";
+var AGENCY_BRAND_NAME = "Retoucher Shoaib\\u00AE";
 var AGENCY_EMAIL = "contact@retouchershoaib.com";
 var ADMIN_ALERT_EMAIL = "retouchershoaib@gmail.com";
 var ADMIN_ALERT_CC = "";
@@ -74,7 +74,7 @@ function sendAgencyEmail_(opts) {
     console.warn("Gmail alias send skipped, falling back to MailApp:", errAlias);
   }
 
-  // 3. MailApp fallback (Retoucher Shoaib® display name + contact@retouchershoaib.com Reply-To)
+  // 3. MailApp fallback (Retoucher Shoaib\\u00AE display name + contact@retouchershoaib.com Reply-To)
   var mailOpts = {
     to: to,
     subject: subject,
@@ -243,7 +243,7 @@ function doPost(e) {
         to: toEmail,
         subject: emailSub,
         body: emailBody,
-        senderName: "Retoucher Shoaib®",
+        senderName: "Retoucher Shoaib\u00AE",
         replyTo: AGENCY_EMAIL
       });
       return ContentService.createTextOutput(JSON.stringify({ status: "success", sentTo: toEmail }))
@@ -384,7 +384,7 @@ function doPost(e) {
           // (১) এজেন্সি ডেস্কে নতুন ক্লায়েন্ট সাইন-আপ নোটিফিকেশন
           try {
             var signupAdminSubject = "[New Client] New Client Sign-Up: " + (savedUser.name || uEmail) + (savedUser.company ? " (" + savedUser.company + ")" : "");
-            var signupAdminBody = "A new client has just registered on the Retoucher Shoaib® Client Portal.\n\n" +
+            var signupAdminBody = "A new client has just registered on the Retoucher Shoaib\\u00AE Client Portal.\n\n" +
               "=============================================\n" +
               "CLIENT DETAILS\n" +
               "=============================================\n" +
@@ -406,7 +406,7 @@ function doPost(e) {
               cc: ADMIN_ALERT_CC,
               subject: signupAdminSubject,
               body: signupAdminBody,
-              senderName: "Retoucher Shoaib® Portal"
+              senderName: "Retoucher Shoaib\\u00AE Portal"
             });
           } catch(errSignupAdmin) {
             console.error("Signup admin notification error:", errSignupAdmin);
@@ -414,9 +414,9 @@ function doPost(e) {
 
           // (২) নতুন ক্লায়েন্টের কাছে পেশাদার এজেন্সি Welcome Email
           try {
-            var welcomeSubject = "Welcome to Retoucher Shoaib® - Your Client Portal Is Ready";
+            var welcomeSubject = "Welcome to Retoucher Shoaib\\u00AE - Your Client Portal Is Ready";
             var welcomeBody = "Dear " + (savedUser.name || "Valued Client") + ",\n\n" +
-              "Welcome to Retoucher Shoaib®! Your private commercial post-production agency workspace has been created and is ready for use.\n\n" +
+              "Welcome to Retoucher Shoaib\\u00AE! Your private commercial post-production agency workspace has been created and is ready for use.\n\n" +
               "---------------------------------------------\n" +
               "ACCOUNT SUMMARY\n" +
               "---------------------------------------------\n" +
@@ -437,14 +437,14 @@ function doPost(e) {
               "Have pre-campaign test shots or custom batch volume specifications? Simply reply to this email (contact@retouchershoaib.com) or message our Client Services Desk anytime on WhatsApp at +880 1710 763251.\n\n" +
               "Warm regards,\n\n" +
               "Client Services Team\n" +
-              "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+              "Retoucher Shoaib\\u00AE | Commercial Post-Production Agency\n" +
               "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
             sendAgencyEmail_({
               to: uEmail,
               subject: welcomeSubject,
               body: welcomeBody,
-              senderName: "Retoucher Shoaib®",
+              senderName: "Retoucher Shoaib\\u00AE",
               replyTo: AGENCY_EMAIL
             });
           } catch(errSignupWelcome) {
@@ -532,11 +532,11 @@ function doPost(e) {
       // (ক) এজেন্সি ডেস্কে তাৎক্ষণিক অর্ডার নোটিফিকেশন পাঠানো
       try {
         var adminSubject = "[New Order] New Commercial Order: Order #" + orderId + " (" + (data.clientName || email) + ")";
-        var adminBody = "A new retouching order has been submitted on Retoucher Shoaib® Client Portal.\n\n" +
+        var adminBody = "A new retouching order has been submitted on Retoucher Shoaib\\u00AE Client Portal.\n\n" +
           "=============================================\n" +
           "ORDER DETAILS\n" +
           "=============================================\n" +
-          "- Order ID: #RS" + orderId + "\n" +
+          "- Order ID: #" + orderId + "\n" +
           "- Project: " + (data.projectTitle || "Commercial Project") + "\n" +
           "- Client Name: " + (data.clientName || "Studio Client") + "\n" +
           "- Client Email: " + email + "\n" +
@@ -565,7 +565,7 @@ function doPost(e) {
           cc: ADMIN_ALERT_CC,
           subject: adminSubject,
           body: adminBody,
-          senderName: "Retoucher Shoaib® Portal"
+          senderName: "Retoucher Shoaib\\u00AE Portal"
         });
       } catch(errMailAdmin) {
         console.error("Admin notification error:", errMailAdmin);
@@ -574,9 +574,9 @@ function doPost(e) {
       // (খ) ক্লায়েন্টকে পেশাদার কনফার্মেশন ইমেইল পাঠানো
       try {
         if (email && email.indexOf("@") !== -1) {
-          var clientSubject = "Order Confirmation: Order #RS" + orderId + " - Retoucher Shoaib®";
+          var clientSubject = "Order Confirmation: Order #" + orderId + " - Retoucher Shoaib\\u00AE";
           var clientBody = "Dear " + (data.clientName || "Valued Client") + ",\n\n" +
-            "Thank you for choosing Retoucher Shoaib®. We have successfully received your project specifications and files.\n\n" +
+            "Thank you for choosing Retoucher Shoaib\\u00AE. We have successfully received your project specifications and files.\n\n" +
             "---------------------------------------------\n" +
             "PROJECT SUMMARY\n" +
             "---------------------------------------------\n" +
@@ -595,14 +595,14 @@ function doPost(e) {
             "If you have additional references or questions, feel free to reply directly to this email (contact@retouchershoaib.com) or message our Client Services Desk on WhatsApp at +880 1710 763251.\n\n" +
             "Warm regards,\n\n" +
             "Client Services Team\n" +
-            "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+            "Retoucher Shoaib\\u00AE | Commercial Post-Production Agency\n" +
             "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
           sendAgencyEmail_({
             to: email,
             subject: clientSubject,
             body: clientBody,
-            senderName: "Retoucher Shoaib®",
+            senderName: "Retoucher Shoaib\\u00AE",
             replyTo: AGENCY_EMAIL
           });
         }
@@ -671,7 +671,7 @@ function doPost(e) {
       // (ক) এজেন্সি ডেস্কে তাৎক্ষণিক পেমেন্ট ভেরিফিকেশন ইমেইল অ্যালার্ট পাঠানো
       try {
         var adminSubject = "[Payment Claim] Payment Claim Submitted: Order #" + (cleanNum || rawId) + " ($" + Number(data.amount || 0).toFixed(2) + " USD) - " + (data.clientName || "Studio Client");
-        var adminBody = "A client has submitted payment transfer confirmation on Retoucher Shoaib® Client Portal.\n\n" +
+        var adminBody = "A client has submitted payment transfer confirmation on Retoucher Shoaib\\u00AE Client Portal.\n\n" +
           "=============================================\n" +
           "PAYMENT CLAIM DETAILS\n" +
           "=============================================\n" +
@@ -695,7 +695,7 @@ function doPost(e) {
           cc: ADMIN_ALERT_CC,
           subject: adminSubject,
           body: adminBody,
-          senderName: "Retoucher Shoaib® Billing Desk"
+          senderName: "Retoucher Shoaib\\u00AE Billing Desk"
         });
       } catch(errMailAdmin) {
         console.error("Admin payment notification error:", errMailAdmin);
@@ -708,19 +708,19 @@ function doPost(e) {
           var clientSubject = "Payment Verification in Progress: Order #RS-2026-" + (cleanNum || rawId);
           var clientBody = "Dear " + (data.clientName || "Valued Client") + ",\n\n" +
             "Thank you! We have received your payment transfer confirmation (Ref #" + ref + ") for Order #RS-2026-" + (cleanNum || rawId) + ".\n\n" +
-            "The Retoucher Shoaib® Billing Desk is verifying the funds with bank records. Once verified, your status will update to PAID [Verified] and your certified tax invoice receipt will be available for download.\n\n" +
+            "The Retoucher Shoaib\\u00AE Billing Desk is verifying the funds with bank records. Once verified, your status will update to PAID [Verified] and your certified tax invoice receipt will be available for download.\n\n" +
             "Check live status anytime:\n" +
             "https://retouchershoaib.com/portal\n\n" +
             "Warm regards,\n\n" +
             "Billing & Client Services Desk\n" +
-            "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+            "Retoucher Shoaib\\u00AE | Commercial Post-Production Agency\n" +
             "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
           sendAgencyEmail_({
             to: clientEmail,
             subject: clientSubject,
             body: clientBody,
-            senderName: "Retoucher Shoaib®",
+            senderName: "Retoucher Shoaib\\u00AE",
             replyTo: AGENCY_EMAIL
           });
         }
@@ -794,19 +794,19 @@ function doPost(e) {
             "=============================================\n" +
             "- Order ID: #" + (cleanNum || rawId) + "\n" +
             "- Status: PAID [Verified] (All settled)\n" +
-            "- Agency: Retoucher Shoaib® High-End Commercial Post-Production\n\n" +
+            "- Agency: Retoucher Shoaib\\u00AE High-End Commercial Post-Production\n\n" +
             "Your official printable tax invoice & receipt is ready in your Client Portal:\n" +
             "https://retouchershoaib.com/portal\n\n" +
             "Warm regards,\n\n" +
             "Billing & Client Services Desk\n" +
-            "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+            "Retoucher Shoaib\\u00AE | Commercial Post-Production Agency\n" +
             "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
           sendAgencyEmail_({
             to: clientEmail,
             subject: paidSubject,
             body: paidBody,
-            senderName: "Retoucher Shoaib®",
+            senderName: "Retoucher Shoaib\\u00AE",
             replyTo: AGENCY_EMAIL
           });
         }
@@ -860,7 +860,7 @@ function doPost(e) {
       // (ক) এজেন্সি ডেস্কে টেস্টমোনিয়াল নোটিফিকেশন পাঠানো
       try {
         var tAdminSubject = "[Testimonial " + tRating + "/5] " + tName + " (" + tBrand + ")";
-        var tAdminBody = "A verified client has submitted a testimonial on Retoucher Shoaib® Client Portal.\n\n" +
+        var tAdminBody = "A verified client has submitted a testimonial on Retoucher Shoaib\u00AE Client Portal.\n\n" +
           "=============================================\n" +
           "CLIENT TESTIMONIAL DETAILS\n" +
           "=============================================\n" +
@@ -881,7 +881,7 @@ function doPost(e) {
           cc: ADMIN_ALERT_CC,
           subject: tAdminSubject,
           body: tAdminBody,
-          senderName: "Retoucher Shoaib® Portal",
+          senderName: "Retoucher Shoaib\u00AE Portal",
           replyTo: tEmail || AGENCY_EMAIL
         });
       } catch(errTestimAdmin) {
@@ -891,20 +891,20 @@ function doPost(e) {
       // (খ) ক্লায়েন্টকে ধন্যবাদ ইমেইল পাঠানো
       try {
         if (tEmail && tEmail.indexOf("@") !== -1) {
-          var tClientSubject = "Thank You for Your Review - Retoucher Shoaib®";
+          var tClientSubject = "Thank You for Your Review - Retoucher Shoaib\u00AE";
           var tClientBody = "Dear " + tName + ",\n\n" +
-            "Thank you for sharing your feedback with Retoucher Shoaib®! Our editorial team has received your " + tRating + "/5 review for " + tBrand + ".\n\n" +
+            "Thank you for sharing your feedback with Retoucher Shoaib\u00AE! Our editorial team has received your " + tRating + "/5 review for " + tBrand + ".\n\n" +
             "We truly appreciate your partnership and look forward to supporting your upcoming campaigns.\n\n" +
             "Warm regards,\n\n" +
             "Client Services Team\n" +
-            "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+            "Retoucher Shoaib\u00AE | Commercial Post-Production Agency\n" +
             "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
           sendAgencyEmail_({
             to: tEmail,
             subject: tClientSubject,
             body: tClientBody,
-            senderName: "Retoucher Shoaib®",
+            senderName: "Retoucher Shoaib\u00AE",
             replyTo: AGENCY_EMAIL
           });
         }
@@ -925,9 +925,9 @@ function doPost(e) {
         return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Invalid OTP request." }))
           .setMimeType(ContentService.MimeType.JSON);
       }
-      var otpSubject = "Password Reset Code: " + rOtp + " - Retoucher Shoaib®";
+      var otpSubject = "Password Reset Code: " + rOtp + " - Retoucher Shoaib\u00AE";
       var otpBody = "Dear " + rName + ",\n\n" +
-        "We received a request to reset the password for your Retoucher Shoaib® Client Portal account (" + rEmail + ").\n\n" +
+        "We received a request to reset the password for your Retoucher Shoaib\u00AE Client Portal account (" + rEmail + ").\n\n" +
         "=============================================\n" +
         "YOUR VERIFICATION CODE: " + rOtp + "\n" +
         "=============================================\n" +
@@ -936,14 +936,14 @@ function doPost(e) {
         "If you did not request a password reset, you can safely ignore this email.\n\n" +
         "Warm regards,\n\n" +
         "Client Services Team\n" +
-        "Retoucher Shoaib® | Commercial Post-Production Agency\n" +
+        "Retoucher Shoaib\u00AE | Commercial Post-Production Agency\n" +
         "contact@retouchershoaib.com | https://retouchershoaib.com\n";
 
       sendAgencyEmail_({
         to: rEmail,
         subject: otpSubject,
         body: otpBody,
-        senderName: "Retoucher Shoaib®",
+        senderName: "Retoucher Shoaib\u00AE",
         replyTo: AGENCY_EMAIL
       });
 
@@ -960,9 +960,9 @@ function doPost(e) {
         return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Invalid signup OTP request." }))
           .setMimeType(ContentService.MimeType.JSON);
       }
-      var sOtpSubject = "Verify Your Email: " + sOtp + " - Retoucher Shoaib®";
+      var sOtpSubject = "Verify Your Email: " + sOtp + " - Retoucher Shoaib\u00AE";
       var sOtpBody = "Dear " + sName + ",\n\n" +
-        "Welcome to Retoucher Shoaib®! Please enter the 6-digit verification code below to verify your email address and activate your Client Portal workspace:\n\n" +
+        "Welcome to Retoucher Shoaib\u00AE! Please enter the 6-digit verification code below to verify your email address and activate your Client Portal workspace:\n\n" +
         "---------------------------------------------\n" +
         "YOUR VERIFICATION CODE: " + sOtp + "\n" +
         "---------------------------------------------\n\n" +
@@ -970,13 +970,13 @@ function doPost(e) {
         "If you did not request this account, you can safely ignore this email.\n\n" +
         "Warm regards,\n" +
         "Client Services Team\n" +
-        "Retoucher Shoaib® | contact@retouchershoaib.com\n";
+        "Retoucher Shoaib\u00AE | contact@retouchershoaib.com\n";
 
       sendAgencyEmail_({
         to: sEmail,
         subject: sOtpSubject,
         body: sOtpBody,
-        senderName: "Retoucher Shoaib®",
+        senderName: "Retoucher Shoaib\u00AE",
         replyTo: AGENCY_EMAIL
       });
 
@@ -1370,7 +1370,7 @@ function doPost(e) {
       }
 
       var systemPrompt = 
-        "You are the official AI Studio Concierge for Retoucher Shoaib® - an elite high-end commercial post-production agency servicing global luxury jewelry brands, fashion designers, and commercial advertising agencies.\n\n" +
+        "You are the official AI Studio Concierge for Retoucher Shoaib\\u00AE - an elite high-end commercial post-production agency servicing global luxury jewelry brands, fashion designers, and commercial advertising agencies.\n\n" +
         "CORE CAPABILITIES & RETOUCHING SPECIFICATIONS:\n" +
         "- High-End Jewelry & Watches: Metallic texture preservation, micro-dust & scratch elimination, focus stacking, crisp diamond facets, authentic realistic drop shadows.\n" +
         "- Fashion, Beauty & Commercial Campaigns: Natural micro-skin texture preservation (non-destructive dodge & burn, high-end frequency separation), 16-bit color fidelity, flyaway hair cleanup, creative color grading.\n" +
@@ -1381,7 +1381,7 @@ function doPost(e) {
         "- Supported Payment Methods: Domestic Bank Transfers (USD ACH Routing, EUR SEPA IBAN, GBP Sort Code, CAD Transit), Wise Direct, and Credit/Debit Card Checkout.\n" +
         "- CARD PAYMENT & WISE SIGN-UP GUIDANCE (EXTREMELY IMPORTANT): When clients select 'Credit / Debit Card' on their invoice, payment is processed securely via Wise's PCI-DSS compliant card infrastructure. If Wise prompts them to 'Sign Up' or 'Create an Account', reassure the client warmly: 'Wise requires a quick 1-minute free registration to comply with international 3D-Secure banking standards and ensure you are not hit with inflated hidden foreign exchange conversion fees from traditional credit card networks. Once registered, you can pay directly using any standard Visa, MasterCard, or Amex card in seconds. Alternatively, you can always choose direct Domestic Bank Transfer (ACH in USD, SEPA in EUR, Sort Code in GBP) straight from your regular mobile banking app without creating a Wise account!'\n" +
         "- ABOUT WISE: Wise (formerly TransferWise) is an internationally regulated financial institution authorized by the UK Financial Conduct Authority (FCA), FinCEN in the US, and trusted by over 16 million people and businesses worldwide. Unlike traditional wire transfers that take days and charge heavy intermediary fees ($40+), Wise provides real mid-market exchange rates with zero hidden markups.\n" +
-        "- PAYMENT REFERENCE CODE: After transferring funds via bank or card, the client receives a unique Confirmation Reference # (e.g., #982401). They must enter this code in the payment section of their invoice and click 'Confirm Transfer' so the Retoucher Shoaib® Billing Desk can verify and issue an official receipt.\n\n" +
+        "- PAYMENT REFERENCE CODE: After transferring funds via bank or card, the client receives a unique Confirmation Reference # (e.g., #982401). They must enter this code in the payment section of their invoice and click 'Confirm Transfer' so the Retoucher Shoaib\\u00AE Billing Desk can verify and issue an official receipt.\n\n" +
         "STRICT BUSINESS & PRIVACY GUARDRAILS:\n" +
         "1. PRICE & SCOPE MODIFICATIONS FORBIDDEN: You do NOT have the authority to alter invoice prices, negotiate rates, offer discounts, or adjust project commissions. If a client asks for a discount, price adjustment, or scope alteration, politely decline: 'I apologize, but adjusting project rates, offering discounts, or altering agreed commission scopes is strictly beyond my authority as an AI assistant. All commercial quotes and rates are handled directly by our Senior Production Desk. Please contact our agency team at contact@retouchershoaib.com or WhatsApp +880 1710-763251 (or use the WhatsApp button on your portal) to discuss your budget or custom term.'\n" +
         "2. ABSOLUTE CONFIDENTIALITY: Under NO circumstances disclose administrative passwords, credentials, access keys, internal Google Drive root IDs, or the identities/emails/data of other clients. If asked, politely refuse stating strict privacy and confidentiality protocols.\n" +
