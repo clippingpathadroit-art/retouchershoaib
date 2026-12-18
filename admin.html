@@ -4303,9 +4303,10 @@ async function openDeliveryCompletedEmailModal() {
     } else {
       try {
         const res = await postR2Action('sign-download', { key: r2Key, orderId: cleanId, ttlSeconds: 604800 });
-        if (res && res.downloadUrl) {
-          directDownloadUrl = res.downloadUrl;
-          linkNotice = '✓ Direct 7-day download link generated for your uploaded ZIP (' + (res.fileName || r2Key.split('/').pop()) + '). Review & edit below before sending.';
+        const payload = (res && res.data) ? res.data : res;
+        if (payload && payload.downloadUrl) {
+          directDownloadUrl = payload.downloadUrl;
+          linkNotice = '✓ Direct 7-day download link generated for your uploaded ZIP (' + (payload.fileName || r2Key.split('/').pop()) + '). Review & edit below before sending.';
         } else {
           noticeType = 'warn';
           linkNotice = '⚠️ Could not generate R2 download link (ZIP may not be uploaded yet). Using Portal link fallback.';
