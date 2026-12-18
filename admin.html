@@ -232,6 +232,9 @@ a { color: inherit; text-decoration: none; }
   padding: 20px;
   overflow-y: auto;
 }
+.modal.open {
+  display: flex;
+}
 .modal-box {
   background: #ffffff;
   border: 1px solid var(--line);
@@ -4139,11 +4142,12 @@ function openReceivingAccountModal(idx) {
     if (posEl) { posEl.value = '1'; posEl.max = String(list.length + 1); }
     if (detEl) detEl.value = '';
   }
-  if (modal) modal.classList.add('open');
+  if (modal) { modal.classList.add('open'); modal.style.display = 'flex'; }
 }
 
 function closeReceivingAccountModal() {
-  document.getElementById('receivingAccountModal')?.classList.remove('open');
+  const modal = document.getElementById('receivingAccountModal');
+  if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
 }
 
 function saveReceivingAccount() {
@@ -4235,12 +4239,14 @@ function openDirectEmailModal() {
   if (toEl) toEl.value = email;
   if (subEl) subEl.value = ordId ? ('Regarding Your Order ' + ordId + ' - Retoucher Shoaib®') : 'Message from Retoucher Shoaib®';
   if (bodyEl) bodyEl.value = 'Dear ' + name + ',\n\n\n\nWarm regards,\nShoaib Siddique\nRetoucher Shoaib® | contact@retouchershoaib.com';
-  document.getElementById('directEmailModal')?.classList.add('open');
+  const dm = document.getElementById('directEmailModal');
+  if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
   if (bodyEl) bodyEl.focus();
 }
 
 function closeDirectEmailModal() {
-  document.getElementById('directEmailModal')?.classList.remove('open');
+  const dm = document.getElementById('directEmailModal');
+  if (dm) { dm.classList.remove('open'); dm.style.display = 'none'; }
 }
 
 async function sendDirectClientEmail() {
