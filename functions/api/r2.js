@@ -1368,6 +1368,9 @@ export async function onRequest(context) {
         }
         const fileName = sanitizeFileName(cleanKey.split('/').pop(), preferredName || 'RetoucherShoaib_Master.zip');
 
+        const requestedTtl = parseInt(body.ttlSeconds || url.searchParams.get('ttlSeconds') || '0', 10);
+        const ttlSec = (claims.role === 'admin' && requestedTtl >= 3600 && requestedTtl <= 604800) ? requestedTtl : 21600;
+
         if (cfg.r2Binding) {
           const headObj = await cfg.r2Binding.head(cleanKey);
           if (!headObj) {
@@ -1380,7 +1383,7 @@ export async function onRequest(context) {
             sub: claims.sub,
             key: cleanKey,
             fileName,
-            ttlSeconds: 21600,
+            ttlSeconds: ttlSec,
           });
           const dlUrl = new URL('/api/r2', request.url);
           dlUrl.searchParams.set('action', 'stream-download');
@@ -1391,7 +1394,7 @@ export async function onRequest(context) {
             downloadUrl: dlUrl.toString(),
             fileName,
             size: headObj.size,
-            expiresIn: 21600,
+            expiresIn: ttlSec,
           }, 200, request);
         }
 

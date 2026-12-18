@@ -4249,7 +4249,7 @@ function closeDirectEmailModal() {
   if (dm) { dm.classList.remove('open'); dm.style.display = 'none'; }
 }
 
-function openDeliveryCompletedEmailModal() {
+async function openDeliveryCompletedEmailModal() {
   const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
   const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
   const cleanId = currentAdminModalId ? normalizeNumericId(currentAdminModalId) : '';
@@ -4266,24 +4266,49 @@ function openDeliveryCompletedEmailModal() {
   const serviceName = (ord && ord.service) || 'Commercial Post-Production';
   const delTarget = cleanId && typeof getOrderDeliveryTarget === 'function' ? (getOrderDeliveryTarget(cleanId) || '') : '';
   const isR2 = typeof isR2Uri === 'function' ? isR2Uri(delTarget) : String(delTarget).startsWith('r2://');
-  const r2FileName = isR2 && typeof extractR2Key === 'function' ? extractR2Key(delTarget).split('/').pop() : '';
 
-  let downloadSection = '';
+  let directDownloadUrl = '';
   if (isR2) {
-    downloadSection =
-      'Delivery Mode: Secure Private R2 Master Archive' + (r2FileName ? ' (' + r2FileName + ')' : '') + '\n' +
-      'How to Download:\n' +
-      '1. Sign in to your Client Portal: https://retouchershoaib.com/portal\n' +
-      '2. Open Order #' + cleanId + ' and click "Download Finished Masters (ZIP)".';
-  } else if (delTarget && delTarget.startsWith('http')) {
-    downloadSection =
-      'Delivery Mode: Google Drive Master Folder\n' +
-      'Direct Download Link: ' + delTarget + '\n' +
-      'Client Portal Access: https://retouchershoaib.com/portal';
+    const r2Key = typeof extractR2Key === 'function' ? extractR2Key(delTarget) : String(delTarget).replace(/^r2:\/\//, '');
+    if (!getAdminApiToken()) {
+      showAdminToast('⚠️ Please sign in via R2 Director Google first so a direct download link can be generated.');
+      return;
+    }
+    showAdminToast('⏳ Generating direct download link...');
+    try {
+      const res = await postR2Action('sign-download', { key: r2Key, orderId: cleanId, ttlSeconds: 604800 });
+      if (res && res.downloadUrl) {
+        directDownloadUrl = res.downloadUrl;
+      } else {
+        showAdminToast('⚠️ Could not generate R2 download link. Please make sure the ZIP is uploaded.');
+        return;
+      }
+    } catch (err) {
+      showAdminToast('⚠️ ' + (err.message || 'R2 download link generation failed.'));
+      return;
+    }
   } else {
-    downloadSection =
-      'Client Portal Access: https://retouchershoaib.com/portal\n' +
-      '(Log in to view and download your completed deliverables for Order #' + cleanId + '.)';
+    const candidateLinks = [
+      delTarget,
+      ord && ord.orderFolderUrl,
+      ord && ord.drive,
+      ord && ord.rawDrive,
+      localStorage.getItem('shoaib_del_url_' + cleanId),
+      localStorage.getItem('shoaib_raw_drive_' + cleanId)
+    ];
+    directDownloadUrl = candidateLinks.find(u => typeof u === 'string' && u.trim().startsWith('http')) || '';
+  }
+
+  let downloadBlock = '';
+  if (directDownloadUrl) {
+    downloadBlock =
+      'Download Your Completed Files:\n' +
+      directDownloadUrl + '\n\n' +
+      'Client Portal (Orders & Invoices): https://retouchershoaib.com/portal';
+  } else {
+    downloadBlock =
+      'Download Your Completed Files via Client Portal:\n' +
+      'https://retouchershoaib.com/portal';
   }
 
   const toEl = document.getElementById('dirEmailTo');
@@ -4294,12 +4319,12 @@ function openDeliveryCompletedEmailModal() {
   if (bodyEl) {
     bodyEl.value =
       'Dear ' + name + ',\n\n' +
-      'Great news! Your order #' + cleanId + ' (' + projectTitle + ' - ' + serviceName + ') has been completed and passed our final studio quality check.\n\n' +
+      'Your order #' + cleanId + ' (' + projectTitle + ' - ' + serviceName + ') has been completed and passed our final quality check.\n\n' +
       '---------------------------------------------\n' +
-      'DELIVERY & DOWNLOAD ACCESS\n' +
+      'DOWNLOAD ACCESS\n' +
       '---------------------------------------------\n' +
-      downloadSection + '\n\n' +
-      'Please review the final files and let us know if you need any tweaks or additional deliverables.\n\n' +
+      downloadBlock + '\n\n' +
+      'Please review the finished files and let us know if you need any adjustments.\n\n' +
       'Warm regards,\n' +
       'Shoaib Siddique\n' +
       'Retoucher Shoaib® | contact@retouchershoaib.com';
