@@ -8,8 +8,8 @@ var ROOT_FOLDER_ID = "1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc";
 var DB_FILE_NAME = "shoaib_database.json";
 var AGENCY_BRAND_NAME = "Retoucher Shoaib\\u00AE";
 var AGENCY_EMAIL = "contact@retouchershoaib.com";
-var ADMIN_ALERT_EMAIL = "contact@retouchershoaib.com";
-var ADMIN_ALERT_CC = "retouchershoaib@gmail.com";
+var ADMIN_ALERT_EMAIL = "retouchershoaib@gmail.com";
+var ADMIN_ALERT_CC = "";
 
 /**
  * Send agency-branded transactional email natively from contact@retouchershoaib.com
