@@ -4225,6 +4225,66 @@ function closeStudioTinModal() {
   if (m) m.classList.remove('open');
 }
 
+function openDirectEmailModal() {
+  const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
+  const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
+  const ordId = currentAdminModalId ? ('#' + normalizeNumericId(currentAdminModalId)) : '';
+  const toEl = document.getElementById('dirEmailTo');
+  const subEl = document.getElementById('dirEmailSubject');
+  const bodyEl = document.getElementById('dirEmailBody');
+  if (toEl) toEl.value = email;
+  if (subEl) subEl.value = ordId ? ('Regarding Your Order ' + ordId + ' - Retoucher Shoaib®') : 'Message from Retoucher Shoaib®';
+  if (bodyEl) bodyEl.value = 'Dear ' + name + ',\n\n\n\nWarm regards,\nShoaib Siddique\nRetoucher Shoaib® | contact@retouchershoaib.com';
+  document.getElementById('directEmailModal')?.classList.add('open');
+  if (bodyEl) bodyEl.focus();
+}
+
+function closeDirectEmailModal() {
+  document.getElementById('directEmailModal')?.classList.remove('open');
+}
+
+async function sendDirectClientEmail() {
+  const to = (document.getElementById('dirEmailTo')?.value || '').trim();
+  const subject = (document.getElementById('dirEmailSubject')?.value || '').trim();
+  const body = (document.getElementById('dirEmailBody')?.value || '').trim();
+  const btn = document.getElementById('dirEmailSendBtn');
+
+  if (!to || !to.includes('@')) {
+    showAdminToast('⚠️ Valid client email address not found.');
+    return;
+  }
+  if (!subject || !body) {
+    showAdminToast('⚠️ Please enter both Subject and Message.');
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+  try {
+    const res = await fetch(GOOGLE_DRIVE_WEBHOOK_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'send_direct_client_email',
+        to: to,
+        subject: subject,
+        body: body,
+        orderId: currentAdminModalId || ''
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.status === 'success') {
+      closeDirectEmailModal();
+      showAdminToast('✓ Email sent from contact@retouchershoaib.com to ' + to + '!');
+    } else {
+      showAdminToast('⚠️ ' + ((data && data.message) || 'Could not send email. Please check Apps Script deployment.'));
+    }
+  } catch (err) {
+    showAdminToast('⚠️ Network error while sending email.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✉️ Send Email →'; }
+  }
+}
+
 function saveStudioTin() {
   const input = document.getElementById('admStudioTinInput');
   const chk = document.getElementById('admStudioTinCheck');
@@ -4426,11 +4486,14 @@ function saveStudioTin() {
         </a>
       </div>
 
-      <!-- GOOGLE DRIVE CLIENT ROOT FOLDER LINK -->
-      <div style="margin-top: 10px;">
-        <a id="cdmDriveLink" href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border-color: #3b82f6; color: #1d4ed8; font-size: 11px; padding: 7px;">
-          📂 Open Client's Root Google Drive Hub ↗
+      <!-- GOOGLE DRIVE CLIENT ROOT FOLDER LINK & DIRECT EMAIL -->
+      <div style="margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <a id="cdmDriveLink" href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; border-color: #3b82f6; color: #1d4ed8; font-size: 11px; padding: 7px;">
+          📂 Client Drive Hub ↗
         </a>
+        <button type="button" class="btn sm" onclick="openDirectEmailModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0b1f33; color: #ffffff; font-size: 11px; padding: 7px; border: none;">
+          ✉️ Send Email
+        </button>
       </div>
     </div>
 
@@ -4482,6 +4545,33 @@ function saveStudioTin() {
 
     <div style="display: flex; justify-content: flex-end;">
       <button class="btn sm outline" onclick="closeClientDetailModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECT CLIENT EMAIL COMPOSER MODAL -->
+<div class="modal" id="directEmailModal" onclick="if(event.target === this) closeDirectEmailModal()" style="z-index: 10050;">
+  <div class="modal-box" style="max-width: 540px;">
+    <button class="modal-close" onclick="closeDirectEmailModal()">✕</button>
+    <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #0b1f33;">✉️ Email Client Directly</h3>
+    <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 16px;">
+      Dispatched from <strong>contact@retouchershoaib.com</strong> directly to the client's registered email.
+    </p>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px;">To (Client Email)</label>
+      <input type="email" id="dirEmailTo" readonly style="width: 100%; padding: 9px 12px; background: #f1f5f9; border: 1px solid rgba(11,31,51,0.18); border-radius: 8px; color: #0b1f33; font-size: 13px; font-family: monospace;">
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px;">Subject *</label>
+      <input type="text" id="dirEmailSubject" placeholder="e.g. Update on Your Order - Retoucher Shoaib®" style="width: 100%; padding: 9px 12px; background: #f8faf3; border: 1px solid rgba(11,31,51,0.22); border-radius: 8px; color: #0b1f33; font-size: 13px;">
+    </div>
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px;">Message *</label>
+      <textarea id="dirEmailBody" rows="6" placeholder="Write your message to the client..." style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11,31,51,0.22); border-radius: 8px; color: #0b1f33; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="btn sm outline" onclick="closeDirectEmailModal()">Cancel</button>
+      <button type="button" id="dirEmailSendBtn" class="btn sm" onclick="sendDirectClientEmail()" style="background: #0f8f5c; color: #ffffff; border: 0;">✉️ Send Email →</button>
     </div>
   </div>
 </div>

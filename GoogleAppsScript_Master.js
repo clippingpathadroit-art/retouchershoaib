@@ -230,6 +230,26 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
+    // (A0-B) অ্যাডমিন থেকে সরাসরি ক্লায়েন্টকে ইমেইল পাঠানো (contact@retouchershoaib.com থেকে)
+    if (data.action === "send_direct_client_email") {
+      var toEmail = String(data.to || "").toLowerCase().trim();
+      var emailSub = String(data.subject || "").trim();
+      var emailBody = String(data.body || "").trim();
+      if (!toEmail || toEmail.indexOf("@") === -1 || !emailSub || !emailBody) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Recipient email, subject, and message are required." }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      sendAgencyEmail_({
+        to: toEmail,
+        subject: emailSub,
+        body: emailBody,
+        senderName: "Retoucher Shoaib\u00AE",
+        replyTo: AGENCY_EMAIL
+      });
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", sentTo: toEmail }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     // (A) ক্লায়েন্ট ফোল্ডার তৈরি বা রিটার্ন করা
     if (data.action === "create_client_folder") {
       var email = data.email.toLowerCase().trim();
