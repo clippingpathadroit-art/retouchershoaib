@@ -4249,6 +4249,67 @@ function closeDirectEmailModal() {
   if (dm) { dm.classList.remove('open'); dm.style.display = 'none'; }
 }
 
+function openDeliveryCompletedEmailModal() {
+  const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
+  const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
+  const cleanId = currentAdminModalId ? normalizeNumericId(currentAdminModalId) : '';
+  let ord = null;
+  try {
+    const raw = localStorage.getItem('shoaib_custom_orders');
+    if (raw) {
+      const list = JSON.parse(raw);
+      ord = list.find(o => normalizeNumericId(o.numericId || o.id) === cleanId);
+    }
+  } catch(e) {}
+
+  const projectTitle = (ord && (ord.title || ord.projectTitle)) || 'Your Retouching Project';
+  const serviceName = (ord && ord.service) || 'Commercial Post-Production';
+  const delTarget = cleanId && typeof getOrderDeliveryTarget === 'function' ? (getOrderDeliveryTarget(cleanId) || '') : '';
+  const isR2 = typeof isR2Uri === 'function' ? isR2Uri(delTarget) : String(delTarget).startsWith('r2://');
+  const r2FileName = isR2 && typeof extractR2Key === 'function' ? extractR2Key(delTarget).split('/').pop() : '';
+
+  let downloadSection = '';
+  if (isR2) {
+    downloadSection =
+      'Delivery Mode: Secure Private R2 Master Archive' + (r2FileName ? ' (' + r2FileName + ')' : '') + '\n' +
+      'How to Download:\n' +
+      '1. Sign in to your Client Portal: https://retouchershoaib.com/portal\n' +
+      '2. Open Order #' + cleanId + ' and click "Download Finished Masters (ZIP)".';
+  } else if (delTarget && delTarget.startsWith('http')) {
+    downloadSection =
+      'Delivery Mode: Google Drive Master Folder\n' +
+      'Direct Download Link: ' + delTarget + '\n' +
+      'Client Portal Access: https://retouchershoaib.com/portal';
+  } else {
+    downloadSection =
+      'Client Portal Access: https://retouchershoaib.com/portal\n' +
+      '(Log in to view and download your completed deliverables for Order #' + cleanId + '.)';
+  }
+
+  const toEl = document.getElementById('dirEmailTo');
+  const subEl = document.getElementById('dirEmailSubject');
+  const bodyEl = document.getElementById('dirEmailBody');
+  if (toEl) toEl.value = email;
+  if (subEl) subEl.value = 'Order #' + cleanId + ' Completed & Ready for Download - Retoucher Shoaib®';
+  if (bodyEl) {
+    bodyEl.value =
+      'Dear ' + name + ',\n\n' +
+      'Great news! Your order #' + cleanId + ' (' + projectTitle + ' - ' + serviceName + ') has been completed and passed our final studio quality check.\n\n' +
+      '---------------------------------------------\n' +
+      'DELIVERY & DOWNLOAD ACCESS\n' +
+      '---------------------------------------------\n' +
+      downloadSection + '\n\n' +
+      'Please review the final files and let us know if you need any tweaks or additional deliverables.\n\n' +
+      'Warm regards,\n' +
+      'Shoaib Siddique\n' +
+      'Retoucher Shoaib® | contact@retouchershoaib.com';
+  }
+
+  const dm = document.getElementById('directEmailModal');
+  if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
+  if (bodyEl) bodyEl.focus();
+}
+
 async function sendDirectClientEmail() {
   const to = (document.getElementById('dirEmailTo')?.value || '').trim();
   const subject = (document.getElementById('dirEmailSubject')?.value || '').trim();
@@ -4492,13 +4553,18 @@ function saveStudioTin() {
         </a>
       </div>
 
-      <!-- GOOGLE DRIVE CLIENT ROOT FOLDER LINK & DIRECT EMAIL -->
+      <!-- GOOGLE DRIVE CLIENT ROOT FOLDER LINK & EMAIL ACTIONS -->
       <div style="margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
         <a id="cdmDriveLink" href="https://drive.google.com/drive/folders/1HbpZXTf0jQcDy4VyjRYKUmHyFQ3kHFhc?usp=drive_link" target="_blank" class="btn sm outline" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; border-color: #3b82f6; color: #1d4ed8; font-size: 11px; padding: 7px;">
           📂 Client Drive Hub ↗
         </a>
         <button type="button" class="btn sm" onclick="openDirectEmailModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0b1f33; color: #ffffff; font-size: 11px; padding: 7px; border: none;">
           ✉️ Send Email
+        </button>
+      </div>
+      <div style="margin-top: 8px;">
+        <button type="button" class="btn sm" onclick="openDeliveryCompletedEmailModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0f8f5c; color: #ffffff; font-size: 11px; padding: 8px; border: none;">
+          📦 Prepare Delivery Completed Email (Review &amp; Send)
         </button>
       </div>
     </div>
