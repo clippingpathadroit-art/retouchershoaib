@@ -397,7 +397,7 @@ a { color: inherit; text-decoration: none; }
       </div>
 
       <!-- SELECTED FILE PREVIEW -->
-      <div id="delR2SelectedCard" style="display: none; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+      <div id="delR2SelectedCard" style="display: none; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
           <div style="min-width: 0; flex: 1;">
             <div id="delR2SelectedName" style="font-size: 13px; font-weight: 700; color: #0b1f33; word-break: break-all;">Master.zip</div>
@@ -476,7 +476,7 @@ a { color: inherit; text-decoration: none; }
     </div>
 
     <!-- SYSTEM DEFAULT ENGINE SWITCH -->
-    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
       <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #4c5e70; margin-bottom: 10px;">Default Delivery Engine Preference (1-Click Switch Anytime)</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <button type="button" id="engineBtnR2" onclick="setDefaultDeliveryEngine('r2')" style="text-align: left; padding: 11px 13px; border-radius: 9px; border: 1.5px solid #0f8f5c; background: #ecfdf5; color: #0b1f33; cursor: pointer;">
@@ -498,7 +498,7 @@ a { color: inherit; text-decoration: none; }
     </div>
 
     <!-- USAGE SUMMARY METER -->
-    <div style="background: #161b26; border: 1px solid #334155; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <div>
           <span style="font-size: 20px; font-weight: 800; color: #0b1f33;" id="r2ModalUsedGB">0.00 GB</span>
@@ -528,7 +528,7 @@ a { color: inherit; text-decoration: none; }
     <!-- STORED FILES TABLE -->
     <div style="overflow-x: auto; max-height: 290px; border: 1px solid #1e293b; border-radius: 10px;">
       <table class="orders-table" style="font-size: 12px;">
-        <thead style="background: #161b26; position: sticky; top: 0;">
+        <thead style="background: #ecefe4; position: sticky; top: 0;">
           <tr>
             <th>Order</th>
             <th>Master ZIP File</th>
@@ -561,7 +561,7 @@ a { color: inherit; text-decoration: none; }
       <span class="r2-dot" id="admR2Dot"></span>
       <span id="admR2QuotaLabel">R2: -- / 10 GB</span>
     </button>
-    <button type="button" id="admCloudSyncBtn" class="btn sm" onclick="syncAdminFromCloud()" style="background: #1e293b; color: #38bdf8; border: 1px solid #334155; font-size: 11px; padding: 7px 14px; gap: 6px;">
+    <button type="button" id="admCloudSyncBtn" class="btn sm" onclick="syncAdminFromCloud()" style="background: #ffffff; color: #0b1f33; border: 1px solid rgba(11, 31, 51, 0.22); font-size: 11px; padding: 7px 14px; gap: 6px;">
       ☁️ Sync Cloud Orders
     </button>
     <a href="/portal" target="_blank" class="btn sm outline">View Live Client Portal ↗</a>
@@ -663,44 +663,49 @@ a { color: inherit; text-decoration: none; }
 
   <!-- STUDIO BANK RECEIVING DETAILS REPOSITORY -->
   <div class="section-card">
-    <div class="section-head">
-      <div class="section-title">Verified Receiving Accounts (Active on Invoices)</div>
-      <span class="status-pill delivered">Live on Invoices</span>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; font-size: 13px;">
-      <div style="background: #111; padding: 16px; border-radius: 10px; border: 1px solid var(--line);">
-        <h4 style="color: #60a5fa; margin-bottom: 8px;">🇺🇸 USD (USA Domestic ACH)</h4>
-        <p><strong>Bank:</strong> Community Federal Savings Bank</p>
-        <p><strong>Routing (ACH):</strong> 026073150</p>
-        <p><strong>Account:</strong> 8314244452</p>
-        <p><strong>SWIFT:</strong> CMFGUS33</p>
+    <div class="section-head" style="flex-wrap: wrap; gap: 12px;">
+      <div>
+        <div class="section-title">Verified Receiving Accounts (Active on Invoices)</div>
+        <div style="font-size: 12px; color: var(--mut); margin-top: 2px;">Edit any bank detail, payment link, or add a new gateway and set its display position.</div>
       </div>
-
-      <div style="background: #111; padding: 16px; border-radius: 10px; border: 1px solid var(--line);">
-        <h4 style="color: #065f46; margin-bottom: 8px;">🇪🇺 EUR (SEPA - Europe)</h4>
-        <p><strong>Bank:</strong> Wise Europe SA (Brussels)</p>
-        <p><strong>IBAN:</strong> BE50 9030 5754 7018</p>
-        <p><strong>SWIFT:</strong> TRWIBEB1XXX</p>
-        <p><strong>Coverage:</strong> Germany, Austria, France, EU</p>
-      </div>
-
-      <div style="background: #111; padding: 16px; border-radius: 10px; border: 1px solid var(--line);">
-        <h4 style="color: #f59e0b; margin-bottom: 8px;">🇬🇧 GBP (UK Domestic)</h4>
-        <p><strong>Bank:</strong> Wise Payments Ltd (London)</p>
-        <p><strong>Sort Code:</strong> 23-14-70</p>
-        <p><strong>Account:</strong> 91061342</p>
-        <p><strong>IBAN:</strong> GB45 TRWI 2314 7091 0613 42</p>
-      </div>
-
-      <div style="background: #111; padding: 16px; border-radius: 10px; border: 1px solid var(--line);">
-        <h4 style="color: #ec4899; margin-bottom: 8px;">💳 Card Gateway (Wise Pay)</h4>
-        <p><strong>Direct Link:</strong> <span id="admCardUrlDisplay" style="word-break: break-all; color: #4c5e70;">https://wise.com/pay/me/mdshoaibs</span></p>
-        <p style="margin-top: 8px;"><button class="btn sm outline" onclick="editCardPayUrl()">✏️ Edit Pay Link</button></p>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span class="status-pill delivered">Live on Invoices</span>
+        <button type="button" class="btn sm" onclick="openReceivingAccountModal(-1)" style="background: var(--fg); color: #ffffff;">+ Add Payment Method</button>
       </div>
     </div>
+
+    <div id="receivingAccountsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; font-size: 13px; color: var(--fg);"></div>
   </div>
 </main>
+
+<!-- ADD / EDIT RECEIVING ACCOUNT OR PAYMENT GATEWAY MODAL -->
+<div id="receivingAccountModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="recAccModalTitle">
+  <div class="modal-box" style="max-width: 500px;">
+    <button type="button" class="modal-close" onclick="closeReceivingAccountModal()" aria-label="Close">✕</button>
+    <h3 id="recAccModalTitle" style="font-size: 19px; font-weight: 800; color: #0b1f33; margin-bottom: 4px;">Add Payment Method</h3>
+    <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 18px;">Add bank details or a payment gateway link and choose its position.</p>
+    <input type="hidden" id="recAccIndex" value="-1">
+    <div style="display: grid; grid-template-columns: 1fr 110px; gap: 10px; margin-bottom: 12px;">
+      <div>
+        <label style="display: block; font-size: 12px; font-weight: 700; color: #0b1f33; margin-bottom: 5px;">Account / Gateway Title *</label>
+        <input type="text" id="recAccTitle" placeholder="e.g. 🇺🇸 USD (USA Domestic ACH)" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11,31,51,0.2); border-radius: 8px; color: #0b1f33; font-size: 13px;">
+      </div>
+      <div>
+        <label style="display: block; font-size: 12px; font-weight: 700; color: #0b1f33; margin-bottom: 5px;">Position #</label>
+        <input type="number" id="recAccPos" min="1" value="1" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11,31,51,0.2); border-radius: 8px; color: #0b1f33; font-size: 13px;">
+      </div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 12px; font-weight: 700; color: #0b1f33; margin-bottom: 5px;">Bank Details / Payment Instructions *</label>
+      <textarea id="recAccDetails" rows="5" placeholder="Bank: Wise&#10;Account: 12345678&#10;SWIFT: TRWIBEB1XXX" style="width: 100%; padding: 10px 12px; background: #f8faf3; border: 1px solid rgba(11,31,51,0.2); border-radius: 8px; color: #0b1f33; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
+      <div style="font-size: 11px; color: #4c5e70; margin-top: 4px;">Write one detail per line (e.g. <code>Bank: ...</code>, <code>IBAN: ...</code>, or <code>Direct Link: https://...</code>).</div>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+      <button type="button" class="btn sm outline" onclick="closeReceivingAccountModal()">Cancel</button>
+      <button type="button" class="btn sm" onclick="saveReceivingAccount()" style="background: #0f8f5c; color: #ffffff; border: 0;">✓ Save Payment Method</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // STUDIO DIRECTOR 1-CLICK GOOGLE OAUTH SECURITY GATEWAY
@@ -1774,10 +1779,10 @@ function renderAdminTable() {
 
               ${isPaid ? `
                 <div style="margin-top: 6px;">
-                  <span style="display: inline-block; background: #065f46; color: #34d399; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 11px;">🟢 PAID (${finalTotal.toFixed(2)}) ✓</span>
+                  <span style="display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 11px;">🟢 PAID (${finalTotal.toFixed(2)}) ✓</span>
                   <br>
                   <button type="button" class="btn sm" onclick="revertAdminOrderToUnpaid('${id}')" 
-                          style="font-size: 10px; padding: 2px 7px; margin-top: 4px; background: #27272a; color: #f87171; border: 1px solid #3f3f46; border-radius: 4px;" 
+                          style="font-size: 10px; padding: 2px 7px; margin-top: 4px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px;" 
                           title="Accidentally marked as paid? Revert to UNPAID">
                     ↩️ Mark Unpaid
                   </button>
@@ -1805,7 +1810,7 @@ function renderAdminTable() {
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
               ${!isPaid && claimData && claimData.ref ? `
                 <button class="btn sm" onclick="openPaymentReviewModal('${id}')" 
-                        style="background: #10b981; color: #000; font-weight: 800; font-size: 11px; padding: 5px 9px; border: none; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);" 
+                        style="background: #0f8f5c; color: #ffffff; font-weight: 800; font-size: 11px; padding: 5px 9px; border: none; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);" 
                         title="Client submitted payment reference. Review & Confirm">
                   💳 Review Payment
                 </button>
@@ -3998,17 +4003,194 @@ function approveWisePayment() {
   showAdminToast('No pending payment claims to review.');
 }
 
-function editCardPayUrl() {
-  const current = localStorage.getItem('shoaib_card_pay_url') || 'https://wise.com/pay/me/mdshoaibs';
-  const newUrl = prompt('Enter your Direct Card Payment link (e.g. Wise Pay / Stripe):', current);
-  if (newUrl && newUrl.trim()) {
-    const trimmed = newUrl.trim();
-    localStorage.setItem('shoaib_card_pay_url', trimmed);
-    const display = document.getElementById('admCardUrlDisplay');
-    if (display) display.textContent = trimmed;
-    showAdminToast('✓ Card Payment link updated!');
+const DEFAULT_RECEIVING_ACCOUNTS = [
+  {
+    id: 'usd',
+    title: '🇺🇸 USD (USA Domestic ACH)',
+    accent: '#1d4ed8',
+    lines: [
+      'Bank: Community Federal Savings Bank',
+      'Routing (ACH): 026073150',
+      'Account: 8314244452',
+      'SWIFT: CMFGUS33'
+    ]
+  },
+  {
+    id: 'eur',
+    title: '🇪🇺 EUR (SEPA - Europe)',
+    accent: '#065f46',
+    lines: [
+      'Bank: Wise Europe SA (Brussels)',
+      'IBAN: BE50 9030 5754 7018',
+      'SWIFT: TRWIBEB1XXX',
+      'Coverage: Germany, Austria, France, EU'
+    ]
+  },
+  {
+    id: 'gbp',
+    title: '🇬🇧 GBP (UK Domestic)',
+    accent: '#b45309',
+    lines: [
+      'Bank: Wise Payments Ltd (London)',
+      'Sort Code: 23-14-70',
+      'Account: 91061342',
+      'IBAN: GB45 TRWI 2314 7091 0613 42'
+    ]
+  },
+  {
+    id: 'card',
+    title: '💳 Card Gateway (Wise Pay)',
+    accent: '#be185d',
+    lines: [
+      'Direct Link: ' + (localStorage.getItem('shoaib_card_pay_url') || 'https://wise.com/pay/me/mdshoaibs')
+    ]
+  }
+];
+
+function getReceivingAccounts() {
+  try {
+    const raw = localStorage.getItem('shoaib_receiving_accounts');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch(e) {}
+  return DEFAULT_RECEIVING_ACCOUNTS.map(a => ({ ...a, lines: [...a.lines] }));
+}
+
+function saveReceivingAccountsList(list) {
+  localStorage.setItem('shoaib_receiving_accounts', JSON.stringify(list));
+  const card = list.find(a => a.id === 'card');
+  if (card && Array.isArray(card.lines)) {
+    const linkLine = card.lines.find(l => /https?:\/\//i.test(l));
+    if (linkLine) {
+      const m = linkLine.match(/https?:\/\/\S+/i);
+      if (m) localStorage.setItem('shoaib_card_pay_url', m[0]);
+    }
   }
 }
+
+function renderReceivingAccounts() {
+  const grid = document.getElementById('receivingAccountsGrid');
+  if (!grid) return;
+  const list = getReceivingAccounts();
+  grid.innerHTML = list.map((acc, idx) => {
+    const linesHtml = (acc.lines || []).map(line => {
+      const colonIdx = line.indexOf(':');
+      if (colonIdx > 0 && colonIdx < 28 && !/^https?:/i.test(line)) {
+        const k = escapeHtml(line.slice(0, colonIdx + 1));
+        const v = escapeHtml(line.slice(colonIdx + 1).trim());
+        return `<p style="margin: 0 0 4px; color: #0b1f33; word-break: break-word;"><strong style="color: #0b1f33;">${k}</strong> <span style="color: #4c5e70;">${v}</span></p>`;
+      }
+      return `<p style="margin: 0 0 4px; color: #4c5e70; word-break: break-word;">${escapeHtml(line)}</p>`;
+    }).join('');
+    return `
+      <div style="background: #f8faf3; padding: 16px; border-radius: 12px; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
+            <h4 style="color: ${escapeHtml(acc.accent || '#0b1f33')}; margin: 0; font-size: 14px; font-weight: 800;">${escapeHtml(acc.title)}</h4>
+            <span style="font-size: 10.5px; font-weight: 700; color: #4c5e70; background: #ecefe4; padding: 2px 7px; border-radius: 99px; flex-shrink: 0;">#${idx + 1}</span>
+          </div>
+          ${linesHtml}
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(11, 31, 51, 0.08);">
+          <button type="button" class="btn sm outline" onclick="openReceivingAccountModal(${idx})" style="padding: 4px 10px; font-size: 11px;">✏️ Edit</button>
+          ${idx > 0 ? `<button type="button" class="btn sm outline" onclick="moveReceivingAccount(${idx}, -1)" title="Move left / up" style="padding: 4px 8px; font-size: 11px;">←</button>` : ''}
+          ${idx < list.length - 1 ? `<button type="button" class="btn sm outline" onclick="moveReceivingAccount(${idx}, 1)" title="Move right / down" style="padding: 4px 8px; font-size: 11px;">→</button>` : ''}
+          <button type="button" class="btn sm outline" onclick="deleteReceivingAccount(${idx})" style="padding: 4px 9px; font-size: 11px; color: #dc2626; border-color: rgba(220,38,38,0.3);">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openReceivingAccountModal(idx) {
+  const modal = document.getElementById('receivingAccountModal');
+  const titleEl = document.getElementById('recAccModalTitle');
+  const idxEl = document.getElementById('recAccIndex');
+  const nameEl = document.getElementById('recAccTitle');
+  const posEl = document.getElementById('recAccPos');
+  const detEl = document.getElementById('recAccDetails');
+  const list = getReceivingAccounts();
+
+  if (idx >= 0 && list[idx]) {
+    if (titleEl) titleEl.textContent = 'Edit Payment Method';
+    if (idxEl) idxEl.value = String(idx);
+    if (nameEl) nameEl.value = list[idx].title || '';
+    if (posEl) { posEl.value = String(idx + 1); posEl.max = String(list.length); }
+    if (detEl) detEl.value = (list[idx].lines || []).join('\n');
+  } else {
+    if (titleEl) titleEl.textContent = 'Add New Payment Method';
+    if (idxEl) idxEl.value = '-1';
+    if (nameEl) nameEl.value = '';
+    if (posEl) { posEl.value = '1'; posEl.max = String(list.length + 1); }
+    if (detEl) detEl.value = '';
+  }
+  if (modal) modal.classList.add('open');
+}
+
+function closeReceivingAccountModal() {
+  document.getElementById('receivingAccountModal')?.classList.remove('open');
+}
+
+function saveReceivingAccount() {
+  const idx = parseInt(document.getElementById('recAccIndex')?.value || '-1', 10);
+  const title = (document.getElementById('recAccTitle')?.value || '').trim();
+  const detailsRaw = (document.getElementById('recAccDetails')?.value || '').trim();
+  const desiredPos = Math.max(1, parseInt(document.getElementById('recAccPos')?.value || '1', 10) || 1);
+
+  if (!title || !detailsRaw) {
+    showAdminToast('⚠️ Please enter both a title and payment details.');
+    return;
+  }
+
+  const lines = detailsRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const list = getReceivingAccounts();
+  let item;
+  if (idx >= 0 && list[idx]) {
+    item = { ...list[idx], title, lines };
+    list.splice(idx, 1);
+  } else {
+    item = { id: 'custom_' + Date.now(), title, accent: '#0b1f33', lines };
+  }
+  const targetIndex = Math.min(desiredPos - 1, list.length);
+  list.splice(targetIndex, 0, item);
+  saveReceivingAccountsList(list);
+  renderReceivingAccounts();
+  closeReceivingAccountModal();
+  showAdminToast('✓ Receiving account saved at position #' + (targetIndex + 1) + '!');
+}
+
+function moveReceivingAccount(idx, delta) {
+  const list = getReceivingAccounts();
+  const next = idx + delta;
+  if (next < 0 || next >= list.length) return;
+  const [item] = list.splice(idx, 1);
+  list.splice(next, 0, item);
+  saveReceivingAccountsList(list);
+  renderReceivingAccounts();
+}
+
+function deleteReceivingAccount(idx) {
+  const list = getReceivingAccounts();
+  if (!list[idx]) return;
+  if (list.length <= 1) {
+    showAdminToast('⚠️ Keep at least one receiving account.');
+    return;
+  }
+  if (!confirm('Remove "' + list[idx].title + '" from Verified Receiving Accounts?')) return;
+  list.splice(idx, 1);
+  saveReceivingAccountsList(list);
+  renderReceivingAccounts();
+  showAdminToast('✓ Payment method removed.');
+}
+
+function editCardPayUrl() {
+  const list = getReceivingAccounts();
+  const idx = list.findIndex(a => a.id === 'card');
+  openReceivingAccountModal(idx >= 0 ? idx : 0);
+}
+
+renderReceivingAccounts();
 
 function closeAdminTinModal() {
   const m = document.getElementById('adminTinModal');
@@ -4051,7 +4233,7 @@ function saveStudioTin() {
       Your Client Portal sends orders and registrations directly to your Google Drive root folder. To enable live 2-way sync with this Admin Console, your Google Apps Script needs to be running the latest database code.
     </p>
 
-    <div style="background: #1e293b; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
       <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 6px;">Live Connection Status:</div>
       <div id="appsScriptTestResult" style="font-size: 13px; margin-bottom: 10px;">
         <span style="color: #f59e0b;">Pending Verification</span>
@@ -4166,7 +4348,7 @@ function saveStudioTin() {
       <input type="text" id="admStudioTinInput" placeholder="e.g. BD-TIN: 8492019381 or VAT: 123456789" style="width: 100%; padding: 10px; background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.22); color: #0b1f33; border-radius: 6px;">
     </div>
 
-    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; margin-bottom: 20px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 8px; padding: 14px; margin-bottom: 20px;">
       <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0b1f33; cursor: pointer;">
         <input type="checkbox" id="admStudioTinCheck" style="width: 18px; height: 18px; accent-color: #10b981;">
         <span><strong>Show Studio TIN on this Order's Invoice</strong> (Uncheck to completely hide / vanish)</span>
@@ -4194,7 +4376,7 @@ function saveStudioTin() {
     </p>
 
     <!-- CLIENT CORE CREDENTIALS -->
-    <div style="background: #161616; border: 1px solid #333; border-radius: 10px; padding: 16px; margin-bottom: 14px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 10px; padding: 16px; margin-bottom: 14px;">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
         <div>
           <div style="font-size: 11px; text-transform: uppercase; color: #777;">Client Full Name</div>
@@ -4220,7 +4402,7 @@ function saveStudioTin() {
       </div>
 
       <!-- WHATSAPP DIRECT CHAT BUTTON -->
-      <div id="cdmWhatsAppRow" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: #064e3b; border: 1px solid #059669; padding: 8px 12px; border-radius: 8px;">
+      <div id="cdmWhatsAppRow" style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 8px 12px; border-radius: 8px;">
         <div>
           <div style="font-size: 10px; text-transform: uppercase; color: #a7f3d0; font-weight: 700;">Direct WhatsApp / Phone:</div>
           <span style="font-size: 13px; color: #0b1f33; font-weight: 800;" id="cdmPhone">+1 (212) 555-0199</span>
@@ -4250,7 +4432,7 @@ function saveStudioTin() {
 
     <!-- STUDIO TIN TOGGLE & EXTRA FEE ACTIONS -->
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-      <div style="background: #161616; border: 1px solid #333; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
         <div style="font-size: 11px; color: #888; margin-bottom: 4px;">Studio Official TIN:</div>
         <div style="font-size: 12px; font-weight: 700; color: #0b1f33; margin-bottom: 6px;">8249-1092-4819</div>
         <button type="button" class="btn sm outline" id="cdmTinToggleBtn" onclick="toggleStudioTinInModal()" style="font-size: 10px; padding: 4px 8px;">
@@ -4258,7 +4440,7 @@ function saveStudioTin() {
         </button>
       </div>
 
-      <div style="background: #161616; border: 1px solid #333; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;">
         <div style="font-size: 11px; color: #888; margin-bottom: 4px;">Additional Revision Fee:</div>
         <div style="font-size: 12px; font-weight: 700; color: #f59e0b; margin-bottom: 6px;">Add stacks / revisions</div>
         <button type="button" class="btn sm" onclick="openExtraFeeFromModal()" style="background: #f59e0b; color: #000; font-weight: 700; border: none; font-size: 10px; padding: 4px 8px;">
@@ -4373,7 +4555,7 @@ function saveStudioTin() {
       Verify the client's bank or Wise transfer reference before issuing the official paid receipt.
     </p>
 
-    <div style="background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 22px;">
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; border-radius: 10px; padding: 18px; margin-bottom: 22px;">
       <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px;">
         <span style="color: #4c5e70;">Order ID:</span>
         <strong id="admRevOrderId" style="color: #0b1f33; font-family: monospace;">-</strong>
@@ -4397,7 +4579,7 @@ function saveStudioTin() {
     </div>
 
     <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-      <button type="button" class="btn sm" onclick="rejectPaymentClaimFromModal()" style="background: #27272a; color: #f87171; border: 1px solid #3f3f46;">
+      <button type="button" class="btn sm" onclick="rejectPaymentClaimFromModal()" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;">
         ✕ Reject / Reset Claim
       </button>
       <button type="button" class="btn green sm" onclick="confirmPaymentFromModal()" style="font-weight: 800; padding: 10px 18px;">
