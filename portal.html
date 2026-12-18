@@ -1212,10 +1212,7 @@ body {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
-  #invAcceptedPaymentsPrintGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
+
 }
 
 /* INVOICES LIST VIEW TABLE (USER SPECIFICATION) */
@@ -2447,14 +2444,6 @@ body {
                     <span style="color: #ff4d00;" id="invTotalPayableDisplay">$490.00 USD</span>
                   </div>
                 </div>
-              </div>
-
-              <!-- ACCEPTED RECEIVING ACCOUNTS SUMMARY (INCLUDED ON PRINT / PDF) -->
-              <div id="invAcceptedPaymentsPrintBox" style="margin-top: 14px; padding: 14px 16px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px;">
-                <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 10px;">
-                  Accepted Payment Methods &amp; Receiving Details
-                </div>
-                <div id="invAcceptedPaymentsPrintGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-size: 11.5px; color: #0f172a;"></div>
               </div>
 
               <!-- OFFICIAL PAID RECEIPT NOTICE (SHOWN WHEN INVOICE IS SETTLED) -->
