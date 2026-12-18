@@ -446,8 +446,12 @@ function doPost(e) {
       
       var orderUrl = orderFolder.getUrl();
 
-      // অর্ডার অবজেক্ট ক্লাউড ডাটাবেজে পার্মানেন্টলি সেভ করা
+      // ক্লায়েন্টের দেওয়া ক্লাউড / WeTransfer লিংক সংরক্ষণ করা (ওভাররাইট না করে)
       var orderObj = data.orderData || {};
+      var clientLink = String(data.clientDriveLink || orderObj.clientDriveLink || orderObj.rawDrive || orderObj.drive || "").trim();
+      if (clientLink && clientLink.indexOf("r2://") === 0) clientLink = "";
+
+      // অর্ডার অবজেক্ট ক্লাউড ডাটাবেজে পার্মানেন্টলি সেভ করা
       orderObj.id = "#" + orderId;
       orderObj.numericId = orderId;
       if (!orderObj.title) orderObj.title = data.projectTitle || "Commercial Project";
@@ -461,8 +465,10 @@ function doPost(e) {
       if (!orderObj.status) orderObj.status = "pending";
       if (!orderObj.instructions) orderObj.instructions = data.instructions || "";
       if (!orderObj.createdAt) orderObj.createdAt = Utilities.formatDate(new Date(), "GMT", "MMM dd, yyyy");
-      orderObj.drive = orderUrl;
-      orderObj.rawDrive = orderUrl;
+      orderObj.clientDriveLink = clientLink;
+      orderObj.orderFolderUrl = orderUrl;
+      orderObj.drive = clientLink || orderUrl;
+      orderObj.rawDrive = clientLink || orderUrl;
       orderObj.deliveryMode = "drive";
       orderObj.orderFolder = "Order #" + orderId;
 
@@ -508,7 +514,11 @@ function doPost(e) {
           "=============================================\n" +
           (data.instructions || "No custom brief provided.") + "\n\n" +
           "=============================================\n" +
-          "GOOGLE DRIVE ORDER FOLDER\n" +
+          "CLIENT PROVIDED CLOUD / TRANSFER LINK\n" +
+          "=============================================\n" +
+          (clientLink || "None provided (files uploaded directly to Drive folder below)") + "\n\n" +
+          "=============================================\n" +
+          "GOOGLE DRIVE ORDER FOLDER (DIRECT UPLOADS)\n" +
           "=============================================\n" +
           orderUrl + "\n\n" +
           "Open Studio Admin Console:\n" +

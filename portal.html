@@ -2895,8 +2895,11 @@ body {
                     <path d="M12 21v-8M9 15.5l3-3 3 3"/>
                   </svg>
                   <strong id="ordDropTitle" style="color: #0b6e4b; font-size: 16px; display: block; margin-bottom: 4px;">Drop RAW, PSD or TIFF files here</strong>
-                  <small style="color: #64748b; font-size: 12.5px;">or click to browse from your computer</small>
+                  <small style="color: #64748b; font-size: 12.5px;">or click to browse (up to 45 MB per file &bull; no limit on number of files)</small>
                 </div>
+
+                <!-- OVERSIZED FILE WARNING (>45MB PER FILE) -->
+                <div id="uploadSizeWarning" role="alert" style="display: none; margin-top: 12px; padding: 12px 14px; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 10px; color: #92400e; font-size: 12.5px; line-height: 1.5;"></div>
 
                 <!-- QUEUED FILES LIST -->
                 <div id="driveFilesListPreview" style="margin-top: 14px; display: none;">
@@ -6002,6 +6005,7 @@ async function handleNewOrderSubmit(e) {
     orderFolder: 'Order #' + idStr,
     rawDrive: drive || (clientEmail ? localStorage.getItem('shoaib_client_drive_' + clientEmail) : '') || '',
     drive: drive || (clientEmail ? localStorage.getItem('shoaib_client_drive_' + clientEmail) : '') || '',
+    clientDriveLink: drive || '',
     instructions: notes,
     uploadedFiles: driveUploadedQueue.map(f => ({ name: f.name, size: f.size })),
     fileCount: driveUploadedQueue.length,
@@ -6024,6 +6028,7 @@ async function handleNewOrderSubmit(e) {
     deadline: durationHours + ' Hours Express SLA',
     price: budgetFormatted,
     instructions: notes,
+    clientDriveLink: drive || '',
     orderData: newOrder
   };
 
@@ -6048,12 +6053,16 @@ async function handleNewOrderSubmit(e) {
   const orderFolderUrl = folderResult?.orderFolderUrl || folderResult?.folderUrl;
 
   if (orderFolderUrl) {
-    newOrder.drive = orderFolderUrl;
-    newOrder.rawDrive = orderFolderUrl;
-    localStorage.setItem('shoaib_raw_drive_' + idStr, orderFolderUrl);
+    newOrder.orderFolderUrl = orderFolderUrl;
+    if (!drive) {
+      newOrder.drive = orderFolderUrl;
+      newOrder.rawDrive = orderFolderUrl;
+    }
+    localStorage.setItem('shoaib_raw_drive_' + idStr, drive || orderFolderUrl);
   }
 
   // Upload files sequentially with real-time modal progress
+  let failedUploads = [];
   if (hasFiles && orderFolderId) {
     let uploadedCount = 0;
     const totalFiles = filesToUpload.length;
@@ -6072,22 +6081,35 @@ async function handleNewOrderSubmit(e) {
       const result = await uploadFileToOrderDrive(orderFolderId, f);
       if (result && result.status === 'success') {
         uploadedCount++;
+      } else {
+        failedUploads.push(f.name);
       }
     }
 
-    updateOrderUploadProgress(
-      100,
-      '✓ Upload Completed Successfully!',
-      `All ${uploadedCount} master file(s) are safely secured in your project folder.`
-    );
+    if (failedUploads.length === 0) {
+      updateOrderUploadProgress(
+        100,
+        '✓ Upload Completed Successfully!',
+        `All ${uploadedCount} master file(s) are safely secured in your project folder.`
+      );
+    } else {
+      updateOrderUploadProgress(
+        95,
+        `⚠️ ${uploadedCount} of ${totalFiles} File(s) Uploaded`,
+        `Could not upload: ${failedUploads.slice(0, 3).join(', ')}. Please share large files via WeTransfer or Google Drive.`
+      );
+    }
 
     window.onbeforeunload = null;
-    await new Promise(r => setTimeout(r, 1000));
+    await new Promise(r => setTimeout(r, failedUploads.length === 0 ? 1000 : 1800));
     hideOrderUploadProgressModal();
+    if (failedUploads.length > 0) {
+      showAuthToast('⚠️ Some files failed to upload (' + failedUploads.join(', ') + '). Please use WeTransfer or Google Drive and paste the link.');
+    }
   } else if (hasFiles && !orderFolderId) {
     window.onbeforeunload = null;
     hideOrderUploadProgressModal();
-    showAuthToast('⚠️ Order registered. You can also drop files directly into your Drive folder.');
+    showAuthToast('⚠️ Order saved, but direct upload storage could not be reached. Please paste a Google Drive or WeTransfer link if files are not uploaded.');
   }
 
   // Persist to localStorage
@@ -6139,13 +6161,47 @@ function handleDriveFileSelect(e) {
   addFilesToDriveQueue(files);
 }
 
+const MAX_DIRECT_FILE_BYTES = 45 * 1024 * 1024;
+
 function addFilesToDriveQueue(files) {
+  const oversized = [];
+  const warnBox = document.getElementById('uploadSizeWarning');
+  const uploadErr = document.getElementById('uploadErrorText');
+  if (uploadErr) uploadErr.style.display = 'none';
+
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
+    if (file.size > MAX_DIRECT_FILE_BYTES) {
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      oversized.push(`${file.name} (${mb} MB)`);
+      continue;
+    }
     if (!driveUploadedQueue.some(f => f.name === file.name && f.size === file.size)) {
       driveUploadedQueue.push(file);
     }
   }
+
+  if (oversized.length > 0) {
+    const safeList = oversized.map(s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join(', ');
+    if (warnBox) {
+      warnBox.innerHTML = `<strong>⚠️ File exceeds 45 MB direct upload limit:</strong> ${safeList}.<br>Please upload files larger than 45 MB to <strong>WeTransfer</strong>, <strong>Google Drive</strong>, <strong>Dropbox</strong>, or another transfer service and paste the shareable link in the <strong>Cloud storage link</strong> field below.`;
+      warnBox.style.display = 'block';
+    }
+    const linkInput = document.getElementById('ordDriveLink');
+    if (linkInput) {
+      linkInput.style.borderColor = '#f59e0b';
+      linkInput.focus();
+    }
+    showAuthToast('⚠️ Files over 45 MB cannot upload directly. Please use WeTransfer or Google Drive and paste the link below.');
+  } else if (warnBox) {
+    warnBox.style.display = 'none';
+    warnBox.innerHTML = '';
+    const linkInput = document.getElementById('ordDriveLink');
+    if (linkInput) linkInput.style.borderColor = '#9fd8c0';
+  }
+
+  const fileInput = document.getElementById('fileUploadInput');
+  if (fileInput) fileInput.value = '';
   updateDriveQueueUI();
   if (typeof updateOrderSummary === "function") updateOrderSummary();
 }
@@ -6203,6 +6259,10 @@ function clearDriveQueue() {
   driveUploadedQueue = [];
   const fileInput = document.getElementById('fileUploadInput');
   if (fileInput) fileInput.value = '';
+  const warnBox = document.getElementById('uploadSizeWarning');
+  if (warnBox) { warnBox.style.display = 'none'; warnBox.innerHTML = ''; }
+  const linkInput = document.getElementById('ordDriveLink');
+  if (linkInput) linkInput.style.borderColor = '#9fd8c0';
   updateDriveQueueUI();
   if (typeof updateOrderSummary === "function") updateOrderSummary();
 }
@@ -7107,6 +7167,7 @@ async function uploadFileToOrderDrive(orderFolderId, file) {
 
         const res = await fetch(GOOGLE_DRIVE_WEBHOOK_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'upload_file_to_order',
@@ -7116,7 +7177,11 @@ async function uploadFileToOrderDrive(orderFolderId, file) {
             base64: base64
           })
         });
-        const resp = await res.json();
+        if (!res.ok) {
+          console.warn('Upload HTTP error for ' + file.name + ':', res.status);
+          return resolve({ status: 'error', code: res.status });
+        }
+        const resp = await res.json().catch(() => null);
         resolve(resp);
       } catch(e) {
         console.warn('File upload failed for ' + file.name + ':', e);
