@@ -6176,6 +6176,7 @@ async function handleNewOrderSubmit(e) {
     instructions: notes,
     uploadedFiles: driveUploadedQueue.map(f => ({ name: f.name, size: f.size })),
     fileCount: driveUploadedQueue.length,
+    _localCreatedAt: Date.now(),
     createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
   };
 
@@ -7667,6 +7668,7 @@ function finalizeAuthenticatedClientWorkspace(profileObj, toastMsg) {
   try { renderActiveOrdersPipeline(); } catch(e) {}
   try { renderInvoicesList(); } catch(e) {}
   try { loadInvoiceDetails(); } catch(e) {}
+  try { if (typeof syncPortalFromCloud === 'function') syncPortalFromCloud(); } catch(e) {}
 
   showAuthToast(toastMsg);
   triggerCreateClientDriveFolder(safeProfile.email);
@@ -8442,14 +8444,22 @@ async function syncPortalFromCloud() {
         let localOrders = raw ? JSON.parse(raw) : [];
         const orderMap = {};
 
-        // Retain all valid local orders that are not marked deleted
+        // Retain only valid local orders that exist in cloud (or were just submitted < 60s ago) and are not deleted
         localOrders.forEach(o => {
           if (!o) return;
           const num = normalizeNumericId(o.numericId || o.id);
           const isDeleted = localStorage.getItem('shoaib_deleted_' + num) === '1' ||
                             localStorage.getItem('shoaib_deleted_RS-2026-' + num) === '1' ||
-                            (data.deletedOrders && (data.deletedOrders[num] || data.deletedOrders['RS-2026-' + num]));
-          if (!num || isDeleted) return;
+                            (data.deletedOrders && (data.deletedOrders[num] || data.deletedOrders['#' + num] || data.deletedOrders['RS-2026-' + num] || data.deletedOrders['#RS-2026-' + num]));
+          const justCreated = o._localCreatedAt && (Date.now() - Number(o._localCreatedAt) < 60000);
+          if (!num || isDeleted || (!cloudIdSet.has(num) && !justCreated)) {
+            if (num) {
+              localStorage.setItem('shoaib_deleted_' + num, '1');
+              delete ORDERS[num];
+              delete ORDERS['RS-2026-' + num];
+            }
+            return;
+          }
 
           o.numericId = num;
           o.id = '#' + num;
