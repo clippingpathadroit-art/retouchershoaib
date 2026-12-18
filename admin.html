@@ -4236,6 +4236,8 @@ function openDirectEmailModal() {
   const toEl = document.getElementById('dirEmailTo');
   const subEl = document.getElementById('dirEmailSubject');
   const bodyEl = document.getElementById('dirEmailBody');
+  const statusEl = document.getElementById('dirEmailLinkStatus');
+  if (statusEl) { statusEl.style.display = 'none'; statusEl.innerHTML = ''; }
   if (toEl) toEl.value = email;
   if (subEl) subEl.value = ordId ? ('Regarding Your Order ' + ordId + ' - Retoucher Shoaib®') : 'Message from Retoucher Shoaib®';
   if (bodyEl) bodyEl.value = 'Dear ' + name + ',\n\n\n\nWarm regards,\nShoaib Siddique\nRetoucher Shoaib® | contact@retouchershoaib.com';
@@ -4264,28 +4266,54 @@ async function openDeliveryCompletedEmailModal() {
 
   const projectTitle = (ord && (ord.title || ord.projectTitle)) || 'Your Retouching Project';
   const serviceName = (ord && ord.service) || 'Commercial Post-Production';
-  const delTarget = cleanId && typeof getOrderDeliveryTarget === 'function' ? (getOrderDeliveryTarget(cleanId) || '') : '';
+  const toEl = document.getElementById('dirEmailTo');
+  const subEl = document.getElementById('dirEmailSubject');
+  const bodyEl = document.getElementById('dirEmailBody');
+  const statusEl = document.getElementById('dirEmailLinkStatus');
+  const dm = document.getElementById('directEmailModal');
+
+  if (toEl) toEl.value = email;
+  if (subEl) subEl.value = 'Order #' + cleanId + ' Completed & Ready for Download - Retoucher Shoaib®';
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.style.background = '#f1f5f9';
+    statusEl.style.border = '1px solid #cbd5e1';
+    statusEl.style.color = '#334155';
+    statusEl.textContent = '⏳ Checking delivery link for Order #' + cleanId + '...';
+  }
+  if (bodyEl) bodyEl.value = 'Preparing your delivery email...';
+  if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
+
+  const delTarget = (cleanId && typeof getOrderDeliveryTarget === 'function' ? (getOrderDeliveryTarget(cleanId) || '') : '')
+    || localStorage.getItem('shoaib_del_url_' + cleanId)
+    || localStorage.getItem('shoaib_del_url_RS-2026-' + cleanId)
+    || (ord && ord.drive)
+    || '';
   const isR2 = typeof isR2Uri === 'function' ? isR2Uri(delTarget) : String(delTarget).startsWith('r2://');
 
   let directDownloadUrl = '';
+  let linkNotice = '';
+  let noticeType = 'ok';
+
   if (isR2) {
     const r2Key = typeof extractR2Key === 'function' ? extractR2Key(delTarget) : String(delTarget).replace(/^r2:\/\//, '');
     if (!getAdminApiToken()) {
-      showAdminToast('⚠️ Please sign in via R2 Director Google first so a direct download link can be generated.');
-      return;
-    }
-    showAdminToast('⏳ Generating direct download link...');
-    try {
-      const res = await postR2Action('sign-download', { key: r2Key, orderId: cleanId, ttlSeconds: 604800 });
-      if (res && res.downloadUrl) {
-        directDownloadUrl = res.downloadUrl;
-      } else {
-        showAdminToast('⚠️ Could not generate R2 download link. Please make sure the ZIP is uploaded.');
-        return;
+      noticeType = 'warn';
+      linkNotice = '⚠️ R2 Director Google session is not active on this tab — sign in via R2 Storage modal to generate a direct ZIP link, or paste a link manually below.';
+    } else {
+      try {
+        const res = await postR2Action('sign-download', { key: r2Key, orderId: cleanId, ttlSeconds: 604800 });
+        if (res && res.downloadUrl) {
+          directDownloadUrl = res.downloadUrl;
+          linkNotice = '✓ Direct 7-day download link generated for your uploaded ZIP (' + (res.fileName || r2Key.split('/').pop()) + '). Review & edit below before sending.';
+        } else {
+          noticeType = 'warn';
+          linkNotice = '⚠️ Could not generate R2 download link (ZIP may not be uploaded yet). Using Portal link fallback.';
+        }
+      } catch (err) {
+        noticeType = 'warn';
+        linkNotice = '⚠️ R2 link error: ' + (err.message || 'Sign-download failed') + '. Using Portal link fallback.';
       }
-    } catch (err) {
-      showAdminToast('⚠️ ' + (err.message || 'R2 download link generation failed.'));
-      return;
     }
   } else {
     const candidateLinks = [
@@ -4294,28 +4322,36 @@ async function openDeliveryCompletedEmailModal() {
       ord && ord.drive,
       ord && ord.rawDrive,
       localStorage.getItem('shoaib_del_url_' + cleanId),
+      localStorage.getItem('shoaib_del_url_RS-2026-' + cleanId),
       localStorage.getItem('shoaib_raw_drive_' + cleanId)
     ];
     directDownloadUrl = candidateLinks.find(u => typeof u === 'string' && u.trim().startsWith('http')) || '';
+    if (directDownloadUrl) {
+      linkNotice = '✓ Order folder download link attached. Review & edit below before clicking Send Email.';
+    } else {
+      noticeType = 'warn';
+      linkNotice = '⚠️ No uploaded ZIP or Drive folder link found for Order #' + cleanId + ' yet. Using Client Portal link.';
+    }
   }
 
-  let downloadBlock = '';
-  if (directDownloadUrl) {
-    downloadBlock =
-      'Download Your Completed Files:\n' +
-      directDownloadUrl + '\n\n' +
-      'Client Portal (Orders & Invoices): https://retouchershoaib.com/portal';
-  } else {
-    downloadBlock =
-      'Download Your Completed Files via Client Portal:\n' +
-      'https://retouchershoaib.com/portal';
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    if (noticeType === 'ok') {
+      statusEl.style.background = '#ecfdf5';
+      statusEl.style.border = '1px solid #86efac';
+      statusEl.style.color = '#065f46';
+    } else {
+      statusEl.style.background = '#fffbeb';
+      statusEl.style.border = '1px solid #fcd34d';
+      statusEl.style.color = '#92400e';
+    }
+    statusEl.textContent = linkNotice;
   }
 
-  const toEl = document.getElementById('dirEmailTo');
-  const subEl = document.getElementById('dirEmailSubject');
-  const bodyEl = document.getElementById('dirEmailBody');
-  if (toEl) toEl.value = email;
-  if (subEl) subEl.value = 'Order #' + cleanId + ' Completed & Ready for Download - Retoucher Shoaib®';
+  const downloadBlock = directDownloadUrl
+    ? ('Download Your Completed Files:\n' + directDownloadUrl + '\n\nClient Portal (Orders & Invoices): https://retouchershoaib.com/portal')
+    : ('Download Your Completed Files via Client Portal:\nhttps://retouchershoaib.com/portal');
+
   if (bodyEl) {
     bodyEl.value =
       'Dear ' + name + ',\n\n' +
@@ -4328,11 +4364,8 @@ async function openDeliveryCompletedEmailModal() {
       'Warm regards,\n' +
       'Shoaib Siddique\n' +
       'Retoucher Shoaib® | contact@retouchershoaib.com';
+    bodyEl.focus();
   }
-
-  const dm = document.getElementById('directEmailModal');
-  if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
-  if (bodyEl) bodyEl.focus();
 }
 
 async function sendDirectClientEmail() {
@@ -4651,9 +4684,10 @@ function saveStudioTin() {
   <div class="modal-box" style="max-width: 540px;">
     <button class="modal-close" onclick="closeDirectEmailModal()">✕</button>
     <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 4px; color: #0b1f33;">✉️ Email Client Directly</h3>
-    <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 16px;">
+    <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 12px;">
       Dispatched from <strong>contact@retouchershoaib.com</strong> directly to the client's registered email.
     </p>
+    <div id="dirEmailLinkStatus" style="display: none; margin-bottom: 12px; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; line-height: 1.4;"></div>
     <div style="margin-bottom: 12px;">
       <label style="display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px;">To (Client Email)</label>
       <input type="email" id="dirEmailTo" readonly style="width: 100%; padding: 9px 12px; background: #f1f5f9; border: 1px solid rgba(11,31,51,0.18); border-radius: 8px; color: #0b1f33; font-size: 13px; font-family: monospace;">
