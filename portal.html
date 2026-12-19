@@ -5901,6 +5901,11 @@ function renderClientReceivingAccounts() {
     });
     orderedNodes.forEach(node => tabsWrap.appendChild(node));
   }
+
+  // Preserve currently active currency tab & bank panel across re-renders
+  if (typeof activeSelectedCurrency === 'string' && activeSelectedCurrency && typeof switchCurrency === 'function') {
+    switchCurrency(activeSelectedCurrency);
+  }
 }
 
 function switchCurrency(curr, btn) {
@@ -5912,7 +5917,10 @@ function switchCurrency(curr, btn) {
   if (btn) {
     btn.classList.add('active');
   } else {
-    const targetBtn = document.getElementById('currBtn' + (curr || 'usd').toUpperCase());
+    const targetBtnId = String(curr || '').startsWith('custom:')
+      ? 'currBtnCUSTOM_' + String(curr).slice(7).replace(/[^a-zA-Z0-9_-]/g, '')
+      : 'currBtn' + (curr || 'usd').toUpperCase();
+    const targetBtn = document.getElementById(targetBtnId);
     if (targetBtn) targetBtn.classList.add('active');
   }
 
@@ -8507,11 +8515,15 @@ async function syncPortalFromCloud() {
         try {
           const prevAcc = localStorage.getItem('shoaib_receiving_accounts') || '';
           const nextAcc = JSON.stringify(data.receivingAccounts);
+          const customPanelsWrap = document.getElementById('customPaymentBankPanels');
+          const needsInitialRender = !customPanelsWrap || customPanelsWrap.children.length === 0;
           if (prevAcc !== nextAcc) {
             localStorage.setItem('shoaib_receiving_accounts', nextAcc);
             changed = true;
           }
-          if (typeof renderClientReceivingAccounts === 'function') renderClientReceivingAccounts();
+          if ((prevAcc !== nextAcc || needsInitialRender) && typeof renderClientReceivingAccounts === 'function') {
+            renderClientReceivingAccounts();
+          }
         } catch (eAcc) {}
       }
 
