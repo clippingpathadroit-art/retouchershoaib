@@ -4014,44 +4014,68 @@ function approveWisePayment() {
 
 const DEFAULT_RECEIVING_ACCOUNTS = [
   {
-    id: 'usd',
-    title: '🇺🇸 USD (USA Domestic ACH)',
-    accent: '#1d4ed8',
-    lines: [
-      'Bank: Community Federal Savings Bank',
-      'Routing (ACH): 026073150',
-      'Account: 8314244452',
-      'SWIFT: CMFGUS33'
+    "id": "usd",
+    "title": "🇺🇸 USD (USA Domestic ACH)",
+    "accent": "#1d4ed8",
+    "lines": [
+      "Send money to:",
+      "Name: MD Shoaib Siddique",
+      "From the US (domestic):",
+      "Account type: Checking",
+      "Routing number (for wire and ACH): 026073150",
+      "Account number: 8314244452",
+      "From outside the US (Swift):",
+      "Swift/BIC: CMFGUS33"
     ]
   },
   {
-    id: 'eur',
-    title: '🇪🇺 EUR (SEPA - Europe)',
-    accent: '#065f46',
-    lines: [
-      'Bank: Wise Europe SA (Brussels)',
-      'IBAN: BE50 9030 5754 7018',
-      'SWIFT: TRWIBEB1XXX',
-      'Coverage: Germany, Austria, France, EU'
+    "id": "eur",
+    "title": "🇪🇺 EUR (SEPA - Europe)",
+    "accent": "#065f46",
+    "lines": [
+      "Send money to:",
+      "Name: MD Shoaib Siddique",
+      "From SEPA (domestic):",
+      "IBAN: BE50 9030 5754 7018",
+      "From outside SEPA (Swift):",
+      "Swift/BIC: TRWIBEB1XXX"
     ]
   },
   {
-    id: 'gbp',
-    title: '🇬🇧 GBP (UK Domestic)',
-    accent: '#b45309',
-    lines: [
-      'Bank: Wise Payments Ltd (London)',
-      'Sort Code: 23-14-70',
-      'Account: 91061342',
-      'IBAN: GB45 TRWI 2314 7091 0613 42'
+    "id": "gbp",
+    "title": "🇬🇧 GBP (UK Domestic)",
+    "accent": "#b45309",
+    "lines": [
+      "Send money to:",
+      "Name: MD Shoaib Siddique",
+      "From the UK (domestic):",
+      "Account number: 91061342",
+      "Sort code: 23-14-70",
+      "From outside the UK (Swift):",
+      "IBAN: GB45 TRWI 2314 7091 0613 42",
+      "Swift/BIC: TRWIGB2LXXX"
     ]
   },
   {
-    id: 'card',
-    title: '💳 Card Gateway (Wise Pay)',
-    accent: '#be185d',
-    lines: [
-      'Direct Link: ' + (localStorage.getItem('shoaib_card_pay_url') || 'https://wise.com/pay/me/mdshoaibs')
+    "id": "aud",
+    "title": "🇦🇺 AUD (Australia Domestic)",
+    "accent": "#0b1f33",
+    "lines": [
+      "Send money to:",
+      "Name: MD Shoaib Siddique",
+      "From Australia (domestic):",
+      "BSB code: 774-001",
+      "Account number: 255465711",
+      "From outside Australia (Swift):",
+      "Swift/BIC: TRWIAUS1XXX"
+    ]
+  },
+  {
+    "id": "card",
+    "title": "💳 Card Gateway (Wise Pay)",
+    "accent": "#be185d",
+    "lines": [
+      "Direct Link: https://wise.com/pay/me/mdshoaibs"
     ]
   }
 ];
@@ -4093,13 +4117,18 @@ function renderReceivingAccounts() {
   const list = getReceivingAccounts();
   grid.innerHTML = list.map((acc, idx) => {
     const linesHtml = (acc.lines || []).map(line => {
-      const colonIdx = line.indexOf(':');
-      if (colonIdx > 0 && colonIdx < 28 && !/^https?:/i.test(line)) {
-        const k = escapeHtml(line.slice(0, colonIdx + 1));
-        const v = escapeHtml(line.slice(colonIdx + 1).trim());
-        return `<p style="margin: 0 0 4px; color: #0b1f33; word-break: break-word;"><strong style="color: #0b1f33;">${k}</strong> <span style="color: #4c5e70;">${v}</span></p>`;
+      const cleanLine = String(line || '').trim();
+      if (!cleanLine) return '';
+      const colonIdx = cleanLine.indexOf(':');
+      if (colonIdx > 0 && colonIdx < 48 && !/^https?:/i.test(cleanLine)) {
+        const k = cleanLine.slice(0, colonIdx).trim();
+        const v = cleanLine.slice(colonIdx + 1).trim();
+        if (!v) {
+          return `<p style="margin: 8px 0 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #4c5e70;">${escapeHtml(k)}</p>`;
+        }
+        return `<p style="margin: 0 0 4px; color: #0b1f33; word-break: break-word;"><strong style="color: #0b1f33;">${escapeHtml(k)}:</strong> <span style="color: #4c5e70;">${escapeHtml(v)}</span></p>`;
       }
-      return `<p style="margin: 0 0 4px; color: #4c5e70; word-break: break-word;">${escapeHtml(line)}</p>`;
+      return `<p style="margin: 0 0 4px; color: #4c5e70; word-break: break-word;">${escapeHtml(cleanLine)}</p>`;
     }).join('');
     return `
       <div style="background: #f8faf3; padding: 16px; border-radius: 12px; border: 1px solid rgba(11, 31, 51, 0.14); color: #0b1f33; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
