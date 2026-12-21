@@ -1032,7 +1032,7 @@ footer a:hover{color:var(--accent)}
             So exportieren Sie Ihre Produktfotos für Shopify und Shopware farbtreu:
           </p>
           <ol>
-            <li><strong>In Photoshop konvertieren:</strong> Öffnen Sie Ihre fertige Master-Datei (z. B. 16-Bit-TIFF oder PSD) und gehen Sie auf <em>Bearbeiten &rarr; In Profil umwandeln...</em> (nicht „Profil zuweisen“).</li>
+            <li><strong>In Photoshop konvertieren:</strong> Öffnen Sie Ihre fertige Master-Datei (z. B. manuelle-TIFF oder PSD) und gehen Sie auf <em>Bearbeiten &rarr; In Profil umwandeln...</em> (nicht „Profil zuweisen“).</li>
             <li><strong>Zielprofil wählen:</strong> Wählen Sie unter Zielraum exakt <code>sRGB IEC61966-2.1</code>. Stellen Sie das Konvertierungsmodul auf <em>Adobe (ACE)</em> und die Priorität auf <em>Relativ farbmetrisch</em>. Lassen Sie <em>Tiefenkompensierung verwenden</em> aktiviert, damit dunkle Textilien nicht absaufen.</li>
             <li><strong>Lightroom Classic &amp; Capture One:</strong> Falls Sie direkt aus dem RAW-Konverter exportieren, prüfen Sie im Export-Dialog unter „Dateieinstellungen“ den Punkt <em>Farbraum</em>. Dort muss zwingend <code>sRGB</code> stehen.</li>
             <li><strong>Profil sauber einbetten:</strong> Beim Speichern über <em>Für Web speichern (Legacy)</em> oder <em>Exportieren als</em> sollte der Haken bei „Farbprofil einbetten (sRGB)“ gesetzt sein, damit sowohl Browser als auch das Shop-CDN eindeutige Metadaten erhalten.</li>
@@ -1048,7 +1048,7 @@ footer a:hover{color:var(--accent)}
           <!-- SVG WORKFLOW DIAGRAM -->
           <div class="visual-card" style="background:#111215; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; margin:36px 0;">
             <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:14px; font-weight:700; color:#c8f135; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:16px;">
-              Fehlerkette vs. sauberer 16-Bit-zu-sRGB-Workflow
+              Fehlerkette vs. sauberer manuelle-zu-sRGB-Workflow
             </div>
             <svg viewBox="0 0 760 220" width="100%" height="auto" style="display:block; overflow:visible;">
               <rect x="10" y="10" width="740" height="44" rx="8" fill="#1b1c22" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
@@ -1061,7 +1061,7 @@ footer a:hover{color:var(--accent)}
 
               <rect x="10" y="126" width="740" height="80" rx="10" fill="#131a10" stroke="rgba(200,241,53,0.45)" stroke-width="1.5"/>
               <text x="28" y="156" fill="#c8f135" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700">STUDIO-FIX</text>
-              <text x="128" y="156" fill="#ffffff" font-family="'DM Sans',sans-serif" font-size="13.5" font-weight="600">16-Bit Master-Retusche (EIZO D65) &rarr; In sRGB IEC61966-2.1 umwandeln (8-Bit)</text>
+              <text x="128" y="156" fill="#ffffff" font-family="'DM Sans',sans-serif" font-size="13.5" font-weight="600">manuelle Master-Retusche (EIZO D65) &rarr; In sRGB IEC61966-2.1 umwandeln (8-Bit)</text>
               <text x="128" y="182" fill="#c9c9c2" font-family="'DM Sans',sans-serif" font-size="13">2048 px einheitliches Seitenverhältnis &bull; JPEG Q85–90 (keine Vor-Quetschung) &bull; Scharfes WebP</text>
             </svg>
           </div>
@@ -1205,10 +1205,10 @@ footer a:hover{color:var(--accent)}
           <ul>
             <li><strong>Beugungsunschärfe im Studio:</strong> Wer bei Produktaufnahmen aus Angst vor geringer Schärfentiefe auf Blende f/22 abblendet, verliert physikalisch messbar an Detailzeichnung. Für Kleinteile, Kosmetik oder Uhren ist eine mittlere Blende (f/8 bis f/11) – oder bei Makroaufnahmen sauberes Focus Stacking – deutlich schärfer.</li>
             <li><strong>Unsaubere Automatik-Freisteller:</strong> KI-Hintergrundentferner lassen an hellen Kanten, Glasrändern oder feinen Strickstoffen oft halbtransparente Grauschleier zurück. Nach der WebP-Komprimierung im Shop wirken diese Säume wie verschwommene Ränder. Ein präziser Pfad-Freisteller mit dem Zeichenstift (Pen Tool) löst dieses Problem dauerhaft.</li>
-            <li><strong>Fehlende Export-Schärfung:</strong> Ein Foto, das für den Print oder im 16-Bit-Arbeitsraum perfekt weich abgestimmt ist, braucht beim Verkleinern auf 2048 px eine gezielte, dezente Ausgangsschärfung für Bildschirme – ohne helle Halos an Kontrastkanten.</li>
+            <li><strong>Fehlende Export-Schärfung:</strong> Ein Foto, das für den Print oder im manuelle-Arbeitsraum perfekt weich abgestimmt ist, braucht beim Verkleinern auf 2048 px eine gezielte, dezente Ausgangsschärfung für Bildschirme – ohne helle Halos an Kontrastkanten.</li>
           </ul>
           <p>
-            Wenn Sie große Produktkataloge konsequent auf einheitliche <strong>sRGB-Farbtreue</strong>, saubere Kanten und scharfe Shop-Exporte bringen möchten, lohnt sich ein standardisierter Post-Production-Workflow. Auf unserer Leistungsseite zur <a href="/de/produktfotos-bearbeiten-lassen">professionellen Produktfoto-Retusche</a> – sowie speziell für Bekleidung im <a href="/de/geisterpuppen-retusche-mode-leitfaden">3D-Hohlpuppen-Leitfaden</a> und bei hochglänzenden Artikeln in der <a href="/de/schmuckretusche">Schmuck- und Uhrenretusche</a> – zeigen wir, wie ein durchgehend kalibrierter 16-Bit-Workflow vom RAW bis zum fertigen Shop-JPEG aussieht.
+            Wenn Sie große Produktkataloge konsequent auf einheitliche <strong>sRGB-Farbtreue</strong>, saubere Kanten und scharfe Shop-Exporte bringen möchten, lohnt sich ein standardisierter Post-Production-Workflow. Auf unserer Leistungsseite zur <a href="/de/produktfotos-bearbeiten-lassen">professionellen Produktfoto-Retusche</a> – sowie speziell für Bekleidung im <a href="/de/geisterpuppen-retusche-mode-leitfaden">3D-Hohlpuppen-Leitfaden</a> und bei hochglänzenden Artikeln in der <a href="/de/schmuckretusche">Schmuck- und Uhrenretusche</a> – zeigen wir, wie ein durchgehend kalibrierter manueller Photoshop-Workflow vom RAW bis zum fertigen Shop-JPEG aussieht.
           </p>
 
           <div class="faq-sec" id="faq">
@@ -1241,7 +1241,7 @@ footer a:hover{color:var(--accent)}
               Senden Sie uns 1–2 Ihrer betroffenen Produktfotos (gerne als RAW, TIFF oder problematisches Shop-JPEG). Wir prüfen Farbprofil, Kanten und Auflösung und schicken Ihnen innerhalb von 24 Stunden eine kalibrierte Testdatei kostenlos zurück.
             </p>
             <a class="cta-btn-primary" href="/de/kontakt">Kostenloses Testbild senden &rarr;</a>
-            <div class="cta-subtext">100 % manuelle 16-Bit-Retusche &middot; EIZO D65 Farbtreue &middot; Vertraulich nach EU-DSGVO</div>
+            <div class="cta-subtext">100 % manuelle Retusche &middot; EIZO D65 Farbtreue &middot; Vertraulich nach EU-DSGVO</div>
           </div>
 
         </div>

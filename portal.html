@@ -2842,7 +2842,7 @@ body {
                     <input type="checkbox" name="ordFormats" value="PSD" onchange="updateOrderSummary()">
                     <span>
                       <strong>📁 PSD</strong>
-                      <small>16-bit layered master file</small>
+                      <small>non-destructive layered master file</small>
                     </span>
                   </label>
                   <label class="order-chip">
@@ -2863,7 +2863,7 @@ body {
                     <input type="checkbox" name="ordFormats" value="TIFF" onchange="updateOrderSummary()">
                     <span>
                       <strong>🖨️ TIFF</strong>
-                      <small>16-bit uncompressed print</small>
+                      <small>non-destructive uncompressed print</small>
                     </span>
                   </label>
                   <label class="order-chip">
@@ -3081,7 +3081,7 @@ body {
         </div>
         <div>
           <div class="inv-meta-label">Files &amp; Deliverables</div>
-          <div id="modalFormat" style="font-size: 14px; font-weight: 700;">14 RAWs &bull; 16-bit Master PSD + WebP</div>
+          <div id="modalFormat" style="font-size: 14px; font-weight: 700;">14 RAWs &bull; non-destructive Master PSD + WebP</div>
         </div>
       </div>
     </div>
@@ -3881,7 +3881,7 @@ function renderDashboardOverview() {
           </div>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;">
             <div style="font-size: 11px; font-weight: 800; color: #10b981; margin-bottom: 4px;">STEP 3</div>
-            <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Download 16-Bit Masters</div>
+            <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Download non-destructive Masters</div>
             <div style="font-size: 12px; color: #64748b; margin-top: 2px;">Get layered PSD/TIFF files &amp; tax invoices here.</div>
           </div>
         </div>
@@ -3960,7 +3960,7 @@ function renderDashboardOverview() {
                 <i>✓</i>
                 <div>
                   <b>High-Res Masters are Ready</b>
-                  <span>Checked &amp; certified by Retoucher Shoaib® QA Desk &bull; Preserved 16-bit alpha channels</span>
+                  <span>Checked &amp; certified by Retoucher Shoaib® QA Desk &bull; Preserved non-destructive alpha channels</span>
                 </div>
               </div>
             ` : `
@@ -4029,7 +4029,7 @@ function renderArchiveSection() {
         <div style="text-align: center; padding: 48px 20px; border: 1px dashed var(--line); border-radius: 12px; background: #f8fafc; margin-top: 10px;">
           <div style="font-size: 38px; margin-bottom: 12px;">📁</div>
           <h3 style="font-size: 18px; font-weight: 800; font-family: var(--f-display); margin-bottom: 6px; color: #0f172a;">Archive Empty</h3>
-          <p style="font-size: 13px; color: var(--mut); max-width: 440px; margin: 0 auto 18px;">Your finished retouching orders and certified 16-bit master PSD files will automatically be archived here for cloud download once delivered.</p>
+          <p style="font-size: 13px; color: var(--mut); max-width: 440px; margin: 0 auto 18px;">Your finished retouching orders and certified non-destructive master PSD files will automatically be archived here for cloud download once delivered.</p>
           <button type="button" class="btn btn-outline btn-sm" onclick="switchPortalSection('new-order')">+ Submit New Order</button>
         </div>
       </div>
@@ -4060,7 +4060,7 @@ function renderArchiveSection() {
         <div class="download-box" style="margin-top: 14px;">
           <div>
             <h4 style="font-size: 14px;">✓ Ready for Download &bull; High-Res Masters</h4>
-            <p>Checked and certified by Shoaib. Preserved 16-bit alpha channels.</p>
+            <p>Checked and certified by Shoaib. Preserved non-destructive alpha channels.</p>
           </div>
           <div>
             ${(() => {
@@ -4179,7 +4179,7 @@ function renderActiveOrdersPipeline() {
           <div class="download-box" style="margin-top: 14px; margin-bottom: 14px;">
             <div>
               <h4 style="font-size: 14px;">✓ Ready for Download &bull; High-Res Masters</h4>
-              <p>Checked and certified by Shoaib. Preserved 16-bit alpha channels.</p>
+              <p>Checked and certified by Shoaib. Preserved non-destructive alpha channels.</p>
             </div>
             <div>
               ${(() => {
@@ -5285,7 +5285,7 @@ function loadInvoiceDetails() {
         <td class="num"><strong>$350.00</strong></td>
       </tr>
       <tr>
-        <td><strong>Color-Calibrated Specular Highlight Master</strong><br><span style="font-size: 12px; color: var(--mut);">16-bit layered master PSD export with preserved alpha masks</span></td>
+        <td><strong>Color-Calibrated Specular Highlight Master</strong><br><span style="font-size: 12px; color: var(--mut);">non-destructive layered master PSD export with preserved alpha masks</span></td>
         <td class="num">14</td>
         <td class="num">$10.00</td>
         <td class="num"><strong>$140.00</strong></td>
@@ -7006,7 +7006,7 @@ function getConciergeResponse(q) {
     return "<strong>📥 How to Download Your Master Files:</strong><br>" +
            "1. Open <strong>Archive &amp; Completed</strong> (or <strong>Active Orders</strong> if marked delivered) in your sidebar.<br>" +
            "2. Locate your completed project.<br>" +
-           "3. Click <strong>[📥 Download Files]</strong> to access your 16-bit layered PSDs, TIFFs, PNGs, or web-ready JPEGs directly from your private Google Drive delivery folder.";
+           "3. Click <strong>[📥 Download Files]</strong> to access your non-destructive layered PSDs, TIFFs, PNGs, or web-ready JPEGs directly from your private Google Drive delivery folder.";
   }
 
   // 9. NEW COMMISSION SUBMISSION & TURNAROUND
@@ -7028,17 +7028,17 @@ function getConciergeResponse(q) {
            "&bull; <strong>E-Commerce Product Packshots:</strong> Hand-drawn Pen Tool cutouts on pure #FFFFFF, eyewear glare &amp; AR sheen, leather bags, footwear &amp; multi-colorway variants.<br>" +
            "&bull; <strong>Fashion &amp; 3D Ghost Mannequin:</strong> Invisible mannequin neck joins, inside label composites, crease/symmetry polish &amp; on-model lookbooks.<br>" +
            "&bull; <strong>High Jewelry &amp; Watches:</strong> Honest diamond fire, white/yellow/rose gold polish, focus stacking &amp; watch dial crystal cleanup.<br>" +
-           "&bull; <strong>Model &amp; Editorial Beauty:</strong> 100% manual 16-bit dodge &amp; burn with natural pore texture preserved.<br>" +
+           "&bull; <strong>Model &amp; Editorial Beauty:</strong> 100% manual Photoshop dodge &amp; burn with natural pore texture preserved.<br>" +
            "&bull; <strong>Still Life &amp; Cosmetics:</strong> Glassware, perfume bottles &amp; clean studio reflections.<br>" +
            "&bull; <strong>Automotive Retouching:</strong> Liquid paintwork reflections, studio cyclorama replacement &amp; glass clarity.<br><br>" +
-           "<strong>Camera RAWs &amp; Deliverables:</strong> CR2/CR3, NEF, ARW, RAF, 3FR, IIQ, DNG &rarr; 16-bit layered PSD, TIFF, PNG, WebP, or sRGB/Adobe RGB JPEG.";
+           "<strong>Camera RAWs &amp; Deliverables:</strong> CR2/CR3, NEF, ARW, RAF, 3FR, IIQ, DNG &rarr; non-destructive layered PSD, TIFF, PNG, WebP, or sRGB/Adobe RGB JPEG.";
   }
 
   // 11. DEFAULT CONCIERGE HELP
   return "Hello! Welcome to <strong>Retoucher Shoaib Studio</strong>. How can our studio assistant help your production workflow today?<br><br>" +
          "&bull; <strong>Invoices &amp; Wise Payments:</strong> Guidance on USD ACH, EUR SEPA, GBP Sort Code, Wise Direct, or Card.<br>" +
          "&bull; <strong>New Orders &amp; Turnaround:</strong> Uploading RAW files and choosing 12h Rush, 24h, 48h, or 72h delivery.<br>" +
-         "&bull; <strong>Download Deliverables:</strong> Accessing finished 16-bit master PSDs &amp; packshots.<br>" +
+         "&bull; <strong>Download Deliverables:</strong> Accessing finished non-destructive master PSDs &amp; packshots.<br>" +
          "&bull; <strong>Verified Testimonials:</strong> Sharing your feedback via the <strong>⭐ Submit Testimonial</strong> tab.<br><br>" +
          "Need custom batch rates or direct creative direction? " + waLink + " or email <a href='mailto:retouchershoaib@gmail.com' style='color: #3b82f6; font-weight: 700;'>retouchershoaib@gmail.com</a>.";
 }
