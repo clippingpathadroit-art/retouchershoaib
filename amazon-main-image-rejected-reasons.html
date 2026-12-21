@@ -705,6 +705,33 @@ footer a:hover{color:var(--accent);}
   .comparison-dual-grid{grid-template-columns:1fr;}
   footer .g{grid-template-columns:1fr 1fr;}
 }
+/* Scoped fixes for Amazon compliance article */
+main.art-narrow{max-width:860px;margin:0 auto;padding:128px 24px 84px !important}
+.art-meta{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.art-body h1{font-family:var(--display);font-size:clamp(32px,4.6vw,48px);line-height:1.12;margin:0 0 18px;letter-spacing:-.025em;color:#fff}
+.art-lead{font-size:19px;color:#d6d6d6;margin:0 0 28px;line-height:1.62}
+.art-figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:26px 0 36px;background:#141416}
+.art-figure img{display:block;width:100% !important;height:auto !important;max-width:100%;object-fit:contain}
+.art-figure figcaption{padding:12px 18px;font-size:13.5px;color:#b4b4b4;background:#141416;border-top:1px solid var(--line);line-height:1.5}
+.art-body h2{font-family:var(--display);font-size:clamp(22px,3vw,30px);margin:44px 0 14px;line-height:1.25;color:#fff}
+.art-body h3{font-family:var(--display);font-size:19px;margin:24px 0 8px;color:#fff}
+.art-body p{margin:0 0 18px;color:#dcdcdc;font-size:16.5px;line-height:1.75}
+.art-body p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.art-body code{background:#1e1e22;color:#c8f135;padding:2px 6px;border-radius:5px;font-size:0.9em}
+.spec-table{width:100%;border-collapse:collapse;margin:26px 0 32px;background:#141416;border:1px solid #27272a;border-radius:14px;overflow:hidden}
+.spec-table th,.spec-table td{padding:13px 16px;text-align:left;border-bottom:1px solid #27272a;font-size:14.5px}
+.spec-table th{background:#1b1b1e;color:#fff;font-family:var(--display);font-weight:700}
+.spec-table td{color:#d4d4d4}
+.callout{background:#141416;border:1px solid #27272a;border-left:4px solid #c8f135;border-radius:14px;padding:22px 24px;margin:30px 0}
+.callout ul{margin:12px 0 0;padding-left:20px;color:#dcdcdc}
+.callout li{margin-bottom:8px}
+.faq-item{background:#141416;border:1px solid #27272a;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.faq-item h3{margin:0 0 8px;font-size:18px;color:#fff}
+.faq-item p{margin:0;color:#cfcfcf;font-size:15.5px}
+.cta-box{background:#1b1b1e;border:1px solid #27272a;border-radius:18px;padding:34px 28px;margin:48px 0 0;text-align:center}
+.cta-btn{display:inline-block;margin-top:14px;padding:13px 28px;background:#c8f135;color:#111 !important;font-weight:700;border-radius:999px;text-decoration:none !important}
+.svg-diagram{background:#111113;border:1px solid #27272a;border-radius:16px;padding:22px;margin:28px 0 34px;overflow-x:auto}
+.svg-diagram-cap{font-size:13px;color:#9a9aa2;margin-top:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -785,8 +812,8 @@ footer a:hover{color:var(--accent);}
     <h1>Amazon Main Image Rejected? 9 Hidden Reasons Your Packshots Get Suppressed</h1>
     <p class="art-lead">Nothing stalls a product launch faster than logging into Seller Central and seeing <em>"Search Suppressed — Main Image"</em> next to your best-selling SKU. Even when a photo looks spotless on a laptop screen, Amazon's automated image parser inspects individual corner pixels, edge halos, framing ratios, and color profiles. Here are the 9 hidden defects that trigger rejections—and the exact 16-bit manual retouching fixes we run inside our studio every day.</p>
 
-    <figure class="art-hero">
-      <img src="/assets/article_images/amazon-main-image-hero.jpg" alt="Luxury leather handbag packshot on pure white #FFFFFF background next to a calibrated studio monitor showing a vector clipping path" width="1200" height="675" loading="eager" decoding="async">
+    <figure class="art-figure">
+      <img src="/assets/article_images/amazon-main-image-hero.jpg" alt="Luxury leather handbag packshot on pure white #FFFFFF background next to a calibrated studio monitor showing a vector clipping path" loading="eager" decoding="async" style="width:100%;height:auto;display:block;">
     </figure>
 
     <p>When a listing gets suppressed on Amazon, organic impressions stop and Sponsored Products ads pause automatically. Recovering momentum costs far more than fixing the packshot before upload. According to <a href="https://sellercentral.amazon.com/gp/help/external/G1881" target="_blank" rel="noopener noreferrer">Amazon Seller Central's official Product Image Requirements</a>, every Main Image must sit on a pure white background (<code>RGB 255, 255, 255</code>), represent only the item sold, fill at least 85% of the frame, and exclude any text, badges, or props. Those rules sound simple on paper, yet brands routinely lose days of revenue because a photographer exported an "almost white" sweep or ran a batch through an automated AI cutout tool.</p>
@@ -829,12 +856,48 @@ footer a:hover{color:var(--accent);}
         </tr>
       </tbody>
     </table>
+    <div class="svg-diagram" aria-label="Amazon 5-Gate Automated Image QA Pipeline">
+      <svg viewBox="0 0 820 155" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img">
+        <rect x="0" y="0" width="820" height="155" rx="12" fill="#111113"/>
+        <text x="410" y="26" text-anchor="middle" fill="#c8f135" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">AMAZON MAIN IMAGE 5-GATE AUTOMATED QA PIPELINE</text>
+        <!-- Gate 1 -->
+        <rect x="16" y="46" width="142" height="86" rx="10" fill="#18181b" stroke="#2e2e34"/>
+        <text x="87" y="70" text-anchor="middle" fill="#c8f135" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="700">GATE 01</text>
+        <text x="87" y="92" text-anchor="middle" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">Pure #FFFFFF</text>
+        <text x="87" y="112" text-anchor="middle" fill="#a1a1aa" font-family="DM Sans,sans-serif" font-size="11">RGB 255,255,255</text>
+        <path d="M158 89 L174 89" stroke="#c8f135" stroke-width="2"/>
+        <!-- Gate 2 -->
+        <rect x="174" y="46" width="142" height="86" rx="10" fill="#18181b" stroke="#2e2e34"/>
+        <text x="245" y="70" text-anchor="middle" fill="#c8f135" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="700">GATE 02</text>
+        <text x="245" y="92" text-anchor="middle" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">85%–90% Fill</text>
+        <text x="245" y="112" text-anchor="middle" fill="#a1a1aa" font-family="DM Sans,sans-serif" font-size="11">Even 5–7% margins</text>
+        <path d="M316 89 L332 89" stroke="#c8f135" stroke-width="2"/>
+        <!-- Gate 3 -->
+        <rect x="332" y="46" width="142" height="86" rx="10" fill="#18181b" stroke="#2e2e34"/>
+        <text x="403" y="70" text-anchor="middle" fill="#c8f135" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="700">GATE 03</text>
+        <text x="403" y="92" text-anchor="middle" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">Clean Edges</text>
+        <text x="403" y="112" text-anchor="middle" fill="#a1a1aa" font-family="DM Sans,sans-serif" font-size="11">0.5px Pen Tool path</text>
+        <path d="M474 89 L490 89" stroke="#c8f135" stroke-width="2"/>
+        <!-- Gate 4 -->
+        <rect x="490" y="46" width="142" height="86" rx="10" fill="#18181b" stroke="#2e2e34"/>
+        <text x="561" y="70" text-anchor="middle" fill="#c8f135" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="700">GATE 04</text>
+        <text x="561" y="92" text-anchor="middle" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">sRGB 2000px</text>
+        <text x="561" y="112" text-anchor="middle" fill="#a1a1aa" font-family="DM Sans,sans-serif" font-size="11">IEC61966-2.1 JPEG</text>
+        <path d="M632 89 L648 89" stroke="#c8f135" stroke-width="2"/>
+        <!-- Gate 5 -->
+        <rect x="648" y="46" width="156" height="86" rx="10" fill="#18181b" stroke="#c8f135"/>
+        <text x="726" y="70" text-anchor="middle" fill="#c8f135" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="700">GATE 05</text>
+        <text x="726" y="92" text-anchor="middle" fill="#ffffff" font-family="DM Sans,sans-serif" font-size="13" font-weight="700">Zero Props/Text</text>
+        <text x="726" y="112" text-anchor="middle" fill="#c8f135" font-family="DM Sans,sans-serif" font-size="11">Listing Approved ✓</text>
+      </svg>
+      <div class="svg-diagram-cap">Every Main Image upload passes these 5 automated checkpoints before Amazon unlocks organic impressions and Sponsored Ads.</div>
+    </div>
 
     <h2>1. Near-White Backgrounds (RGB 254,254,254 Instead of Pure #FFFFFF)</h2>
     <p>The most common reason for silent suppression is a background that looks completely white to the human eye but actually reads <code>RGB 248, 248, 248</code> or <code>RGB 253, 253, 253</code> in Photoshop's Info panel. Studio strobes illuminating a seamless paper sweep rarely hit uniform <code>255</code> across all four corners without blowing out the edges of light-colored products. If you crank up the white point in Lightroom to force the background pure white, white stitching, cream leather, and silver bezels clip right along with it.</p>
     <p>The reliable fix is a dedicated vector clipping path separating the subject from the background, then placing the cutout over a clean <code>#FFFFFF</code> solid fill layer. Before exporting, sample all four corners and the outer 20-pixel margin with the Eyedropper tool to verify every channel reads <code>255 / 255 / 255</code>.</p>
 
-        <figure class="art-hero" style="margin:26px 0 32px;">
+        <figure class="art-figure" style="margin:26px 0 32px;">
       <img src="/assets/article_images/amazon-white-bg-before-after.jpg" alt="Side-by-side comparison of rejected RGB 252,252,252 sneaker with AI halo versus approved RGB 255,255,255 pure white Pen Path cutout" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;">
       <figcaption style="padding:12px 16px;font-size:13.5px;color:#b4b4b4;background:#141416;border-top:1px solid #27272a;"><strong>Before vs. After:</strong> Left shows a dull RGB 252,252,252 sweep with fuzzy AI edge halos. Right shows the exact same sneaker isolated with a 0.5px hand-drawn Pen Tool path on pure #FFFFFF.</figcaption>
     </figure>
@@ -842,7 +905,7 @@ footer a:hover{color:var(--accent);}
     <p>Amazon measures how much of the canvas your product occupies from edge to edge. When a brand uploads photos straight from a wide editorial crop—where the product takes up only 60% or 70% of the square—the automated compliance check flags wasted whitespace and can suppress the listing in competitive categories. Even when it stays live, an undersized packshot looks tiny inside mobile search grids and loses clicks to competitors filling the frame cleanly.</p>
     <p>Standardize every SKU on a <code>2000 &times; 2000 px</code> square canvas where the product's longest dimension spans 85% to 90% of the frame, leaving roughly 5% to 7% breathing room on every side. Using a locked Photoshop crop template keeps an entire 50-SKU catalog visually aligned as shoppers scroll.</p>
 
-        <figure class="art-hero" style="margin:26px 0 32px;">
+        <figure class="art-figure" style="margin:26px 0 32px;">
       <img src="/assets/article_images/amazon-85-percent-fill.jpg" alt="Comparison diagram showing 65% under-filled handbag packshot versus compliant 85%-90% Amazon frame fill" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;">
       <figcaption style="padding:12px 16px;font-size:13.5px;color:#b4b4b4;background:#141416;border-top:1px solid #27272a;"><strong>Amazon 85% Frame Fill Rule:</strong> Tightly cropping to 85%–90% of the square 2000 &times; 2000 px canvas passes automated compliance and boosts mobile click-through rate.</figcaption>
     </figure>
