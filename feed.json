@@ -6,6 +6,22 @@
   "description": "Practical perspectives on modern photo retouching, non-destructive dodge & burn, jewelry specular highlights, and luxury e-commerce standards.",
   "items": [
     {
+      "id": "how-to-photograph-black-clothing",
+      "url": "https://retouchershoaib.com/how-to-photograph-black-clothing",
+      "title": "How to Photograph Black Clothing Without Losing Fabric Weave and Seam Detail",
+      "tags": [
+        "Black Clothing Photography",
+        "Apparel Lighting",
+        "Ghost Mannequin",
+        "Photoshop Cleanup",
+        "Ecommerce Photography"
+      ],
+      "summary": "Stop black clothes from turning into flat shadows. Exact 45-degree raking light setup, ISO 100 camera settings, histogram clipping checks, and Photoshop lint cleanup.",
+      "content_text": "Complete studio and retouching guide for photographing black apparel: directional raking light, manual RAW settings, histogram protection, and selective lint removal without blur.",
+      "image": "https://retouchershoaib.com/assets/article_images/black-clothing-hero.jpg",
+      "date_published": "2026-12-28T23:55:00+06:00"
+    },
+    {
       "id": "zalando-product-image-requirements",
       "url": "https://retouchershoaib.com/zalando-product-image-requirements",
       "title": "Zalando Product Image Requirements: 1:1.44 Ratio, Rejections & Export Fixes",
