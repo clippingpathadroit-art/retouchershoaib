@@ -2598,6 +2598,12 @@ footer a:hover{
           return j;
         });
       }).then(function(){
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', {
+            form_location: 'homepage_free_trial',
+            service_category: cat || 'unspecified'
+          });
+        }
         ok.textContent = '✓ Request sent! We will deliver your free retouched proof to ' + email + ' within 24 hours.';
         fm.reset();
       }).catch(function(){

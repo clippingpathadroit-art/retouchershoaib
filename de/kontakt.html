@@ -1017,6 +1017,12 @@ footer a:hover{color:var(--accent)}
     }).then(function(res){
       return res.json().then(function(j){
         if(res.ok && j && j.success) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', {
+            form_location: 'de_contact_' + (mode || 'sample'),
+            service_category: (data && (data.service || data.topic)) || 'unspecified'
+          });
+        }
         $('fm').hidden = true;
         $('ok').hidden = false;
         $('ok').focus();

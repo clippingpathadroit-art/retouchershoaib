@@ -1156,6 +1156,12 @@ footer a:hover{
     .then(function(r){
       return r.json().then(function(j){
         if(r.ok && j && j.success) {
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', {
+              form_location: 'contact_' + (mode || 'sample'),
+              service_category: (data && (data.service || data.quote_service || data.topic)) || 'unspecified'
+            });
+          }
           done();
         } else {
           throw new Error((j && j.message) || ('Server returned status ' + r.status));
