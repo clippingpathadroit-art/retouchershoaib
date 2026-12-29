@@ -3868,9 +3868,8 @@ function closePaymentReviewModal() {
 
 function confirmPaymentFromModal() {
   if (!currentReviewOrderId) return;
-  const paidId = currentReviewOrderId;
+  markAdminOrderPaid(currentReviewOrderId);
   closePaymentReviewModal();
-  markAdminOrderPaid(paidId);
 }
 
 function rejectPaymentClaimFromModal() {
@@ -3881,13 +3880,6 @@ function rejectPaymentClaimFromModal() {
 
 function markAdminOrderPaid(id) {
   const numId = normalizeNumericId(id);
-  // Snapshot payment claim BEFORE clearing so the receipt email can include the reference if present
-  let claimSnap = null;
-  try {
-    const rawClaim = localStorage.getItem('shoaib_payment_claim_' + numId) || localStorage.getItem('shoaib_payment_claim_RS-2026-' + numId);
-    if (rawClaim) claimSnap = JSON.parse(rawClaim);
-  } catch(e) {}
-
   localStorage.setItem('shoaib_status_paid_' + numId, '1');
   localStorage.setItem('shoaib_status_paid_RS-2026-' + numId, '1');
   localStorage.removeItem('shoaib_payment_claim_' + numId);
@@ -3923,15 +3915,6 @@ function markAdminOrderPaid(id) {
 
   showAdminToast('✓ Order #' + numId + ' marked as PAID! Invoice & balance updated.');
   renderAdminTable();
-
-  // Immediately open pre-filled Payment Receipt email modal for review & manual send
-  try {
-    if (typeof openPaymentReceiptEmailModal === 'function') {
-      openPaymentReceiptEmailModal(numId, claimSnap);
-    }
-  } catch(e) {
-    console.warn('Receipt email modal error:', e);
-  }
 }
 
 function markAdminOrderPaidDirect(id) {
@@ -4267,10 +4250,7 @@ function closeStudioTinModal() {
   if (m) m.classList.remove('open');
 }
 
-let currentEmailOrderId = '';
-
 function openDirectEmailModal() {
-  currentEmailOrderId = '';
   const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
   const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
   const ordId = currentAdminModalId ? ('#' + normalizeNumericId(currentAdminModalId)) : '';
@@ -4288,14 +4268,14 @@ function openDirectEmailModal() {
 }
 
 function closeDirectEmailModal() {
-  currentEmailOrderId = '';
   const dm = document.getElementById('directEmailModal');
   if (dm) { dm.classList.remove('open'); dm.style.display = 'none'; }
 }
 
-function openPaymentReceiptEmailModal(id, claimSnap) {
-  const cleanId = normalizeNumericId(id);
-  currentEmailOrderId = cleanId;
+function openPaymentReceivedEmailModal() {
+  const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
+  const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
+  const cleanId = currentAdminModalId ? normalizeNumericId(currentAdminModalId) : '';
   let ord = null;
   try {
     const raw = localStorage.getItem('shoaib_custom_orders');
@@ -4305,9 +4285,8 @@ function openPaymentReceiptEmailModal(id, claimSnap) {
     }
   } catch(e) {}
 
-  const email = (ord && ord.clientEmail ? String(ord.clientEmail) : '').trim();
-  const name = (ord && ord.clientName ? String(ord.clientName) : 'Valued Client').trim();
-  const projectTitle = (ord && (ord.title || ord.projectTitle)) || '';
+  const projectTitle = (ord && (ord.title || ord.projectTitle)) || 'Your Retouching Project';
+  const serviceName = (ord && ord.service) || 'Commercial Post-Production';
   const ex = (typeof getStoredExtraWork === 'function') ? getStoredExtraWork(cleanId) : null;
   const agreedPrice = localStorage.getItem('shoaib_agreed_price_' + cleanId) || localStorage.getItem('shoaib_agreed_price_RS-2026-' + cleanId);
   const base = agreedPrice
@@ -4315,11 +4294,7 @@ function openPaymentReceiptEmailModal(id, claimSnap) {
     : (ord ? (parseFloat(ord.numericPrice) || parseFloat(String(ord.price || '').replace(/[^0-9.]/g, '')) || 0) : 0);
   const tot = base + (ex ? (Number(ex.amount) || 0) : 0);
   const paidDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  const refLine = (claimSnap && claimSnap.ref)
-    ? ('- Reference: #' + claimSnap.ref + ((claimSnap.currencyPaid && claimSnap.currencyPaid !== 'USD') ? (' [' + claimSnap.currencyPaid + ']') : '') + '\n')
-    : '';
-  const projectLine = projectTitle ? ('- Project: ' + projectTitle + '\n') : '';
-  const amountLine = tot > 0 ? ('- Amount Paid: $' + tot.toFixed(2) + ' USD\n') : '';
+  const amountLine = tot > 0 ? ('Amount Paid: $' + tot.toFixed(2) + ' USD\n') : '';
 
   const toEl = document.getElementById('dirEmailTo');
   const subEl = document.getElementById('dirEmailSubject');
@@ -4328,48 +4303,37 @@ function openPaymentReceiptEmailModal(id, claimSnap) {
   const dm = document.getElementById('directEmailModal');
 
   if (toEl) toEl.value = email;
-  if (subEl) subEl.value = 'Payment Received – Receipt for Order #' + cleanId + ' | Retoucher Shoaib Studio';
+  if (subEl) subEl.value = 'Payment Received - Order #' + cleanId + ' - Retoucher Shoaib®';
   if (statusEl) {
     statusEl.style.display = 'block';
-    if (email && email.includes('@')) {
-      statusEl.style.background = '#ecfdf5';
-      statusEl.style.border = '1px solid #86efac';
-      statusEl.style.color = '#065f46';
-      statusEl.textContent = '✓ Order #' + cleanId + ' marked PAID. Review the payment receipt below and click Send Email (or Cancel to skip).';
-    } else {
-      statusEl.style.background = '#fffbeb';
-      statusEl.style.border = '1px solid #fcd34d';
-      statusEl.style.color = '#92400e';
-      statusEl.textContent = '⚠️ Order #' + cleanId + ' marked PAID, but client email was not found automatically.';
-    }
+    statusEl.style.background = '#ecfdf5';
+    statusEl.style.border = '1px solid #86efac';
+    statusEl.style.color = '#065f46';
+    statusEl.textContent = '✓ Payment received email prepared for Order #' + cleanId + '. Review & edit below before clicking Send Email.';
   }
   if (bodyEl) {
     bodyEl.value =
-      'Hi ' + name + ',\n\n' +
-      'Thank you so much for your payment!\n\n' +
-      'This is to confirm that we have received your payment for Order #' + cleanId + ', and your invoice has been marked as PAID in our system.\n\n' +
-      'Payment Summary:\n' +
-      '- Order ID: #' + cleanId + '\n' +
-      projectLine +
+      'Dear ' + name + ',\n\n' +
+      'Thank you for your payment! This is to confirm that we have received your payment for Order #' + cleanId + ' (' + projectTitle + ' - ' + serviceName + '), and your invoice has been marked as PAID.\n\n' +
+      '---------------------------------------------\n' +
+      'PAYMENT SUMMARY\n' +
+      '---------------------------------------------\n' +
+      'Order ID: #' + cleanId + '\n' +
       amountLine +
-      refLine +
-      '- Status: Paid in Full\n' +
-      '- Date: ' + paidDate + '\n\n' +
-      'You can view and download your updated invoice anytime from your Client Portal:\n' +
+      'Status: Paid in Full\n' +
+      'Date: ' + paidDate + '\n\n' +
+      'You can view and download your updated invoice and receipt anytime from your Client Portal:\n' +
       'https://retouchershoaib.com/portal\n\n' +
-      'Please let us know if you need anything else for this order or have a new batch ready to go. Always a pleasure working with you!\n\n' +
-      'Best regards,\n' +
+      'Please let us know if you need anything else for this order or have a new batch ready to go.\n\n' +
+      'Warm regards,\n' +
       'Shoaib Siddique\n' +
-      'Retoucher Shoaib Studio\n' +
-      'https://retouchershoaib.com/\n' +
-      'contact@retouchershoaib.com';
+      'Retoucher Shoaib® | retouchershoaib.com';
   }
   if (dm) { dm.classList.add('open'); dm.style.display = 'flex'; }
   if (bodyEl) bodyEl.focus();
 }
 
 async function openDeliveryCompletedEmailModal() {
-  currentEmailOrderId = '';
   const email = (document.getElementById('cdmEmail')?.textContent || '').trim();
   const name = (document.getElementById('cdmName')?.textContent || 'Valued Client').trim();
   const cleanId = currentAdminModalId ? normalizeNumericId(currentAdminModalId) : '';
@@ -4524,7 +4488,7 @@ async function sendDirectClientEmail() {
         to: to,
         subject: subject,
         body: body,
-        orderId: currentEmailOrderId || currentAdminModalId || ''
+        orderId: currentAdminModalId || ''
       })
     });
     const data = await res.json().catch(() => ({}));
@@ -4751,9 +4715,12 @@ function saveStudioTin() {
           ✉️ Send Email
         </button>
       </div>
-      <div style="margin-top: 8px;">
+      <div style="margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
         <button type="button" class="btn sm" onclick="openDeliveryCompletedEmailModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0f8f5c; color: #ffffff; font-size: 11px; padding: 8px; border: none;">
-          📦 Prepare Delivery Completed Email (Review &amp; Send)
+          📦 Delivery Completed Email
+        </button>
+        <button type="button" class="btn sm" onclick="openPaymentReceivedEmailModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #1d4ed8; color: #ffffff; font-size: 11px; padding: 8px; border: none;">
+          ✅ Payment Received
         </button>
       </div>
     </div>
