@@ -27,7 +27,8 @@ function sendAgencyEmail_(opts) {
   // 1. Resend HTTP API (if RESEND_API_KEY is stored in GAS Script Properties)
   // Uses verified resend._domainkey + send.retouchershoaib.com DNS (zero tracking pixels, 9.1-10/10 deliverability)
   try {
-    var resendKey = PropertiesService.getScriptProperties().getProperty("RESEND_API_KEY");
+    var resendKeyRaw = PropertiesService.getScriptProperties().getProperty("RESEND_API_KEY");
+    var resendKey = resendKeyRaw ? String(resendKeyRaw).trim() : "";
     if (resendKey) {
       var resendPayload = {
         from: senderName + " <" + AGENCY_EMAIL + ">",
@@ -49,9 +50,13 @@ function sendAgencyEmail_(opts) {
         payload: JSON.stringify(resendPayload),
         muteHttpExceptions: true
       });
-      if (res.getResponseCode() >= 200 && res.getResponseCode() < 300) {
+      var resendCode = res.getResponseCode();
+      if (resendCode >= 200 && resendCode < 300) {
         return;
       }
+      console.warn("Resend API returned HTTP " + resendCode + ": " + String(res.getContentText() || "").slice(0, 300));
+    } else {
+      console.warn("RESEND_API_KEY is empty in Script Properties; falling back to Gmail alias / MailApp.");
     }
   } catch (errResend) {
     console.warn("Resend API send skipped, checking Gmail alias:", errResend);
