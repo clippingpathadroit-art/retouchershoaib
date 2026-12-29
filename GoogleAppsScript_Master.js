@@ -17,12 +17,14 @@ var ADMIN_ALERT_CC = "";
  */
 function sendAgencyEmail_(opts) {
   var to = String(opts.to || "").trim();
-  if (!to || to.indexOf("@") === -1) return;
+  if (!to || to.indexOf("@") === -1) return { via: "skipped", resendStatus: null };
   var subject = String(opts.subject || "");
   var body = String(opts.body || "");
   var senderName = opts.senderName || AGENCY_BRAND_NAME;
   var replyTo = opts.replyTo || AGENCY_EMAIL;
   var ccList = Array.isArray(opts.cc) ? opts.cc.filter(Boolean).join(",") : (opts.cc || "");
+  var resendStatus = null;
+  var resendError = "";
 
   // 1. Resend HTTP API (if RESEND_API_KEY is stored in GAS Script Properties)
   // Uses verified resend._domainkey + send.retouchershoaib.com DNS (zero tracking pixels, 9.1-10/10 deliverability)
@@ -45,20 +47,24 @@ function sendAgencyEmail_(opts) {
         contentType: "application/json",
         headers: {
           "Authorization": "Bearer " + resendKey,
-          "Accept": "application/json"
+          "Accept": "application/json",
+          "User-Agent": "RetoucherShoaibStudio/1.0"
         },
         payload: JSON.stringify(resendPayload),
         muteHttpExceptions: true
       });
-      var resendCode = res.getResponseCode();
-      if (resendCode >= 200 && resendCode < 300) {
-        return;
+      resendStatus = res.getResponseCode();
+      if (resendStatus >= 200 && resendStatus < 300) {
+        return { via: "resend", resendStatus: resendStatus };
       }
-      console.warn("Resend API returned HTTP " + resendCode + ": " + String(res.getContentText() || "").slice(0, 300));
+      resendError = String(res.getContentText() || "").slice(0, 200);
+      console.warn("Resend API returned HTTP " + resendStatus + ": " + resendError);
     } else {
+      resendError = "RESEND_API_KEY empty";
       console.warn("RESEND_API_KEY is empty in Script Properties; falling back to Gmail alias / MailApp.");
     }
   } catch (errResend) {
+    resendError = String(errResend && errResend.message ? errResend.message : errResend).slice(0, 200);
     console.warn("Resend API send skipped, checking Gmail alias:", errResend);
   }
 
@@ -73,7 +79,7 @@ function sendAgencyEmail_(opts) {
       };
       if (ccList) gmailOpts.cc = ccList;
       GmailApp.sendEmail(to, subject, body, gmailOpts);
-      return;
+      return { via: "gmail_alias", resendStatus: resendStatus, resendError: resendError };
     }
   } catch (errAlias) {
     console.warn("Gmail alias send skipped, falling back to MailApp:", errAlias);
@@ -89,6 +95,7 @@ function sendAgencyEmail_(opts) {
   };
   if (ccList) mailOpts.cc = ccList;
   MailApp.sendEmail(mailOpts);
+  return { via: "mailapp", resendStatus: resendStatus, resendError: resendError };
 }
 
 // 1. DATABASE HELPERS (PERSISTENT CLOUD STORAGE IN GOOGLE DRIVE)
@@ -244,14 +251,20 @@ function doPost(e) {
         return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Recipient email, subject, and message are required." }))
           .setMimeType(ContentService.MimeType.JSON);
       }
-      sendAgencyEmail_({
+      var sendInfo = sendAgencyEmail_({
         to: toEmail,
         subject: emailSub,
         body: emailBody,
         senderName: "Retoucher Shoaib®",
         replyTo: AGENCY_EMAIL
       });
-      return ContentService.createTextOutput(JSON.stringify({ status: "success", sentTo: toEmail }))
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        sentTo: toEmail,
+        via: sendInfo ? sendInfo.via : "unknown",
+        resendStatus: sendInfo ? sendInfo.resendStatus : null,
+        resendError: (sendInfo && sendInfo.resendError) ? sendInfo.resendError : ""
+      }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
