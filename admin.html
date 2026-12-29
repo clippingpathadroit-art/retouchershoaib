@@ -2088,7 +2088,8 @@ function openClientDetailModal(id) {
   document.getElementById('cdmAddress').textContent = p.address;
   document.getElementById('cdmTin').textContent = p.tin || 'None (Optional)';
   document.getElementById('cdmPhone').textContent = p.phone || 'Not provided';
-  document.getElementById('cdmInstructions').textContent = p.instructions;
+  const _cdmInstEl = document.getElementById('cdmInstructions');
+  if (_cdmInstEl) _cdmInstEl.textContent = p.instructions;
 
   // WhatsApp Link
   const phoneDigits = (p.phone || '').replace(/[^0-9]/g, '');
@@ -2133,6 +2134,285 @@ function openClientDetailModal(id) {
 function closeClientDetailModal() {
   const modal = document.getElementById('adminClientDetailModal');
   if (modal) modal.style.display = 'none';
+}
+
+function escapeAdminHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getAdminOrderSnapshot(id) {
+  const cleanId = normalizeNumericId(id);
+  let ord = null;
+  try {
+    const raw = localStorage.getItem('shoaib_custom_orders');
+    if (raw) {
+      const list = JSON.parse(raw);
+      ord = list.find(o => normalizeNumericId(o.numericId || o.id) === cleanId || o.id === id) || null;
+    }
+  } catch(e) {}
+
+  const emailLower = ((ord && ord.clientEmail) || (document.getElementById('cdmEmail')?.textContent || '') || 'client@studio.com').toLowerCase().trim();
+  let userProfile = null;
+  try {
+    const users = JSON.parse(localStorage.getItem('shoaib_users') || '{}');
+    if (users[emailLower]) userProfile = users[emailLower];
+  } catch(e) {}
+
+  const ex = (typeof getStoredExtraWork === 'function') ? getStoredExtraWork(cleanId) : null;
+  const extraAmount = ex ? (Number(ex.amount) || 0) : 0;
+  const agreedRaw = localStorage.getItem('shoaib_agreed_price_' + cleanId) || localStorage.getItem('shoaib_agreed_price_RS-2026-' + cleanId);
+  const origBase = ord ? (parseFloat(ord.numericPrice) || parseFloat(String(ord.price || '').replace(/[^0-9.]/g, '')) || 0) : 0;
+  const base = agreedRaw
+    ? (parseFloat(String(agreedRaw).replace(/[^0-9.]/g, '')) || origBase)
+    : origBase;
+  const total = base + extraAmount;
+  const isPaid = (localStorage.getItem('shoaib_status_paid_' + cleanId) === '1' || localStorage.getItem('shoaib_status_paid_RS-2026-' + cleanId) === '1');
+  const rawCount = (ord && (ord.rawCount || parseInt(String(ord.images || '').replace(/[^0-9]/g, ''), 10))) || 1;
+  const unitRate = rawCount > 0 ? (base / rawCount) : base;
+
+  return {
+    cleanId: cleanId,
+    ord: ord,
+    userProfile: userProfile,
+    clientName: (ord && ord.clientName) || (userProfile && userProfile.name) || (document.getElementById('cdmName')?.textContent || 'Studio Client'),
+    clientCompany: (ord && ord.clientCompany) || (userProfile && userProfile.company) || (document.getElementById('cdmCompany')?.textContent || 'Client Studio'),
+    clientEmail: emailLower,
+    clientAddress: (ord && ord.clientAddress) || (userProfile && userProfile.address) || (document.getElementById('cdmAddress')?.textContent || 'Not provided'),
+    clientTin: (ord && ord.clientTin) || (userProfile && userProfile.tin) || '',
+    projectTitle: (ord && (ord.title || ord.projectTitle)) || 'Retouching Project',
+    service: (ord && ord.service) || 'Commercial Post-Production',
+    imagesLabel: (ord && ord.images) || (rawCount + ' RAWs'),
+    rawCount: rawCount,
+    format: (ord && ord.format) || 'Not specified',
+    deadline: (ord && ord.deadline) || '24 Hours Express SLA',
+    createdAt: (ord && ord.createdAt) || new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+    instructions: (ord && ord.instructions) || 'No instructions provided.',
+    driveLink: (ord && (ord.clientDriveLink || ord.rawDrive || ord.drive)) || '',
+    uploadedFiles: (ord && Array.isArray(ord.uploadedFiles)) ? ord.uploadedFiles : [],
+    fileCount: (ord && typeof ord.fileCount === 'number') ? ord.fileCount : ((ord && Array.isArray(ord.uploadedFiles)) ? ord.uploadedFiles.length : 0),
+    origBase: origBase,
+    agreedRaw: agreedRaw || '',
+    base: base,
+    extra: ex,
+    extraAmount: extraAmount,
+    total: total,
+    unitRate: unitRate,
+    isPaid: isPaid
+  };
+}
+
+function formatAdminBytes(bytes) {
+  const b = Number(bytes) || 0;
+  if (b <= 0) return '';
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+  if (b < 1024 * 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + ' MB';
+  return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+}
+
+function openOrderBriefModal() {
+  const s = getAdminOrderSnapshot(currentAdminModalId);
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  setTxt('aobOrderId', '#' + s.cleanId);
+  setTxt('aobCreatedAt', s.createdAt);
+  setTxt('aobProjectTitle', s.projectTitle);
+  setTxt('aobService', s.service);
+  setTxt('aobImages', s.imagesLabel);
+  setTxt('aobFormat', s.format);
+  setTxt('aobDeadline', s.deadline);
+  let priceText = '$' + s.total.toFixed(2) + ' USD';
+  if (s.agreedRaw || s.extraAmount > 0) {
+    const parts = [];
+    parts.push('Base: $' + s.base.toFixed(2));
+    if (s.extraAmount > 0) parts.push('Extra: +$' + s.extraAmount.toFixed(2));
+    priceText += ' (' + parts.join(', ') + ')';
+  }
+  setTxt('aobPrice', priceText);
+  setTxt('aobInstructions', s.instructions);
+
+  const driveWrap = document.getElementById('aobDriveLinkWrap');
+  if (driveWrap) {
+    if (s.driveLink && /^https?:\/\//i.test(s.driveLink.trim())) {
+      driveWrap.innerHTML = '<a href="' + escapeAdminHtml(s.driveLink.trim()) + '" target="_blank" rel="noopener" style="color: #1d4ed8; font-weight: 700; word-break: break-all; text-decoration: underline;">' + escapeAdminHtml(s.driveLink.trim()) + ' ↗</a>';
+    } else if (s.driveLink) {
+      driveWrap.textContent = s.driveLink;
+    } else {
+      driveWrap.textContent = 'No external folder link pasted';
+    }
+  }
+
+  const filesWrap = document.getElementById('aobUploadedFiles');
+  const filesLabel = document.getElementById('aobFileCount');
+  if (filesLabel) filesLabel.textContent = s.fileCount + ' file' + (s.fileCount === 1 ? '' : 's');
+  if (filesWrap) {
+    if (s.uploadedFiles.length > 0) {
+      filesWrap.innerHTML = s.uploadedFiles.map(f => {
+        const fname = (f && typeof f === 'object') ? (f.name || 'file') : String(f);
+        const fsize = (f && typeof f === 'object' && f.size) ? formatAdminBytes(f.size) : '';
+        return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 8px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;">' +
+          '<span style="color:#0b1f33;font-family:monospace;word-break:break-all;">' + escapeAdminHtml(fname) + '</span>' +
+          (fsize ? '<span style="color:#64748b;white-space:nowrap;">' + escapeAdminHtml(fsize) + '</span>' : '') +
+          '</div>';
+      }).join('');
+    } else {
+      filesWrap.innerHTML = '<div style="font-size:12px;color:#64748b;">No direct files listed (check Drive link above).</div>';
+    }
+  }
+
+  const modal = document.getElementById('adminOrderBriefModal');
+  if (modal) { modal.classList.add('open'); modal.style.display = 'flex'; }
+}
+
+function closeOrderBriefModal() {
+  const modal = document.getElementById('adminOrderBriefModal');
+  if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
+}
+
+function copyAdminOrderBrief() {
+  const s = getAdminOrderSnapshot(currentAdminModalId);
+  const filesText = s.uploadedFiles.length > 0
+    ? s.uploadedFiles.map(f => '- ' + ((f && f.name) || f)).join('\n')
+    : 'None listed';
+  const text =
+    'ORDER BRIEF #' + s.cleanId + ' (' + s.createdAt + ')\n' +
+    'Client: ' + s.clientName + ' (' + s.clientEmail + ')\n' +
+    'Project: ' + s.projectTitle + '\n' +
+    'Service: ' + s.service + '\n' +
+    'Image Count: ' + s.imagesLabel + '\n' +
+    'Output Format(s): ' + s.format + '\n' +
+    'Turnaround / SLA: ' + s.deadline + '\n' +
+    'Total Price: $' + s.total.toFixed(2) + ' USD\n' +
+    'Drive / Master Link: ' + (s.driveLink || 'None') + '\n' +
+    'Uploaded Files (' + s.fileCount + '):\n' + filesText + '\n\n' +
+    'Creative Brief & Instructions:\n' + s.instructions;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showAdminToast('✓ Order #' + s.cleanId + ' brief copied!')).catch(() => showAdminToast('⚠️ Could not copy automatically.'));
+  } else {
+    showAdminToast('⚠️ Clipboard not available in this browser.');
+  }
+}
+
+function openAdminInvoicePreviewModal() {
+  const s = getAdminOrderSnapshot(currentAdminModalId);
+  const isStudioTinOn = localStorage.getItem('shoaib_studio_tin_enabled_' + s.cleanId) === '1' || localStorage.getItem('shoaib_studio_tin_enabled_' + currentAdminModalId) === '1';
+  const studioTinVal = (localStorage.getItem('shoaib_studio_tin_val') || '8249-1092-4819').trim();
+  const hasClientTin = !!(s.clientTin && String(s.clientTin).trim() && !/^none/i.test(String(s.clientTin).trim()));
+
+  const sheet = document.getElementById('adminInvoicePreviewSheet');
+  if (!sheet) return;
+
+  const badgeHtml = s.isPaid
+    ? '<span style="display:inline-block;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:0.06em;background:#ecfdf5;color:#065f46;border:1px solid #86efac;">PAID ✓</span>'
+    : '<span style="display:inline-block;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:0.06em;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;">UNPAID</span>';
+
+  const studioTinHtml = (isStudioTinOn && studioTinVal)
+    ? '<div style="margin-top:6px;display:inline-block;font-size:11.5px;background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:3px 9px;color:#166534;"><strong>Studio TIN:</strong> ' + escapeAdminHtml(studioTinVal) + '</div>'
+    : '';
+
+  const clientTinHtml = hasClientTin
+    ? '<div style="margin-top:8px;display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 9px;font-size:11.5px;color:#0f172a;"><strong>Tax ID / TIN:</strong> ' + escapeAdminHtml(s.clientTin) + '</div>'
+    : '';
+
+  const extraRowHtml = (s.extraAmount > 0)
+    ? '<tr>' +
+        '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;"><strong>' + escapeAdminHtml((s.extra && s.extra.desc) || 'Additional Revision / Extra Work Fee') + '</strong></td>' +
+        '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#334155;">' + escapeAdminHtml((s.extra && s.extra.qty) || 1) + '</td>' +
+        '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#334155;">$' + Number((s.extra && s.extra.rate) || s.extraAmount).toFixed(2) + '</td>' +
+        '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;">$' + s.extraAmount.toFixed(2) + '</td>' +
+      '</tr>'
+    : '';
+
+  sheet.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid #e2e8f0;">' +
+      '<div>' +
+        '<div style="font-size:20px;font-weight:900;letter-spacing:0.04em;color:#0b1f33;">RETOUCHER SHOAIB<sup>&reg;</sup></div>' +
+        '<div style="font-size:12.5px;color:#64748b;margin-top:2px;">Commercial Post-Production Studio</div>' +
+        '<div style="font-size:11.5px;color:#475569;margin-top:4px;">Saw Mill Road, Ghatail, Bangladesh</div>' +
+        '<div style="font-size:11.5px;color:#2563eb;margin-top:2px;">https://retouchershoaib.com/</div>' +
+        '<div style="font-size:11.5px;color:#475569;margin-top:2px;">Email: contact@retouchershoaib.com &bull; WhatsApp: +880 1710-763251</div>' +
+        studioTinHtml +
+      '</div>' +
+      '<div style="text-align:right;">' +
+        '<div style="font-size:19px;font-weight:800;color:#0f172a;">INVOICE #RS-2026-' + escapeAdminHtml(s.cleanId) + '</div>' +
+        '<div style="margin-top:6px;">' + badgeHtml + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">' +
+      '<div>' +
+        '<div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;font-weight:800;color:#64748b;margin-bottom:4px;">Billed To</div>' +
+        '<div style="font-size:13px;line-height:1.55;color:#0f172a;">' +
+          '<strong>' + escapeAdminHtml(s.clientName) + '</strong><br>' +
+          escapeAdminHtml(s.clientCompany) + '<br>' +
+          escapeAdminHtml(s.clientEmail) + '<br>' +
+          '<span style="color:#475569;">' + escapeAdminHtml(s.clientAddress) + '</span>' +
+        '</div>' +
+        clientTinHtml +
+      '</div>' +
+      '<div style="text-align:right;">' +
+        '<div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;font-weight:800;color:#64748b;margin-bottom:4px;">Invoice Details</div>' +
+        '<div style="font-size:12.5px;line-height:1.65;color:#0f172a;">' +
+          '<strong>Issue Date:</strong> ' + escapeAdminHtml(s.createdAt) + '<br>' +
+          '<strong>Order ID:</strong> #' + escapeAdminHtml(s.cleanId) + '<br>' +
+          '<strong>Format:</strong> ' + escapeAdminHtml(s.format) + '<br>' +
+          '<strong>Terms:</strong> Inspect Files First, Pay After' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:18px 0 14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;align-items:center;">' +
+      '<div><div style="font-size:10px;text-transform:uppercase;font-weight:800;color:#64748b;">Project Name</div><div style="font-size:14px;font-weight:800;color:#0f172a;">' + escapeAdminHtml(s.projectTitle) + '</div><div style="font-size:11px;color:#64748b;">' + escapeAdminHtml(s.service) + '</div></div>' +
+      '<div><div style="font-size:10px;text-transform:uppercase;font-weight:800;color:#64748b;">Quantity</div><div style="font-size:14px;font-weight:800;color:#2563eb;">' + escapeAdminHtml(s.imagesLabel) + '</div></div>' +
+      '<div><div style="font-size:10px;text-transform:uppercase;font-weight:800;color:#64748b;">Rate</div><div style="font-size:14px;font-weight:800;color:#059669;">$' + s.unitRate.toFixed(2) + ' / img</div></div>' +
+      '<div><div style="font-size:10px;text-transform:uppercase;font-weight:800;color:#64748b;">SLA</div><div style="font-size:12.5px;font-weight:800;color:#475569;">' + escapeAdminHtml(s.deadline) + '</div></div>' +
+    '</div>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:12.5px;">' +
+      '<thead><tr style="background:#f1f5f9;">' +
+        '<th style="text-align:left;padding:9px 8px;color:#475569;font-size:11px;text-transform:uppercase;">Description</th>' +
+        '<th style="text-align:right;padding:9px 8px;color:#475569;font-size:11px;text-transform:uppercase;">Qty</th>' +
+        '<th style="text-align:right;padding:9px 8px;color:#475569;font-size:11px;text-transform:uppercase;">Rate</th>' +
+        '<th style="text-align:right;padding:9px 8px;color:#475569;font-size:11px;text-transform:uppercase;">Amount</th>' +
+      '</tr></thead>' +
+      '<tbody>' +
+        '<tr>' +
+          '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;"><strong>' + escapeAdminHtml(s.projectTitle) + '</strong><br><span style="font-size:11.5px;color:#64748b;">' + escapeAdminHtml(s.service) + ' (' + escapeAdminHtml(s.format) + ')</span></td>' +
+          '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#334155;">' + escapeAdminHtml(s.rawCount) + '</td>' +
+          '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;color:#334155;">$' + s.unitRate.toFixed(2) + '</td>' +
+          '<td style="padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;">$' + s.base.toFixed(2) + '</td>' +
+        '</tr>' +
+        extraRowHtml +
+      '</tbody>' +
+    '</table>' +
+    '<div style="display:flex;justify-content:flex-end;margin-top:14px;">' +
+      '<div style="width:260px;font-size:13px;">' +
+        '<div style="display:flex;justify-content:space-between;padding:4px 0;color:#475569;"><span>Subtotal</span><strong>$' + s.total.toFixed(2) + '</strong></div>' +
+        '<div style="display:flex;justify-content:space-between;padding:8px 0 0;margin-top:4px;border-top:2px solid #0b1f33;font-size:15px;color:#0b1f33;"><span>' + (s.isPaid ? 'Total Paid' : 'Total Payable') + '</span><strong>$' + s.total.toFixed(2) + ' USD</strong></div>' +
+      '</div>' +
+    '</div>';
+
+  const modal = document.getElementById('adminInvoicePreviewModal');
+  if (modal) { modal.classList.add('open'); modal.style.display = 'flex'; }
+}
+
+function closeAdminInvoicePreviewModal() {
+  const modal = document.getElementById('adminInvoicePreviewModal');
+  if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
+}
+
+function printAdminInvoicePreview() {
+  const sheet = document.getElementById('adminInvoicePreviewSheet');
+  if (!sheet) return;
+  const s = getAdminOrderSnapshot(currentAdminModalId);
+  const w = window.open('', '_blank', 'width=860,height=900');
+  if (!w) { showAdminToast('⚠️ Please allow pop-ups to print the invoice.'); return; }
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Invoice #RS-2026-' + escapeAdminHtml(s.cleanId) + '</title><style>body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:32px;color:#0f172a;max-width:780px;margin:0 auto;}@media print{body{padding:12px;}}</style></head><body>' + sheet.innerHTML + '</body></html>');
+  w.document.close();
+  w.focus();
+  setTimeout(() => { w.print(); }, 250);
 }
 
 function toggleStudioTinInModal() {
@@ -4725,14 +5005,14 @@ function saveStudioTin() {
       </div>
     </div>
 
-    <!-- CREATIVE BRIEF & INSTRUCTIONS BOX -->
-    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-      <div style="font-size: 11px; text-transform: uppercase; color: #4c5e70; font-weight: 700; margin-bottom: 6px;">
-        📝 Creative Brief &amp; Retouching Instructions:
-      </div>
-      <div id="cdmInstructions" style="font-size: 12px; color: #0b1f33; max-height: 110px; overflow-y: auto; line-height: 1.5; white-space: pre-wrap;">
-        Clean dust, micro scratches on metal surface, preserve natural diamond facets.
-      </div>
+    <!-- ORDER BRIEF & LIVE INVOICE PREVIEW ACTIONS -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+      <button type="button" class="btn sm" onclick="openOrderBriefModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0b1f33; color: #ffffff; font-size: 12px; padding: 10px; border: none; font-weight: 700;">
+        📋 Order Brief
+      </button>
+      <button type="button" class="btn sm" onclick="openAdminInvoicePreviewModal()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: #0f8f5c; color: #ffffff; font-size: 12px; padding: 10px; border: none; font-weight: 700;">
+        🧾 View Invoice
+      </button>
     </div>
 
     <!-- STUDIO TIN TOGGLE & EXTRA FEE ACTIONS -->
@@ -4918,6 +5198,100 @@ function saveStudioTin() {
       <button type="button" class="btn green sm" onclick="confirmPaymentFromModal()" style="font-weight: 800; padding: 10px 18px;">
         ✓ Confirm &amp; Mark as PAID
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     FULL ORDER BRIEF MODAL (READ-ONLY ADMIN VIEW)
+     ======================================================== -->
+<div class="modal" id="adminOrderBriefModal" onclick="if(event.target === this) closeOrderBriefModal()" style="z-index: 10060;">
+  <div class="modal-box" style="max-width: 640px;">
+    <button class="modal-close" onclick="closeOrderBriefModal()">✕</button>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; padding-right: 28px;">
+      <h3 style="font-size: 18px; font-weight: 800; color: #0b1f33;">📋 Full Order Form Brief</h3>
+      <span id="aobOrderId" style="font-family: monospace; font-size: 13px; font-weight: 800; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 99px;">#-</span>
+    </div>
+    <p style="font-size: 12.5px; color: #4c5e70; margin-bottom: 14px;">
+      Everything submitted by the client on the order form (read-only view).
+    </p>
+
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 14px; margin-bottom: 12px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Project Title</div>
+          <strong id="aobProjectTitle" style="color: #0b1f33;">-</strong>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Service Category</div>
+          <strong id="aobService" style="color: #0b1f33;">-</strong>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Image Count</div>
+          <strong id="aobImages" style="color: #2563eb;">-</strong>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Desired Output Format(s)</div>
+          <strong id="aobFormat" style="color: #0b1f33;">-</strong>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Turnaround / SLA</div>
+          <strong id="aobDeadline" style="color: #0b1f33;">-</strong>
+        </div>
+        <div>
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Budget / Total Price</div>
+          <strong id="aobPrice" style="color: #065f46;">-</strong>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Order Submitted Date</div>
+          <span id="aobCreatedAt" style="color: #334155; font-weight: 600;">-</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
+      <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 4px;">Client Master Files / Drive Folder Link</div>
+      <div id="aobDriveLinkWrap" style="font-size: 12.5px; color: #334155;">-</div>
+    </div>
+
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700;">Uploaded Files List</div>
+        <span id="aobFileCount" style="font-size: 11px; font-weight: 700; color: #475569;">0 files</span>
+      </div>
+      <div id="aobUploadedFiles" style="display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto;"></div>
+    </div>
+
+    <div style="background: #f8faf3; border: 1px solid rgba(11, 31, 51, 0.14); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
+      <div style="font-size: 10.5px; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 6px;">Creative Brief &amp; Retouching Instructions</div>
+      <div id="aobInstructions" style="font-size: 13px; color: #0b1f33; max-height: 160px; overflow-y: auto; line-height: 1.55; white-space: pre-wrap;">-</div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="btn sm outline" onclick="copyAdminOrderBrief()">📋 Copy Brief</button>
+      <button type="button" class="btn sm" onclick="closeOrderBriefModal()" style="background: #0b1f33; color: #fff; border: none;">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     READ-ONLY CLIENT INVOICE PREVIEW MODAL
+     ======================================================== -->
+<div class="modal" id="adminInvoicePreviewModal" onclick="if(event.target === this) closeAdminInvoicePreviewModal()" style="z-index: 10060;">
+  <div class="modal-box" style="max-width: 760px;">
+    <button class="modal-close" onclick="closeAdminInvoicePreviewModal()">✕</button>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-right: 28px; flex-wrap: wrap;">
+      <div>
+        <h3 style="font-size: 18px; font-weight: 800; color: #0b1f33;">🧾 Client Invoice Preview (Read-Only)</h3>
+        <p style="font-size: 12px; color: #64748b;">Exact live view of what the client sees inside their portal invoice.</p>
+      </div>
+      <button type="button" class="btn sm" onclick="printAdminInvoicePreview()" style="background: #1d4ed8; color: #ffffff; border: none; font-weight: 700;">🖨️ Print / Save PDF</button>
+    </div>
+
+    <div id="adminInvoicePreviewSheet" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 22px; margin-bottom: 16px;"></div>
+
+    <div style="display: flex; justify-content: flex-end;">
+      <button type="button" class="btn sm outline" onclick="closeAdminInvoicePreviewModal()">Close</button>
     </div>
   </div>
 </div>
