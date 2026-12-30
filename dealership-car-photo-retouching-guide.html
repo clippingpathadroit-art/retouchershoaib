@@ -302,12 +302,12 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
   .art-byline-tags{margin-left:0;}
 }
 
-/* === Interactive Martini Porsche Before/After Slider & 200% Split Zoom Loupe === */
+/* === Shared Service-Page Martini Porsche Before/After Slider === */
 .car-ba-card{background:#121215;border:1px solid #282830;border-radius:18px;overflow:hidden;margin:28px 0 36px;box-shadow:0 20px 54px rgba(0,0,0,.42);}
-.car-ba-head{padding:16px 20px;border-bottom:1px solid #26262e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
-.car-ba-head small{color:#c8f135;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;}
-.car-ba-head strong{color:#fff;font-family:var(--display);font-size:18px;}
-.car-ba-stage{position:relative;width:100%;aspect-ratio:1600 / 498;overflow:hidden;background:#1a1a1f;--p:50%;user-select:none;touch-action:pan-y;}
+.car-ba-head{padding:14px 20px;border-bottom:1px solid #26262e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.car-ba-head small{color:#c8f135;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;}
+.car-ba-head strong{color:#fff;font-family:var(--display);font-size:17.5px;}
+.car-ba-stage{position:relative;width:100%;aspect-ratio:1024 / 319;overflow:hidden;background:#1a1a1f;--p:50%;user-select:none;touch-action:pan-y;}
 .car-ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block;}
 .car-ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p));}
 .car-ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#c8f135;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 14px rgba(200,241,53,.75);}
@@ -316,7 +316,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
 .car-ba-tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;z-index:3;}
 .car-ba-tag.b{left:12px;background:rgba(15,15,18,.78);color:#ff8f87;border:1px solid rgba(255,143,135,.4);}
 .car-ba-tag.a{right:12px;background:rgba(15,15,18,.78);color:#c8f135;border:1px solid rgba(200,241,53,.45);}
-.car-ba-foot{padding:12px 20px;font-size:13px;color:#a8a8a2;border-top:1px solid #26262e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;}
+.car-ba-foot{padding:11px 20px;font-size:13px;color:#a8a8a2;border-top:1px solid #26262e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;}
 
 /* === Minimal Single-Screen 200%-300% Zoom Inspector === */
 .loupe-shell{max-width:min(820px,calc((100vh - 210px) * 1.328));min-width:0;background:#121215;border:1px solid #282830;border-radius:18px;overflow:hidden;margin:44px auto 52px;box-shadow:0 22px 58px rgba(0,0,0,.46);}
@@ -525,9 +525,9 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
         <span style="font-size:12px;color:#a8a8a2;">Drag left / right to compare</span>
       </div>
       <div class="car-ba-stage" id="porscheBaStage">
-        <img src="/assets/article_images/porsche-side-before.webp" alt="Martini Porsche 936 race car side profile in a crowded paddock surrounded by spectators, power cables, plugs, and a red spray can" width="1600" height="498" loading="lazy" decoding="async">
+        <img src="/assets/agency_showcase/martini-porsche-retouching-before.webp" alt="Martini Porsche 936 race car side profile in a crowded paddock surrounded by spectators, power cables, plugs, and a red spray can" width="1024" height="319" loading="lazy" decoding="async">
         <div class="car-ba-after">
-          <img src="/assets/article_images/porsche-side-after.webp" alt="Martini Porsche 936 race car isolated by hand on a clean neutral grey studio backdrop with crisp Pen Tool edges, balanced white paint, and realistic tire contact shadow" width="1600" height="498" loading="lazy" decoding="async">
+          <img src="/assets/agency_showcase/martini-porsche-retouching-after.webp" alt="Martini Porsche 936 race car isolated by hand on a clean neutral grey studio backdrop with crisp Pen Tool edges, balanced white paint, and realistic tire contact shadow" width="1024" height="319" loading="lazy" decoding="async">
         </div>
         <div class="car-ba-line" aria-hidden="true"></div>
         <span class="car-ba-tag b">Before &bull; Paddock</span>
@@ -535,7 +535,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
         <input id="porscheBaRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare raw paddock Porsche photo and retouched studio Porsche photo">
       </div>
       <div class="car-ba-foot">
-        <span>Real human Pen Tool cutout &bull; Cables, plugs, crowd &amp; spray can removed &bull; Sponsor decals untouched</span>
+        <span>Shared case study from <a href="/automotive-photo-retouching" style="color:#c8f135;text-decoration:underline;text-underline-offset:3px;">Automotive Retouching</a> &bull; Cables, crowd &amp; tent removed</span>
         <strong id="porscheBaOut" style="color:#c8f135;">50%</strong>
       </div>
     </div>
@@ -809,7 +809,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
     });
   });
 
-  // Martini Porsche Side Profile Before/After Slider
+  // Martini Porsche Side Profile Before/After Slider (shared service-page image)
   var baStage = document.getElementById('porscheBaStage');
   var baRange = document.getElementById('porscheBaRange');
   var baOut = document.getElementById('porscheBaOut');
