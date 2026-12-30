@@ -309,7 +309,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
 .car-ba-head strong{color:#fff;font-family:var(--display);font-size:18px;}
 .car-ba-stage{position:relative;width:100%;aspect-ratio:1600 / 498;overflow:hidden;background:#1a1a1f;--p:50%;user-select:none;touch-action:pan-y;}
 .car-ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block;}
-.car-ba-after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0);}
+.car-ba-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p));}
 .car-ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#c8f135;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 14px rgba(200,241,53,.75);}
 .car-ba-line::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#c8f135;color:#0a0a0b;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.55);}
 .car-ba-stage input[type="range"]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;}
@@ -830,14 +830,37 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
   var cZooms = [].slice.call(document.querySelectorAll('.loupe-seg.zoom button'));
   var BEF_URL = '/assets/article_images/porsche-detail-v2-before.webp';
   var AFT_URL = '/assets/article_images/porsche-detail-v2-after.webp';
+  var BEF_HD_URL = '/assets/article_images/porsche-detail-hd-before.webp';
+  var AFT_HD_URL = '/assets/article_images/porsche-detail-hd-after.webp';
+  var hdReady = { before: false, after: false };
+  var hdLoading = { before: false, after: false };
   var cMode = 'after';
   var cZoom = 2.5;
   var cx = 76, cy = 72;
 
+  function activeLensUrl(){
+    if(cMode === 'before') return hdReady.before ? BEF_HD_URL : BEF_URL;
+    return hdReady.after ? AFT_HD_URL : AFT_URL;
+  }
+  function ensureHd(mode){
+    if(hdReady[mode] || hdLoading[mode]) return;
+    hdLoading[mode] = true;
+    var im = new Image();
+    im.onload = function(){
+      hdReady[mode] = true;
+      hdLoading[mode] = false;
+      if(cMode === mode){
+        applyLensImage();
+        updateCarLoupe(cx, cy);
+      }
+    };
+    im.onerror = function(){ hdLoading[mode] = false; };
+    im.src = mode === 'before' ? BEF_HD_URL : AFT_HD_URL;
+  }
   function applyLensImage(){
     if(!cLens || !cStage) return;
     cStage.classList.toggle('is-before', cMode === 'before');
-    cLens.style.backgroundImage = 'url("' + (cMode === 'before' ? BEF_URL : AFT_URL) + '")';
+    cLens.style.backgroundImage = 'url("' + activeLensUrl() + '")';
   }
   function updateCarLoupe(px, py){
     if(!cStage || !cLens) return;
@@ -861,6 +884,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
       cModes.forEach(function(b){ b.classList.toggle('active', b === btn); });
       applyLensImage();
       updateCarLoupe(cx, cy);
+      ensureHd(cMode);
     });
   });
   cZooms.forEach(function(btn){
@@ -870,6 +894,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
         cZoom = z;
         cZooms.forEach(function(b){ b.classList.toggle('active', b === btn); });
         updateCarLoupe(cx, cy);
+        ensureHd(cMode);
       }
     });
   });
@@ -878,6 +903,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
       cSpots.forEach(function(b){ b.classList.toggle('active', b === btn); });
       updateCarLoupe(Number(btn.dataset.x), Number(btn.dataset.y));
       if(cNote && btn.dataset.note) cNote.textContent = btn.dataset.note;
+      ensureHd(cMode);
     });
   });
   if(cStage){
@@ -886,6 +912,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
       im.addEventListener('load', function(){ updateCarLoupe(cx, cy); });
     });
     function onPointer(e){
+      ensureHd(cMode);
       var r = cStage.getBoundingClientRect();
       updateCarLoupe(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
     }
