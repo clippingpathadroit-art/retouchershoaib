@@ -2,8 +2,9 @@
   var path = (window.location.pathname || '/').replace(/\.html$/, '') || '/';
   if (path !== '/' && path.endsWith('/')) path = path.slice(0, -1);
 
+  var pLower = (window.location.pathname || '').toLowerCase();
   var isDe = (document.documentElement.lang || '').toLowerCase() === 'de' ||
-             (window.location.pathname || '').indexOf('/de') !== -1;
+             pLower === '/de' || pLower.indexOf('/de/') === 0;
 
   // Desktop Services Dropdown ARIA + Click/Escape Support
   document.querySelectorAll('[data-nav-drop]').forEach(function(drop){
