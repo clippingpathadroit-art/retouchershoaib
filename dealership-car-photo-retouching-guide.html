@@ -318,39 +318,36 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
 .car-ba-tag.a{right:12px;background:rgba(15,15,18,.78);color:#c8f135;border:1px solid rgba(200,241,53,.45);}
 .car-ba-foot{padding:12px 20px;font-size:13px;color:#a8a8a2;border-top:1px solid #26262e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;}
 
-.loupe-shell{background:#121215;border:1px solid #282830;border-radius:20px;overflow:hidden;margin:30px 0 38px;box-shadow:0 24px 60px rgba(0,0,0,.45);}
-.loupe-head{padding:18px 22px;border-bottom:1px solid #26262e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.loupe-head small{display:block;color:#c8f135;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
-.loupe-head h3{margin:0;font-family:var(--display);font-size:20px;color:#fff;}
-.loupe-spots{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 22px;background:rgba(255,255,255,.02);border-bottom:1px solid #26262e;}
-.loupe-spots span{font-size:11.5px;color:#9a9a94;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-right:4px;}
-.car-spot-btn{padding:6px 12px;border-radius:999px;border:1px solid #30303a;background:transparent;color:#c8c8c2;font:600 12.5px var(--body);cursor:pointer;transition:all .18s;}
+/* === Minimal Single-Screen 200%-300% Zoom Inspector === */
+.loupe-shell{max-width:700px;background:#121215;border:1px solid #282830;border-radius:18px;overflow:hidden;margin:28px auto 34px;box-shadow:0 20px 54px rgba(0,0,0,.44);}
+.loupe-head{padding:12px 16px;border-bottom:1px solid #26262e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.loupe-head small{display:block;color:#c8f135;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:2px;}
+.loupe-head h3{margin:0;font-family:var(--display);font-size:16.5px;line-height:1.2;color:#fff;}
+.loupe-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.loupe-seg{display:inline-flex;background:#1a1a20;border:1px solid #2c2c35;border-radius:999px;padding:3px;gap:2px;}
+.loupe-seg button{border:0;background:transparent;color:#b8b8b2;font:700 11.5px/1 var(--body);padding:6px 11px;border-radius:999px;cursor:pointer;transition:all .16s;white-space:nowrap;}
+.loupe-seg button:hover{color:#fff;}
+.loupe-seg button.active{background:#c8f135;color:#0a0a0b;}
+.loupe-seg.mode button[data-mode="before"].active{background:#ff8f87;color:#0a0a0b;}
+.car-loupe-stage{position:relative;width:100%;aspect-ratio:1328 / 860;overflow:hidden;cursor:crosshair;background:#18181c;user-select:none;touch-action:none;}
+.car-loupe-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:opacity .18s ease;}
+.car-loupe-stage img.bef-img{opacity:0;}
+.car-loupe-stage img.aft-img{opacity:1;}
+.car-loupe-stage.is-before img.bef-img{opacity:1;}
+.car-loupe-stage.is-before img.aft-img{opacity:0;}
+.car-zoom-lens{position:absolute;width:168px;height:168px;border-radius:50%;border:2px solid #c8f135;transform:translate(-50%,-50%);pointer-events:none;background-repeat:no-repeat;background-color:#111;box-shadow:0 12px 34px rgba(0,0,0,.68),0 0 0 1px rgba(200,241,53,.28);z-index:4;left:76%;top:75%;transition:border-color .18s ease,box-shadow .18s ease;}
+.car-loupe-stage.is-before .car-zoom-lens{border-color:#ff8f87;box-shadow:0 12px 34px rgba(0,0,0,.68),0 0 0 1px rgba(255,143,135,.32);}
+.loupe-spots{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#141418;border-top:1px solid #26262e;}
+.loupe-spot-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.car-spot-btn{padding:6px 11px;border-radius:999px;border:1px solid #30303a;background:transparent;color:#c8c8c2;font:600 12px/1 var(--body);cursor:pointer;transition:all .16s;}
 .car-spot-btn:hover{border-color:#c8f135;color:#fff;}
 .car-spot-btn.active{background:#c8f135;color:#0a0a0b;border-color:#c8f135;}
-.car-loupe-wrap{padding:18px 20px 10px;display:flex;justify-content:center;}
-.car-loupe-stage{position:relative;width:100%;max-width:540px;aspect-ratio:960 / 1445;border-radius:14px;overflow:hidden;border:1px solid #2f2f38;--csplit:50%;cursor:crosshair;background:#111;}
-.car-loupe-layer{position:absolute;inset:0;}
-.car-loupe-layer img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
-.car-loupe-layer.after{clip-path:inset(0 calc(100% - var(--csplit)) 0 0);}
-.car-loupe-div{position:absolute;top:0;bottom:0;left:var(--csplit);width:2px;background:#c8f135;transform:translateX(-1px);pointer-events:none;z-index:2;}
-.car-zoom-lens{position:absolute;width:176px;height:176px;border-radius:50%;border:2px solid #c8f135;transform:translate(-50%,-50%);overflow:hidden;display:flex;pointer-events:none;box-shadow:0 12px 34px rgba(0,0,0,.72);z-index:4;left:50%;top:42%;}
-.car-lens-half{width:50%;height:100%;background-repeat:no-repeat;position:relative;}
-.car-lens-half.bef{border-right:1.5px solid #c8f135;}
-.car-lens-cap{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(10,10,11,.8);color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;}
-.car-lens-half.aft .car-lens-cap{color:#c8f135;}
-.car-lens-badge{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:rgba(10,10,11,.85);color:#c8f135;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;white-space:nowrap;z-index:2;letter-spacing:.06em;}
-.car-loupe-scrub{padding:8px 22px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:#b4b4ae;}
-.car-loupe-scrub input[type="range"]{flex:1;accent-color:#c8f135;cursor:pointer;}
-.car-swatches{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 22px 22px;}
-.car-swatch{background:#18181d;border:1px solid #2b2b34;border-radius:12px;overflow:hidden;}
-.car-swatch-head{padding:9px 12px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-bottom:1px solid #26262e;}
-.car-swatch-head.b{color:#ff8f87;}
-.car-swatch-head.a{color:#c8f135;}
-.car-swatch-box{width:100%;height:118px;background-repeat:no-repeat;background-color:#111;}
-.car-swatch-note{padding:9px 12px;font-size:12.5px;color:#c2c2bc;line-height:1.45;}
+.loupe-hint{font-size:12px;color:#9a9a94;margin:0;}
 @media(max-width:640px){
-  .car-swatches{grid-template-columns:1fr;}
-  .car-zoom-lens{width:136px;height:136px;}
+  .loupe-head{padding:11px 14px;}
+  .car-zoom-lens{width:124px;height:124px;}
+  .loupe-spots{padding:10px 14px;}
+  .loupe-hint{width:100%;}
 }
 </style>
 </head>
@@ -518,11 +515,6 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
     <p>For clean dealership composites and print campaigns, draw the primary silhouette with the Photoshop <strong>Pen Tool (<code>P</code>)</strong>. Smooth Bezier curves follow stamped sheet metal naturally, with zero jagged stair-stepping along hood gaps or wheel arches. Keep your outline roughly half a pixel inside reflective chrome edges so bright outdoor sky fringing does not bleed as a white halo once the car sits on a darker studio floor. Save separate sub-paths for the wheel spoke openings and the tinted window glass if you need background walls showing slightly through transparent windows.</p>
     <p>It is the same edge-discipline we rely on for reflective eyewear and <a href="/ecommerce-product-retouching">e-commerce product packshots</a>, and even tighter tolerances in <a href="/how-to-edit-jewelry-photos-in-photoshop">jewelry retouching</a>. When a buyer clicks to zoom into a wheel or side mirror on a desktop listing, crisp curved vectors hold up cleanly while fuzzy AI masks fall apart.</p>
 
-    <figure class="art-figure">
-      <img src="/assets/article_images/dealership-car-before-after.webp" alt="Side-by-side comparison of a silver SUV on a cluttered outdoor dealership lot with windshield glare next to the same SUV cleanly placed on a seamless light-grey studio floor with clear glass" width="1200" height="675" loading="lazy" decoding="async">
-      <figcaption>Left: raw outdoor lot shot with utility poles, yellow parking stripes, harsh windshield glare, and messy door reflections. Right: clean studio floor swap, clear cabin visibility, smooth highlight band, and grounded contact shadows.</figcaption>
-    </figure>
-
     <div class="car-ba-card">
       <div class="car-ba-head">
         <div>
@@ -557,53 +549,37 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
     </ul>
     <p>Once clutter is gone, shape the existing body contours with subtle Dodge and Burn on a 50 percent grey Soft Light layer. Just a small lift along the crease lines and slight darkening near the lower rocker panel brings back showroom dimension without altering the true factory paint shade. That same restraint matters with dark apparel too, as covered in our guide on <a href="/how-to-photograph-black-clothing">photographing black clothing without losing detail</a>.</p>
 
-    <section class="loupe-shell" aria-label="Interactive 200% zoom inspector for automotive reflection and decal retouching">
+    <section class="loupe-shell" aria-label="Interactive 200% to 300% zoom inspector for automotive reflection and decal retouching">
       <div class="loupe-head">
         <div>
-          <small>Interactive 200% Zoom Inspector &bull; Real Portfolio Proof</small>
-          <h3>Inspect Reflection Cleanup &amp; Crisp Decals Up Close</h3>
+          <small>Real Portfolio Proof &bull; 200%&ndash;300% Zoom</small>
+          <h3>Martini Porsche 936 Detail Inspector</h3>
         </div>
-        <span style="font-size:12px;color:#a8a8a2;">Hover or tap any hotspot</span>
+        <div class="loupe-controls">
+          <div class="loupe-seg mode" role="group" aria-label="Toggle before or after image">
+            <button type="button" data-mode="before">Before</button>
+            <button type="button" class="active" data-mode="after">After</button>
+          </div>
+          <div class="loupe-seg zoom" role="group" aria-label="Select magnification level">
+            <button type="button" data-zoom="2">200%</button>
+            <button type="button" class="active" data-zoom="2.5">250%</button>
+            <button type="button" data-zoom="3">300%</button>
+          </div>
+        </div>
+      </div>
+      <div class="car-loupe-stage" id="carLoupeStage">
+        <img class="bef-img" src="/assets/article_images/porsche-detail-before.webp" alt="Raw close-up of Martini Porsche 936 bodywork showing crowd legs behind the cockpit and bright orange tent reflection across the red and blue stripes" width="1328" height="860" loading="lazy" decoding="async">
+        <img class="aft-img" src="/assets/article_images/porsche-detail-after.webp" alt="Retouched close-up of Martini Porsche 936 bodywork on neutral grey backdrop with clean stripe reflections and sharp MARTINI, Chopard, and Turbolader decals" width="1328" height="860" loading="lazy" decoding="async">
+        <div class="car-zoom-lens" id="carZoomLens" aria-hidden="true"></div>
       </div>
       <div class="loupe-spots">
-        <span>Inspect:</span>
-        <button type="button" class="car-spot-btn active" data-x="55" data-y="43" data-note="Curved Martini stripe: harsh orange tent and crowd leg reflections removed cleanly while preserving smooth metallic gloss and exact sponsor typography.">Stripe Reflection</button>
-        <button type="button" class="car-spot-btn" data-x="45" data-y="13" data-note="Upper airbox fin: MARTINI decal stays razor-sharp with clean neutral white paint and zero halo fringes from the removed paddock background.">MARTINI Decal</button>
-        <button type="button" class="car-spot-btn" data-x="58" data-y="32" data-note="Body logos: fine Chopard, Turbolader, and Teletron decals remain crisp and legible with natural shading intact.">Chopard &amp; Logos</button>
-        <button type="button" class="car-spot-btn" data-x="69" data-y="23" data-note="Open cockpit: spectator legs behind the windshield removed cleanly while preserving analog gauges, switches, and steering wheel detail.">Cockpit Detail</button>
-      </div>
-      <div class="car-loupe-wrap">
-        <div class="car-loupe-stage" id="carLoupeStage">
-          <div class="car-loupe-layer before">
-            <img src="/assets/article_images/porsche-detail-before.webp" alt="Raw close-up of Martini Porsche 936 rear bodywork with crowd legs behind the cockpit and bright orange tent reflection across the red and blue racing stripes" width="960" height="1445" loading="lazy" decoding="async">
-          </div>
-          <div class="car-loupe-layer after">
-            <img src="/assets/article_images/porsche-detail-after.webp" alt="Retouched close-up of Martini Porsche 936 bodywork on neutral grey backdrop with clean stripe reflections and sharp MARTINI, Chopard, and Turbolader decals" width="960" height="1445" loading="lazy" decoding="async">
-          </div>
-          <div class="car-loupe-div" aria-hidden="true"></div>
-          <div class="car-zoom-lens" id="carZoomLens" aria-hidden="true">
-            <div class="car-lens-badge">200% SPLIT LENS</div>
-            <div class="car-lens-half bef" id="carLensBef"><span class="car-lens-cap">Before</span></div>
-            <div class="car-lens-half aft" id="carLensAft"><span class="car-lens-cap">After</span></div>
-          </div>
+        <div class="loupe-spot-list">
+          <button type="button" class="car-spot-btn active" data-x="76" data-y="75" data-note="Tent glare removed from red &amp; blue stripe">Stripe</button>
+          <button type="button" class="car-spot-btn" data-x="44" data-y="26" data-note="Crisp MARTINI decal, zero cutout halo">MARTINI</button>
+          <button type="button" class="car-spot-btn" data-x="59" data-y="72" data-note="Sharp Chopard &amp; Turbolader lettering">Chopard</button>
+          <button type="button" class="car-spot-btn" data-x="70" data-y="44" data-note="Crowd removed behind cockpit gauges">Cockpit</button>
         </div>
-      </div>
-      <div class="car-loupe-scrub">
-        <label for="carSplitRange">Split divider</label>
-        <input id="carSplitRange" type="range" min="0" max="100" value="50" aria-label="Adjust before and after divider on Porsche close-up">
-        <output id="carSplitOut" for="carSplitRange">50%</output>
-      </div>
-      <div class="car-swatches">
-        <div class="car-swatch">
-          <div class="car-swatch-head b"><span>Before @ 200%</span><span>Raw Paddock</span></div>
-          <div class="car-swatch-box" id="carSwBef"></div>
-          <div class="car-swatch-note" id="carSwNote">Curved Martini stripe: harsh orange tent and crowd leg reflections removed cleanly while preserving smooth metallic gloss and exact sponsor typography.</div>
-        </div>
-        <div class="car-swatch">
-          <div class="car-swatch-head a"><span>After @ 200%</span><span>Studio Finish</span></div>
-          <div class="car-swatch-box" id="carSwAft"></div>
-          <div class="car-swatch-note">Distracting reflections cleared by hand on clean Photoshop layers with every letter, rivet, and seam untouched.</div>
-        </div>
+        <p class="loupe-hint" id="carSpotNote">Tent glare removed from red &amp; blue stripe</p>
       </div>
     </section>
 
@@ -683,6 +659,11 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
         </tbody>
       </table>
     </div>
+
+    <figure class="art-figure">
+      <img src="/assets/article_images/dealership-car-before-after.webp" alt="Side-by-side comparison of a silver SUV on a cluttered outdoor dealership lot with windshield glare next to the same SUV cleanly placed on a seamless light-grey studio floor with clear glass" width="1200" height="675" loading="lazy" decoding="async">
+      <figcaption>Left: raw outdoor lot shot with utility poles, yellow parking stripes, harsh windshield glare, and messy door reflections. Right: clean studio floor swap, clear cabin visibility, smooth highlight band, and grounded contact shadows.</figcaption>
+    </figure>
 
     <h2 class="art-sec-h2" id="compliance-rules"><span class="sec-num">07</span><span>Dealership Ethics &amp; Pre-Upload Checklist</span></h2>
     <p>Trust sells cars, especially when buyers travel across town or purchase sight-unseen online. Professional automotive retouching separates visual housekeeping from hiding physical flaws. Follow this clear line on every used or certified pre-owned batch:</p>
@@ -839,69 +820,64 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
     });
   }
 
-  // Martini Porsche 200% Split Zoom Loupe + Synced Dual Swatches
+  // Martini Porsche Minimalist 200%-300% Single-Image Zoom Inspector
   var cStage = document.getElementById('carLoupeStage');
   var cLens = document.getElementById('carZoomLens');
-  var cLensBef = document.getElementById('carLensBef');
-  var cLensAft = document.getElementById('carLensAft');
-  var cSwBef = document.getElementById('carSwBef');
-  var cSwAft = document.getElementById('carSwAft');
-  var cSwNote = document.getElementById('carSwNote');
-  var cScrub = document.getElementById('carSplitRange');
-  var cOut = document.getElementById('carSplitOut');
+  var cNote = document.getElementById('carSpotNote');
   var cSpots = [].slice.call(document.querySelectorAll('.car-spot-btn'));
+  var cModes = [].slice.call(document.querySelectorAll('.loupe-seg.mode button'));
+  var cZooms = [].slice.call(document.querySelectorAll('.loupe-seg.zoom button'));
   var BEF_URL = '/assets/article_images/porsche-detail-before.webp';
   var AFT_URL = '/assets/article_images/porsche-detail-after.webp';
-  var cZoom = 2;
-  var cx = 55, cy = 43;
+  var cMode = 'after';
+  var cZoom = 2.5;
+  var cx = 76, cy = 75;
 
-  if(cLensBef && cLensAft && cSwBef && cSwAft){
-    [cLensBef, cSwBef].forEach(function(el){ el.style.backgroundImage = 'url("' + BEF_URL + '")'; });
-    [cLensAft, cSwAft].forEach(function(el){ el.style.backgroundImage = 'url("' + AFT_URL + '")'; });
+  function applyLensImage(){
+    if(!cLens || !cStage) return;
+    cStage.classList.toggle('is-before', cMode === 'before');
+    cLens.style.backgroundImage = 'url("' + (cMode === 'before' ? BEF_URL : AFT_URL) + '")';
   }
   function updateCarLoupe(px, py){
     if(!cStage || !cLens) return;
-    cx = Math.min(92, Math.max(8, px));
-    cy = Math.min(92, Math.max(8, py));
+    cx = Math.min(95, Math.max(5, px));
+    cy = Math.min(95, Math.max(5, py));
     var r = cStage.getBoundingClientRect();
-    var w = r.width || 500, h = r.height || (w * 1445 / 960);
+    var w = r.width || 700, h = r.height || (w * 860 / 1328);
     cLens.style.left = cx + '%';
     cLens.style.top = cy + '%';
-    var lw = cLens.offsetWidth || 176, lh = cLens.offsetHeight || 176;
+    var lw = cLens.offsetWidth || 168, lh = cLens.offsetHeight || 168;
     var zw = w * cZoom, zh = h * cZoom;
-    var bgPos = ((lw / 4) - (cx / 100) * zw) + 'px ' + ((lh / 2) - (cy / 100) * zh) + 'px';
-    if(cLensBef && cLensAft){
-      cLensBef.style.backgroundSize = zw + 'px ' + zh + 'px';
-      cLensAft.style.backgroundSize = zw + 'px ' + zh + 'px';
-      cLensBef.style.backgroundPosition = bgPos;
-      cLensAft.style.backgroundPosition = bgPos;
-    }
-    if(cSwBef && cSwAft){
-      var swW = cSwBef.offsetWidth || 340, swH = cSwBef.offsetHeight || 118;
-      var szw = Math.max(w, 420) * cZoom, szh = szw * (1445 / 960);
-      var sPos = ((swW / 2) - (cx / 100) * szw) + 'px ' + ((swH / 2) - (cy / 100) * szh) + 'px';
-      cSwBef.style.backgroundSize = szw + 'px ' + szh + 'px';
-      cSwAft.style.backgroundSize = szw + 'px ' + szh + 'px';
-      cSwBef.style.backgroundPosition = sPos;
-      cSwAft.style.backgroundPosition = sPos;
-    }
+    cLens.style.backgroundSize = zw + 'px ' + zh + 'px';
+    cLens.style.backgroundPosition = ((lw / 2) - (cx / 100) * zw) + 'px ' + ((lh / 2) - (cy / 100) * zh) + 'px';
   }
-  if(cScrub && cStage){
-    cScrub.addEventListener('input', function(){
-      var v = Math.min(100, Math.max(0, Number(this.value)));
-      cStage.style.setProperty('--csplit', v + '%');
-      if(cOut) cOut.textContent = Math.round(v) + '%';
+  cModes.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cMode = btn.dataset.mode === 'before' ? 'before' : 'after';
+      cModes.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      applyLensImage();
+      updateCarLoupe(cx, cy);
     });
-  }
+  });
+  cZooms.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var z = Number(btn.dataset.zoom);
+      if(z >= 2 && z <= 3){
+        cZoom = z;
+        cZooms.forEach(function(b){ b.classList.toggle('active', b === btn); });
+        updateCarLoupe(cx, cy);
+      }
+    });
+  });
   cSpots.forEach(function(btn){
     btn.addEventListener('click', function(){
-      cSpots.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
+      cSpots.forEach(function(b){ b.classList.toggle('active', b === btn); });
       updateCarLoupe(Number(btn.dataset.x), Number(btn.dataset.y));
-      if(cSwNote && btn.dataset.note) cSwNote.textContent = btn.dataset.note;
+      if(cNote && btn.dataset.note) cNote.textContent = btn.dataset.note;
     });
   });
   if(cStage){
+    applyLensImage();
     cStage.addEventListener('pointermove', function(e){
       var r = cStage.getBoundingClientRect();
       updateCarLoupe(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
@@ -911,7 +887,7 @@ details.faq-acc p{margin:0;padding:0 22px 20px;color:#d0d0ca;font-size:15.5px;li
       updateCarLoupe(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
     });
     window.addEventListener('resize', function(){ updateCarLoupe(cx, cy); }, {passive:true});
-    setTimeout(function(){ updateCarLoupe(cx, cy); }, 250);
+    setTimeout(function(){ updateCarLoupe(cx, cy); }, 180);
   }
 })();
 </script>
